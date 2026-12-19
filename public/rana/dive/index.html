@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Dive · The Third Tap — Munawwar Malook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff8df;background:#041623;font:14px system-ui;overflow:hidden;touch-action:none;user-select:none}
+canvas,#shade{position:fixed;inset:0;width:100%;height:100%}#shade{pointer-events:none;background:linear-gradient(#00091687,transparent 19%,transparent 68%,#000d1ac9)}
+header,footer,.row{display:flex;align-items:center;gap:17px}
+header,footer{position:fixed;left:4%;right:4%}header{top:max(4vh,env(safe-area-inset-top));justify-content:space-between}
+header b,small{font:500 11px system-ui;letter-spacing:.25em;text-transform:uppercase}
+header b{display:flex;gap:13px;align-items:center;text-shadow:0 1px 5px #061019}
+button{font:inherit;border:0;padding:0;background:none;color:inherit;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;min-height:40px;min-width:30px}
+button:hover{color:#ffce7c}button:focus-visible{outline:2px solid #ffcd80}svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.6;width:21px;height:21px}
+header b svg{color:#ffcf7a;width:37px;height:34px;stroke-width:1.25}
+body:has(#cover:not([hidden])) #shade{background:radial-gradient(ellipse 53% 50% at 9% 76%,#03111ebd,transparent),linear-gradient(#00091687,transparent 19%,transparent 68%,#000d1ac9)}
+#cover{position:fixed;left:7%;bottom:21%;text-shadow:0 2px 15px #04142488;pointer-events:none}
+h1{font:normal clamp(70px,8vw,150px)/1 Georgia,serif;letter-spacing:-.06em;margin:11px 0 25px}
+h1 i{font-weight:400}small{color:#ffdc96;display:flex;gap:12px;align-items:center}small:before{content:'';width:36px;height:1px;background:currentColor}
+#begin{pointer-events:auto;color:#131e26;background:#ffdc99;font-weight:600;padding:0 24px;min-height:47px;border-radius:30px;box-shadow:0 2px 24px #f7ab3329}#begin:hover{background:#fff2c2}
+#begin svg{width:15px;fill:currentColor}#hint{font-size:12px;letter-spacing:.03em}
+footer{bottom:max(3.4vh,env(safe-area-inset-bottom));font:12px system-ui;font-variant-numeric:tabular-nums}
+#time{flex:1;min-width:0;appearance:none;height:32px;background:transparent;cursor:pointer;margin:0}
+#time::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,#ffdc99 var(--p),#fff6 var(--p))}
+#time::-webkit-slider-thumb{appearance:none;background:#ffdc99;height:11px;width:11px;border-radius:50%;margin-top:-4.5px;box-shadow:0 0 9px #ffa634}
+#time::-moz-range-track{background:#fff8}#time::-moz-range-progress{background:#ffdc99}
+#caption{position:fixed;bottom:14%;width:100%;left:0;padding:0 8%;text-align:center;text-wrap:balance;text-shadow:0 1px 6px #000,0 2px 16px #031225;font:italic clamp(19px,2vw,33px)/1.3 Georgia,serif;pointer-events:none}
+[hidden]{display:none!important}#sound.off path:nth-child(2){display:none}#sound:not(.off) path:last-child{display:none}
+#cc{border:1px solid currentColor;min-height:21px;min-width:27px;font:bold 12px system-ui;border-radius:4px;opacity:.56}#cc[aria-pressed=true]{opacity:1}
+@media(max-width:680px){header b{font-size:9px;gap:6px}header b svg{width:27px} .row,footer{gap:10px}#hint{display:none}#cover{bottom:16%;left:6%}h1{margin:7px 0 17px;font-size:59px}small{font-size:9px}#begin{font-size:13px;min-height:40px}#label{display:none}}
+@media(max-height:495px){h1{font-size:50px;margin:6px 0 12px}#begin{min-height:34px}#cover{bottom:20%}header{top:1%}footer{bottom:1%}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="film" aria-label="Rana follows a ripple through a moonlit lotus pond into a submerged arcade."></canvas><div id="shade"></div>
+<header><b><svg viewBox="0 0 40 36"><path d="M20 29Q7 19 20 3Q33 19 20 29ZM20 29Q6 29 5 10Q11 11 14 15M20 29Q34 29 35 10Q29 11 26 15M20 29Q6 34 1 19L7 21M20 29Q34 34 39 19L33 21M13 33H27"/></svg>The Third Tap</b><div class="row">
+<button id="sound" class="off" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path d="M16 10l5 5m0-5l-5 5"/></svg><span id="label">Sound off</span></button>
+<button id="cc" aria-label="Captions" aria-pressed="true">CC</button>
+<button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15"/></svg></button></div></header>
+<section id="cover"><small>Chapter V</small><h1>The <i>Dive</i></h1><div class="row"><button id="begin" disabled>Entering the garden…</button><span id="hint">or scroll to follow Rana</span></div></section>
+<div id="caption"></div>
+<footer><button id="play" aria-label="Play" disabled></button><span id="now">0:00</span><input type="range" id="time" value="0" max="24" step="0.01" style="--p:0%" aria-label="Story time"><span>0:24</span><button id="restart" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .3 5"/></svg></button></footer>
+<script type="module" src="dive.js"></script>
+</body></html>

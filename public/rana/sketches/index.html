@@ -1,0 +1,364 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loose ends — Munawwar Malook</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f7f4e9;--c:#193dd6;--hot:#ff542b;margin:0;background:var(--bg);color:var(--c);font:15px Arial,sans-serif;overflow:hidden;overscroll-behavior:none}button,a{font:inherit;color:inherit;cursor:pointer;background:none;text-decoration:none;border:0;padding:0;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:5px}button:disabled{cursor:default}
+[hidden]{display:none!important}header,footer{position:fixed;z-index:8;display:flex;align-items:center;justify-content:space-between;left:4vw;right:4vw;gap:10px}header{top:3.8vh}footer{bottom:3.5vh;justify-content:center}header b{display:block;font-size:clamp(16px,1.5vw,26px);letter-spacing:-.055em}header small,.mono{font:600 11px/1.3 'Courier New',monospace;text-transform:uppercase;letter-spacing:.09em}header small{font-size:10px;letter-spacing:.13em}header>div{display:flex;align-items:center;gap:12px}.brand{width:42px;height:42px;fill:currentColor}header a{border-bottom:1px solid;padding:4px 0;font-weight:bold;font-size:14px}
+nav{display:flex;align-items:center;padding:5px;border-radius:99px;background:var(--bg);border:1px solid currentColor;box-shadow:0 3px 0 var(--c)}
+nav button{padding:12px 19px;font-size:14px;border-radius:99px;white-space:nowrap;font-weight:600}
+nav [aria-pressed=true]{background:var(--c);color:var(--bg)}nav button:not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 1px}
+section{position:fixed;inset:0;overflow:hidden}
+#loose{background:radial-gradient(circle,#1838be1c .85px,transparent 1px) center/19px 19px}
+#paper{width:100%;height:100%;position:absolute;inset:0;touch-action:none;pointer-events:none;overflow:visible;user-select:none}
+#handle{pointer-events:all;cursor:grab;outline:none}#handle:focus-visible path:first-child{stroke:#111;stroke-width:4px}#handle:active{cursor:grabbing}
+#handle text{font:800 16px 'Courier New';letter-spacing:.13em}
+#before,#after{position:absolute;left:0;right:0;text-align:center;transition:.36s;pointer-events:none}
+#before{top:24%}#before p{margin:0;font:italic clamp(18px,2.1vw,35px) Georgia,serif}
+#gesture{position:absolute;top:65%;left:calc(50% - 17vw);text-align:left;line-height:1.4;transform:rotate(-4deg);font:italic clamp(17px,1.7vw,30px) Georgia;color:#c2391b;max-width:40vw;animation:breathe 4s ease-in-out infinite}
+#gesture svg{width:min(12vw,160px);margin-left:7px;vertical-align:middle}
+@keyframes breathe{50%{transform:translateX(6px) rotate(-3deg)}}
+#after{top:17%;visibility:hidden;opacity:0;transform:translateY(-14px)}
+#after.rise{visibility:visible;opacity:1;transform:none}
+#after h1{font:normal clamp(40px,6.1vw,111px)/.94 Georgia;margin:1.5vh auto;letter-spacing:-.065em}
+#after p{margin:1.6vh auto;max-width:560px;width:88%;font-size:clamp(15px,1.4vw,23px);line-height:1.45}
+#sources{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;pointer-events:auto;margin-top:2vh}
+#sources button{padding:12px 15px;border:1px solid;border-radius:3px;background:#fffdf7;box-shadow:0 3px 0;display:flex;flex-direction:column;gap:6px;min-width:128px}
+#sources button[aria-pressed=false]{text-decoration:line-through;opacity:.62;box-shadow:none;transform:translateY(3px)}
+#sources b{font-size:21px;letter-spacing:-.04em}
+#again{pointer-events:auto;margin-top:2.1vh;font-size:14px;border-bottom:1px solid}
+.primary{display:inline-flex;gap:14px;justify-content:center;align-items:center;padding:15px 21px;border:1px solid;border-radius:99px;background:var(--c);color:var(--bg);font-weight:bold}
+#answer{font-weight:700;color:#b53718}
+body[data-page="1"]{--bg:#f4eacf;--c:#341d1a}
+#press{background:radial-gradient(ellipse at 69% 48%,#fff7df 0%,#f5ebd4 47%,#e7dbbe);touch-action:none}
+.machineLayout{position:absolute;inset:11% 6% 13%;display:grid;grid-template-columns:42% 58%;align-items:center}
+.copy{z-index:1;padding-left:3.2vw}
+.copy h1{font:normal clamp(52px,7.6vw,159px)/.87 Georgia;letter-spacing:-.081em;margin:2.4vh 0 3.3vh}
+.copy h1 i{color:#ce370e}
+.copy p{font:normal clamp(15px,1.48vw,24px)/1.38 Arial;letter-spacing:-.02em;max-width:28ch}
+#machine{width:100%;max-height:74vh;overflow:visible;user-select:none}
+#feed{margin-top:9px}#roller{cursor:ns-resize;touch-action:none}
+#feed:hover,.primary:hover{filter:brightness(1.25)}
+body[data-page="2"]{--bg:#161731;--c:#e5fc83}
+#second{background:#161731;font-family:Arial;user-select:none;touch-action:none}
+.layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer h1{margin:0;font:normal min(11.4vw,18vh)/.93 Georgia;letter-spacing:-.064em}
+.layer p{margin:2vh auto;line-height:1.4}
+#hiddenPage{position:absolute;inset:0;background:#e5fc83;color:#1c1831;pointer-events:none;clip-path:circle(var(--r) at var(--x) var(--y))}
+#window{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #f7fae5;border-radius:50%;cursor:grab;box-shadow:0 0 0 5px #ffffff1a,0 0 37px #b5f20022;touch-action:none}
+#window:active{cursor:grabbing}
+#window:after{content:'✥';position:absolute;top:0;left:50%;padding:7px;transform:translate(-50%,-50%);border-radius:40px;background:#fcffe4;color:#15132f;font-size:21px;line-height:1}
+#second .guide{position:absolute;left:0;right:0;bottom:16.5%;text-align:center;pointer-events:none}
+#second .guide button{border-bottom:1px solid;pointer-events:auto;margin:9px;font-weight:bold}
+#second .tag{position:absolute;top:18%;text-align:center;left:0;right:0}
+.layer strong{display:inline-block;background:currentColor;color:inherit;position:relative;vertical-align:middle;transform:rotate(-2deg);height:.73em}
+.layer strong span{opacity:0}#hiddenPage .layer strong{background:#161731;color:#e5fc83;height:auto;vertical-align:baseline;font-weight:normal;transform:none;box-shadow:0 0 0 3px #161731}
+#hiddenPage .layer strong span{opacity:1}
+#second .layer>div{margin-top:-4vh}
+#second .layer p{font-size:clamp(14px,1.6vw,22px)}
+#second .layer h1 i{color:#f5a0d4}
+#hiddenPage .layer h1 i{color:#7d1c60}
+body.peek{background:#e5fc83;color:#161731;pointer-events:none}
+body.peek header,body.peek footer,body.peek #loose,body.peek #press,body.peek #second>*:not(#hiddenPage){display:none}
+body.peek #hiddenPage{clip-path:none}
+body.peek #second{overflow:visible}
+@media(max-width:710px){
+header{top:3vh}header small,.mono{font-size:10px}.brand{width:32px;height:32px}header>div{gap:6px}header a{font-size:12px}
+nav button{font-size:12px;padding:11px 12px}
+#before{top:26%}#gesture{left:16%;top:63%;max-width:61vw}#after{top:15%}#after h1{font-size:clamp(35px,9vw,66px)}#sources{gap:6px}#sources button{min-width:0;padding:10px}#sources b{font-size:16px}#sources .mono{font-size:9px}
+.machineLayout{display:flex;flex-direction:column;justify-content:space-evenly;gap:2vh;inset:11% 3% 13%}.copy{text-align:center;padding:0}.copy h1{font-size:clamp(34px,10vw,62px);margin:12px auto}.copy h1 br{display:none}.copy p{font-size:14px;max-width:34ch;margin:8px auto}
+#machine{max-height:41vh}#feed{font-size:13px;padding:10px 18px;margin-top:4px}
+#second .layer p{width:84%;text-wrap:balance}
+#second .guide{bottom:18%;font-size:14px}
+}
+@media(max-height:560px){header{top:2vh}footer{bottom:2vh}nav button{padding:6px 13px;font-size:12px}#before{top:20%}#after{top:15%}#after h1{font-size:36px;margin:4px}#after p{font-size:13px;margin:4px auto}#sources button{padding:6px}#sources b{font-size:14px}#again{margin-top:8px}.copy h1{font-size:44px}.copy p{font-size:13px}.primary{padding:9px}.machineLayout{display:grid;inset:11% 4% 12%}#machine{max-height:66vh}.layer h1{font-size:min(11vw,15vh)}}
+</style></head>
+<body data-page="0">
+<header><div><svg class="brand" viewBox="0 0 40 40" aria-hidden="true"><path d="M0 30V8L10 19 20 8 30 19 40 8V30L30 39V25L20 36 10 25V39Z"/><circle cx="20" cy="3" r="3"/></svg><div><b>Munawwar Malook</b><small>AI ENGINEER · DELHI</small></div></div><a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a></header>
+<section id="loose">
+<div id="before"><p>Two words an AI should never need.</p></div>
+<div id="gesture">Pull the orange tag <svg viewBox="0 0 142 35" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6q58 47 138 4l-21-4m21 4-12 18"/></svg></div>
+<div id="after"><span class="mono">UrjaLens &nbsp; / &nbsp; Sample bill</span>
+<h1>Show <i>me.</i></h1><p>A tailor has ten minutes before closing.<br>Is the energy charge on her bill correct?</p>
+<div id="sources"><button id="units" aria-pressed="true"><span class="mono">Reading ×</span><b>120 units</b></button><button id="rate" aria-pressed="true"><span class="mono">Tariff ×</span><b>₹6 / unit</b></button><button id="total" aria-pressed="true"><span class="mono">Billed ×</span><b>₹750</b></button></div>
+<p id="answer" aria-live="polite"></p><span class="mono">Remove a source to test the answer.</span><br><button id="again">Rethread the page ↻</button></div>
+<svg id="paper" aria-label="The headline hangs from an orange thread. Drag the tag or press Enter.">
+ <defs><filter id="lift" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="3" dy="7" stdDeviation="4" flood-color="#8c3908" flood-opacity=".25"/></filter></defs>
+ <path id="thread" fill="none" stroke="#f54c26" stroke-width="3.5" stroke-linecap="round"/>
+ <g id="letters"></g>
+ <g id="handle" tabindex="0" role="button" aria-label="Pull the orange tag">
+ <path d="M-32 -27 -15 -49 15 -49 32 -27V67H-32Z" fill="#ff5325" filter="url(#lift)"/>
+ <path d="M-26 -25 -12 -43 12 -43 26 -25V61H-26Z" fill="none" stroke="#b13819" stroke-dasharray="3,3"/>
+ <circle cy="-30" r="8" fill="#571b18"/><circle cy="-30" r="5" fill="#fff0d7"/>
+ <text text-anchor="middle" y="4" fill="#261910">PULL</text>
+ <path d="M0 14V46L-12 34M0 46 12 34" stroke="#281911" stroke-width="3.5" fill="none"/></g>
+</svg>
+</section>
+<section id="press" hidden>
+<div class="machineLayout">
+<div class="copy"><div class="mono">02 &nbsp; / &nbsp; Healthcare Claims Auditor</div><h1>The paper<br> <i>machine.</i></h1><p id="story">You have a claim and a missing policy page. Scroll to feed the machine. What should it do?</p><button class="primary" id="feed">Feed the claim ↓</button></div>
+<svg viewBox="0 0 540 560" id="machine" aria-label="Orange claim reader with paper rollers, crank and inspection window">
+<defs>
+<linearGradient id="case" x2="0" y2="1"><stop stop-color="#ffa96c"/><stop offset=".11" stop-color="#fc6523"/><stop offset=".53" stop-color="#e73e0b"/><stop offset="1" stop-color="#b42700"/></linearGradient>
+<linearGradient id="top" x2=".1" y2=".9"><stop stop-color="#ffc88a"/><stop offset=".55" stop-color="#ff7938"/><stop offset="1" stop-color="#e54b06"/></linearGradient>
+<linearGradient id="iron" x2="0" y2="1"><stop stop-color="#291d18"/><stop offset=".28" stop-color="#9e8876"/><stop offset=".43" stop-color="#f0e6d0"/><stop offset=".6" stop-color="#998779"/><stop offset=".91" stop-color="#362421"/></linearGradient>
+<linearGradient id="receipt" x2="0" y2="1"><stop stop-color="#af8c62"/><stop offset=".13" stop-color="#fff4d8"/><stop offset="1" stop-color="#fffdf4"/></linearGradient>
+<clipPath id="above"><rect width="540" height="212"/></clipPath><clipPath id="below"><path d="M0 381H540V580H0Z"/></clipPath>
+<pattern id="vents" width="11" height="24" patternUnits="userSpaceOnUse"><rect x="2" width="5" height="24" rx="2" fill="#892503"/></pattern>
+</defs>
+<ellipse cx="268" cy="461" rx="222" ry="27" fill="#641e0d" opacity=".15" style="filter:blur(10px)"/>
+<rect x="76" y="398" width="348" height="60" rx="18" fill="#37201b"/>
+<path d="M45 257Q45 224 111 142Q122 128 163 128H360Q394 129 407 152L459 240Z" fill="url(#top)" stroke="#d8531c" stroke-width="3"/>
+<rect x="91" y="167" width="321" height="56" rx="18" fill="#ac3003"/>
+<rect x="100" y="175" width="301" height="39" rx="12" fill="#382322"/>
+<g clip-path="url(#above)"><g id="claim">
+<path d="M123 9H381L396 218H108Z" fill="#fffdf1" stroke="#baa27b"/>
+<g font-family="Courier New" fill="#422522" text-anchor="middle">
+<text x="252" y="44" font-size="16" letter-spacing="2">SAMPLE CLAIM  07</text>
+<path d="M139 60H365M139 120H365" stroke="#422522" stroke-dasharray="4 4"/>
+<text x="252" y="102" font-size="37" font-weight="bold">₹ 4,800</text><text x="252" y="148" font-size="14">Policy page missing</text>
+<path d="M155 169h193" stroke="#422522" stroke-width="14" stroke-dasharray="4 2 6 3 1 2 3 2"/>
+</g></g></g>
+<rect x="83" y="194" width="334" height="33" rx="12" fill="url(#iron)" stroke="#521c10" stroke-width="3"/>
+<rect x="42" y="216" rx="39" width="421" height="229" fill="#892506"/>
+<rect x="42" y="216" rx="38" width="421" height="216" fill="url(#case)" stroke="#e74703" stroke-width="3"/>
+<path d="M60 246Q62 229 86 229H419" fill="none" stroke="#ffbd84" opacity=".8" stroke-width="4"/>
+<rect x="78" y="258" rx="18" width="350" height="83" fill="#a3310b"/>
+<rect x="83" y="262" rx="14" width="340" height="74" fill="#371d16" stroke="#ff8942" stroke-width="3"/>
+<text x="254" y="310" font-family="Courier New" font-size="24" font-weight="bold" letter-spacing="2" id="led" fill="#dafe73" text-anchor="middle">AWAITING CLAIM</text>
+<rect x="63" y="364" width="37" height="24" fill="url(#vents)"/><rect x="406" y="364" width="37" height="24" fill="url(#vents)"/>
+<rect x="106" y="356" width="294" height="36" rx="12" fill="#671b0c"/><rect x="117" y="363" width="273" height="23" rx="10" fill="url(#iron)"/>
+<g clip-path="url(#below)"><g id="output">
+<path d="M128 217H378L391 547H115Z" fill="url(#receipt)" stroke="#baa27b"/>
+<g text-anchor="middle" font-family="Courier New" fill="#3f2c24">
+<text id="stamp" x="253" y="435" font-size="24" fill="#b93413" font-weight="bold">HUMAN REVIEW</text>
+<text x="253" y="469" font-size="15">Missing policy page.</text><text x="253" y="492" font-size="15">No decision issued.</text><path d="M138 516H368" stroke="#422522" stroke-dasharray="4 4"/>
+</g></g></g>
+<g id="roller" role="button" tabindex="0" aria-label="Turn the roller"><rect x="462" y="274" width="52" height="46" rx="8" fill="url(#iron)"/><rect x="475" y="244" width="47" height="102" rx="14" fill="#321b15"/><g id="teeth" fill="#77594a"></g></g>
+</svg></div></section>
+<section id="second" hidden>
+<div class="mono tag">03 &nbsp; / &nbsp; Document Q&amp;A · Fictional archive</div>
+<div id="question" class="layer"><div><h1>Where did<br><i>the river</i> go?</h1><p>They moved it <strong><span>under the station.</span></strong></p></div></div>
+<div id="hiddenPage">
+<svg style="position:absolute;width:100%;height:100%;inset:0" viewBox="0 0 1000 740" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+ <pattern id="grid" width="58" height="58" patternUnits="userSpaceOnUse" patternTransform="rotate(14)"><path d="M0 0H58V58H0Z" fill="none" stroke="#655f15" stroke-width="1" opacity=".35"/><path d="M4 5H42V22H4ZM19 28H52V52H19ZM49 5H53V22H49ZM4 28H13V51H4Z" fill="#747322" opacity=".11"/></pattern>
+ <pattern id="tracks" width="8" height="31" patternUnits="userSpaceOnUse"><path d="M0 5H9M0 26H9M2 2V30" fill="none" stroke="#221633" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="1000" height="740" fill="url(#grid)"/>
+ <path d="M110 -70C-9 200 52 360 174 420S221 595 421 606S751 518 791 310S1086 218 1050 -75" fill="none" stroke="#4587bb" stroke-width="65"/>
+ <path d="M110 -70C-9 200 52 360 174 420S221 595 421 606S751 518 791 310S1086 218 1050 -75" fill="none" stroke="#f6f3db" stroke-dasharray="10 7" stroke-width="2"/>
+ <g transform="rotate(-8 500 510)"><rect x="0" y="496" width="1000" height="31" fill="url(#tracks)"/>
+ <path d="M515 475H727V553H515Z" fill="#f8f3dc" stroke="#1d172b" stroke-width="3"/>
+ <text x="619" y="521" text-anchor="middle" font-family="Courier New" font-size="21" font-weight="bold" fill="#201931">STATION 07</text></g>
+ <g font-family="Courier New" font-weight="bold" font-size="17" fill="#161731"><text x="55" y="100">FIG. 04 / FICTIONAL ARCHIVE</text><text x="790" y="645">SOUTH BANK</text></g>
+</svg><div class="layer"><div><h1>Station plan<br><i>Delhi,</i> 1928</h1><p>They moved it <strong><span>under the station.</span></strong></p></div></div></div>
+<div id="window" role="slider" tabindex="0" aria-label="Move source lens" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+<div class="guide">Drag the lens to read the missing words.<br><button id="detach">Use a second browser window ↗</button><br><span id="msg"></span></div>
+</section>
+<footer><nav aria-label="Interaction sketches"><button aria-pressed="true">01 &nbsp; Thread</button><button>02 &nbsp; Machine</button><button>03 &nbsp; Lens</button></nav></footer>
+<script>
+const $=id=>document.getElementById(id), clamp=(v,l,h)=>Math.min(h,Math.max(l,v))
+const pages=['loose','press','second'],nav=[...document.querySelectorAll('nav button')]
+const peek=location.hash==='#source'&&window.opener
+let selected=0,sub=null,frame=0,prev=0
+function closeWindow(){if(sub&&!sub.closed)sub.close();sub=null;cancelAnimationFrame(frame);$('msg').textContent=''}
+function select(i){
+ closeWindow()
+ selected=i;document.body.dataset.page=i
+ pages.forEach((id,j)=>{$(id).hidden=i!==j;nav[j].setAttribute('aria-pressed',i===j)})
+ if(i===0)reset()
+ if(i===1)feedTo(0)
+ if(i===2)lens(innerWidth*.7,innerHeight*.41)
+}
+nav.forEach((n,i)=>n.onclick=()=>select(i))
+// Each letter hangs on its own joint. A short chain after the full stop carries the pull tag.
+const letters=[...'Trustme.'].map((c,i)=>{
+ const e=document.createElementNS('http://www.w3.org/2000/svg','text')
+ e.textContent=c;e.setAttribute('font-family','Georgia,serif')
+ if(i>4&&i<7)e.setAttribute('font-style','italic')
+ e.setAttribute('text-anchor','middle');e.setAttribute('fill',i===7?'#ff5325':'#193dd6')
+ $('letters').append(e);return e
+})
+let W,H,s,size,pt=[],grab=null,loose=false,open=false,grabStart,auto=0,stop=0
+const svg=$('paper'),handle=$('handle')
+function reset(){
+ W=innerWidth;H=innerHeight;s=clamp(Math.min(W/830,H/660),.61,1.5)
+ size=Math.min(W*.22,H*.326)
+ pt=[];let widths=letters.map((e,i)=>{e.setAttribute('font-size',size);return e.getComputedTextLength()-(i<6?.055:.015)*size})
+ let space=size*.225,x=(W-widths.reduce((a,b)=>a+b,0)-space)*.5
+ for(let [i,w] of widths.entries()){
+   if(i===5)x+=space
+   const X=x+w/2,Y=.485*H+(i===7?.121:0)*size
+   pt.push({x:X,y:Y,ox:X,oy:Y,bx:X,by:Y});x+=w
+ }
+ const p=pt.at(-1)
+ const ty=H*.658,tx=Math.min(W*.818,W-55*s)
+ for(let i=1;i<=8;i++){
+   const u=i/8,X=p.x+(tx-p.x)*u+sin(u*Math.PI)*.047*W,Y=p.y+(ty-p.y)*u
+   pt.push({x:X,y:Y,ox:X,oy:Y,bx:X,by:Y})
+ }
+
+ pt.forEach((p,i)=>{if(i){let q=pt[i-1];p.len=Math.hypot(p.x-q.x,p.y-q.y)}})
+ loose=open=false;grab=null;auto=0;stop=0
+ $('before').style.opacity=1;$('gesture').hidden=false;$('after').classList.remove('rise')
+ handle.style.visibility='visible';handle.tabIndex=0;$('before').removeAttribute('aria-hidden')
+ document.querySelectorAll('#sources button').forEach(b=>{b.setAttribute('aria-pressed','true');b.querySelector('span').textContent=b.querySelector('span').textContent.replace('+','×')})
+ audit();draw()
+}
+const sin=Math.sin
+function draw(){
+ const folded=open?clamp((performance.now()-open)/620,0,1):0
+ const f=1-folded*(.74)
+ $('thread').setAttribute('d','M'+pt.map((p,i)=>p.x+','+(p.y+(i<7?.034*size*f:0))).join('L'))
+ $('thread').style.strokeWidth=2.8*s
+ for(let [i,e] of letters.entries()){
+   const p=pt[i],q=pt[i+1]
+   let angle=loose?clamp(Math.atan2(q.y-p.y,q.x-p.x)*45,-59,59):0
+   e.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+angle+') scale('+f+')')
+   e.setAttribute('y',size*(i===7?.044:.181))
+ }
+ const h=pt.at(-1)
+ handle.setAttribute('transform','translate('+h.x+' '+h.y+') rotate('+(loose?0:-11)+') scale('+s+') translate(0 30)')
+}
+function begin(){
+ loose=true;$('before').style.opacity=0;$('gesture').hidden=true
+}
+function pluck(){
+ if(open||selected!==0)return
+ begin();auto=performance.now();grab=null
+}
+handle.onpointerdown=e=>{
+ if(open||auto)return
+ grabStart={x:e.clientX,y:e.clientY}
+ handle.setPointerCapture(e.pointerId);grab={...grabStart}
+}
+handle.onpointermove=e=>{
+ if(!grab)return
+ grab={x:e.clientX,y:e.clientY-35*s}
+ if(Math.hypot(e.clientX-grabStart.x,e.clientY-grabStart.y)>3)begin()
+}
+handle.onpointerup=handle.onpointercancel=()=>{if(grab)pluck()}
+handle.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pluck()}}
+handle.onclick=e=>{if(!e.detail&&!auto)pluck()}
+function physics(now){
+ const f=open?clamp((now-open)/640,0,1):0
+ for(let [i,p] of pt.entries()){
+   const vx=(p.x-p.ox)*.929,vy=(p.y-p.oy)*.929
+   p.ox=p.x;p.oy=p.y
+   const tx= (i<8?.13+.095*i:.795+.018*(i-7))*W
+   const ty=H*(.77+.032*sin(i*1.68))
+   const force=open?.12:.026
+   p.x+=vx+((open?tx:p.bx)-p.x)*force
+   p.y+=vy+((open?ty:p.by)-p.y)*force+(open?0:.96)
+ }
+ const u=auto?clamp((now-auto)/440,0,1):0
+ const dst=grab||{x:W*(.83-.33*sin(u*Math.PI)),y:H*(.684+.24*u)}
+ for(let j=0;j<11;j++){
+   if(!open){pt.at(-1).x=dst.x;pt.at(-1).y=dst.y}
+   for(let i=1;i<pt.length;i++){
+     const a=pt[i-1],b=pt[i],x=b.x-a.x,y=b.y-a.y,len=Math.hypot(x,y)||1
+     const rest=b.len*(1-f)+f*(i<8?.095:.018)*W
+     let ratio=(len-rest)/len*.47
+     a.x+=x*ratio;a.y+=y*ratio;b.x-=x*ratio;b.y-=y*ratio
+   }
+ }
+ if(u===1&&!open){
+   open=now;handle.style.visibility='hidden';handle.tabIndex=-1;$('before').setAttribute('aria-hidden','true')
+   $('after').classList.add('rise')
+ }
+ if(open&&now-open>1950)stop=1
+ draw()
+}
+$('again').onclick=()=>{reset();handle.focus()}
+const nums=[120,6,750]
+function audit(){
+ const [units,rate,billed]=[...document.querySelectorAll('#sources button')].map((e,i)=>e.getAttribute('aria-pressed')==='true'?nums[i]:null)
+ $('answer').textContent=units===null?'I need the meter reading to check this.':rate===null?'I need the tariff. I can’t assume a rate.':billed===null?'Expected charge ₹'+units*rate+'. What was billed?':'Expected ₹'+units*rate+'. The bill is ₹'+(billed-units*rate)+' higher.'
+}
+for(const el of document.querySelectorAll('#sources button'))el.onclick=()=>{
+ const on=el.getAttribute('aria-pressed')==='true'
+ el.setAttribute('aria-pressed',!on)
+ let tag=el.querySelector('span')
+ tag.textContent=tag.textContent.slice(0,-1)+(on?'+':'×')
+ audit()
+}
+// Continuous scroll and drag operate the same rollers as the accessible feed button.
+let pos=0,goal=0,turn=null
+for(let i=0;i<8;i++)$('teeth').insertAdjacentHTML('beforeend','<rect x="480" width="37" height="4" rx="2"/>')
+function feedTo(v){goal=clamp(v,0,1)}
+function print(){
+ if(Math.abs(pos-goal)<.0001)pos=goal
+ else pos+=(goal-pos)*.128
+ $('claim').setAttribute('transform','translate(0 '+pos*220+')')
+ $('output').setAttribute('transform','translate(0 '+(-171+Math.max(0,pos-.28)/.72*171)+')')
+ for(const [i,e] of [...$('teeth').children].entries())e.setAttribute('y',250+(i*12+pos*225)%96)
+ $('led').textContent=pos<.02?'AWAITING CLAIM':pos<.53?'READING  07':pos<.94?'FINDING POLICY':'HOLD FOR REVIEW'
+ $('feed').textContent=goal>.97?'Reverse the rollers ↑':'Feed the claim ↓'
+ $('story').textContent=pos>.93?'The policy is missing. My auditor passes the claim to a person and leaves the decision open.':'You have a claim and a missing policy page. Scroll to feed the machine. What should it do?'
+}
+function flip(){feedTo(goal>.97?0:1)}
+$('feed').onclick=flip
+$('roller').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')flip()}
+$('machine').onpointerdown=e=>{turn=[e.clientY,goal];$('machine').setPointerCapture(e.pointerId)}
+$('machine').onpointermove=e=>{if(turn)feedTo(turn[1]+(e.clientY-turn[0])/175)}
+$('machine').onpointerup=e=>{if(turn&&Math.abs(e.clientY-turn[0])<4)flip();turn=null}
+$('machine').onpointercancel=()=>turn=null
+$('press').onwheel=e=>{e.preventDefault();feedTo(goal+e.deltaY*.0027)}
+let X,Y
+function lens(x,y){
+ X=clamp(x,0,innerWidth);Y=clamp(y,0,innerHeight)
+ let style=$('second').style
+ style.setProperty('--r',clamp(innerWidth*.147,78,225)+'px')
+ style.setProperty('--x',X+'px');style.setProperty('--y',Y+'px')
+ $('window').setAttribute('aria-valuenow',Math.round(X*100/innerWidth))
+}
+let held=false
+$('second').onpointerdown=e=>{
+ if(e.target.closest('button'))return
+ held=true;$('second').setPointerCapture(e.pointerId);lens(e.clientX,e.clientY)
+}
+$('second').onpointermove=e=>{if(held)lens(e.clientX,e.clientY)}
+$('second').onpointerup=$('second').onpointercancel=()=>held=false
+$('window').onkeydown=e=>{
+ const step=20
+ if(e.key.startsWith('Arrow'))lens(X+step*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),Y+step*((e.key==='ArrowDown')-(e.key==='ArrowUp')))
+}
+function offset(win){return [win.screenX+(win.outerWidth-win.innerWidth)/2,win.screenY+win.outerHeight-win.innerHeight-(win.outerWidth-win.innerWidth)/2]}
+function follow(){
+ if(!sub||sub.closed){$('msg').textContent='';return}
+ try{
+   const src=sub.document.getElementById('hiddenPage')
+   if(src&&sub.document.body.classList.contains('peek')){
+     let [x,y]=offset(window),[a,b]=offset(sub)
+     Object.assign(src.style,{left:x-a+'px',top:y-b+'px',width:innerWidth+'px',height:innerHeight+'px'})
+     let title=src.querySelector('.layer h1')
+     title.style.fontSize=Math.min(innerWidth*.114,innerHeight*.18)+'px'
+     let para=src.querySelector('.layer p')
+     para.style.fontSize=getComputedStyle($('question').querySelector('p')).fontSize
+     Object.assign(src.querySelector('.layer>div').style,{marginTop:-innerHeight*.04+'px'})
+     $('msg').textContent='Move the new window over the redaction.'
+   }
+ }catch{ $('msg').textContent='Use the lens in this tab instead.';return }
+ frame=requestAnimationFrame(follow)
+}
+$('detach').onclick=()=>{
+ closeWindow()
+ sub=window.open(location.href.split('#')[0]+'#source','_blank','popup=yes,width=500,height=305,left='+Math.round(screenX+innerWidth*.4)+',top='+Math.round(screenY+innerHeight*.45))
+ if(!sub||sub===window){$('msg').textContent='Use the lens in this tab instead.';return}
+ follow()
+}
+addEventListener('pagehide',closeWindow)
+function animate(now){
+ if(selected===0&&loose&&!stop&&now-prev>12){physics(now);prev=now}
+ if(selected===1&&(pos!==goal||!$('output').hasAttribute('transform')))print()
+ requestAnimationFrame(animate)
+}
+if(location.protocol==='file:'||matchMedia('(max-width: 650px)').matches)$('detach').hidden=true
+if(peek){
+ document.body.classList.add('peek');$('second').hidden=false
+ document.title='Source lens · Move this window over the original'
+}else{
+ select(0);requestAnimationFrame(animate)
+ addEventListener('resize',()=>{if(selected===0)reset();if(selected===2)lens(X,Y)})
+}
+</script></body></html>

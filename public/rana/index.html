@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rana’s journey V5 · Munawwar Malook</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081836;color:#fff2d2;font:15px/1.45 system-ui,sans-serif;height:2840vh;height:2840svh}
+canvas,main{position:fixed;inset:0;width:100%;height:100%}main{pointer-events:none;background:linear-gradient(#01102d44,transparent 17%,transparent 76%,#01112bd4)}
+button,a,input{pointer-events:auto;cursor:pointer;color:inherit}
+header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{top:5%;font-weight:550}header span{font:italic 25px Georgia} a{text-decoration:none}a:hover{text-decoration:underline}
+section{position:absolute;top:42%;left:7%;transform:translateY(-50%);text-shadow:0 2px 20px #071536;max-width:44%}
+h1,h2{font:normal min(8.7vw,14vh)/.9 Georgia,serif;letter-spacing:-.065em;margin:.18em 0 .23em}
+h2{font-size:min(6.6vw,11vh)}
+p{font-size:clamp(15px,1.45vw,24px);max-width:27em;margin:0;text-wrap:balance}
+small{font:600 11px/1.3 system-ui;letter-spacing:.18em;color:#ffd278;text-transform:uppercase}
+footer{bottom:5%;font-size:13px}footer label{min-width:11em}
+button{border:1px solid #fff5d56b;border-radius:32px;background:#07173366;font:inherit;padding:12px 19px;min-width:96px}
+button:hover{background:#fff2cf;color:#13243b;text-shadow:none}input{flex:1;min-width:0;accent-color:#ffd17c;height:30px}
+#case{opacity:0}#shade{position:absolute;inset:0;background:linear-gradient(90deg,#01122bea,transparent 72%);opacity:0}#case button{background:#ffe1a3;color:#122447;margin-top:20px;font-weight:600}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:16%;font-size:14px;letter-spacing:.05em;text-shadow:0 1px 7px #000;white-space:nowrap}
+@media(max-aspect-ratio:1/1){#shade{background:linear-gradient(#01122beb,transparent 74%)}section{max-width:89%;top:15%;transform:none}h1,h2{font-size:min(14vw,8vh)}p{max-width:90%;font-size:15px}header{top:3.5%;font-size:13px} footer{gap:9px;bottom:3%}footer label{font-size:11px;min-width:0}button{padding:10px 14px;min-width:78px}#hint{bottom:11%}#case{top:12%}#case button{margin-top:10px}}
+.stop{opacity:0;top:47%;max-width:40%}
+.stop h2{font-size:min(6.1vw,10vh)}
+.stop p{max-width:25em;text-wrap:pretty}
+.stop strong{display:block;color:#ffdb8d;margin:1em 0 .65em;font-size:clamp(16px,1.7vw,24px)}
+.stop button,.email{background:#ffe1a3;color:#122447;margin-top:18px;font-weight:600;text-shadow:none}
+.stop button:hover,.email:hover{background:#fff6db}
+nav{display:flex;align-items:center;gap:16px;margin-top:20px;pointer-events:auto}
+.email{border-radius:40px;padding:12px 19px;margin:0}
+#skills nav{gap:6px;margin:20px 0 14px}
+#skills button{border:1px solid #ffdb8d88;background:#142b3b99;color:#fff6db;margin:0;min-width:0;padding:9px 13px;font-size:14px}
+#skills button[aria-pressed=true]{background:#ffe1a3;color:#122447}
+#tools{min-height:3em}
+.degree{margin-top:16px;color:#ffdda5;font-size:14px}
+footer{gap:12px}
+#chapters{max-width:32vw;font:inherit;background:#0a1b36a8;color:#fff2d2;cursor:pointer;border:1px solid #fff5d55c;border-radius:24px;pointer-events:auto;padding:11px}
+#chapters option{background:#081836}
+#next{min-width:0;width:42px;height:42px;padding:0;font-size:22px}
+@media(max-aspect-ratio:1/1){
+ .stop,#case{max-width:88%;top:11%}
+ .stop h2{font-size:min(12vw,6.6svh);margin:.15em 0}
+ .stop p{font-size:clamp(13px,1.9svh,16px);max-width:100%}
+ .stop small{letter-spacing:.11em;font-size:10px}
+ .stop button, #case button, nav, .degree{margin-top:10px}
+ .stop strong{margin:8px 0}
+ #skills nav{margin:10px 0}
+ #skills button{padding:7px 10px;font-size:13px}
+ .degree{font-size:13px}
+ #tools{min-height:0}
+ footer{gap:6px;left:3%;right:3%}
+ #chapters{max-width:33vw;padding:9px 5px;font-size:12px}
+ #next{width:34px;height:34px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .stop{top:45%;max-width:50%}.stop h2{font-size:8vh}.stop p, .degree, .stop strong{font-size:13px}
+ .stop button,.stop nav,#skills nav,.degree, .stop strong{margin:5px 0}
+ footer{bottom:2%}header{top:2%}button,.email{padding:7px 12px}
+}
+#reveal{position:absolute;bottom:14%;text-align:center;width:100%;opacity:0;color:#ffefd8;text-transform:uppercase;font-size:11px;font-weight:650;letter-spacing:.23em;text-shadow:0 1px 5px #080e2b,0 1px 14px #080e2b}
+#next{background:#ffdc8a;color:#12213b;border:0}
+#next:hover{background:#fff2ce}
+#shade{background:linear-gradient(90deg,#060e28ef,transparent 73%)}
+@media(max-aspect-ratio:1/1){#shade{background:linear-gradient(#06102dfa,transparent 76%)}}
+#again{display:block;color:#fff6df;font-size:13px;background:#091b3788;padding:9px 15px;border-color:#fff5db88}#again:hover{background:#452736}
+</style>
+<canvas></canvas>
+<main><div id="shade"></div>
+<header><span>MM</span><a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a></header>
+<section id="intro"><small>AI engineer &nbsp; / &nbsp; Delhi</small><h1>Munawwar<br>Malook</h1><p>I build AI systems that show their sources.</p></section>
+<section id="case" class="stop" inert><small>01 &nbsp; / &nbsp; Simulated example</small><h2>Healthcare<br>Claims Auditor</h2><p aria-live="polite">My agents check claims against policy rules. What if we remove the matching policy?</p><button>Remove policy ↗</button></section>
+<section class="stop" inert>
+ <small>02 &nbsp; / &nbsp; Hybrid retrieval</small>
+ <h2>Document<br>Q&amp;A</h2>
+ <p data-result="The answer points back to the matching passage, so you can check the original wording.">I use OCR to make scanned pages searchable alongside the rest of a PDF. Try tracing an answer back to the page.</p>
+ <button data-back="Return to the book">Find the source</button>
+</section>
+<section class="stop" inert>
+ <small>03 &nbsp; / &nbsp; Speech AI</small>
+ <h2>Therapy<br>notes</h2>
+ <p data-result="One conversation becomes four sections for review. Subjective, Objective, Assessment and Plan.">I built a pipeline that transcribes a consultation with WhisperX and organizes it into a draft clinical note.</p>
+ <button data-back="Show waveform">Structure the note</button>
+</section>
+<section class="stop" inert>
+ <small>04 &nbsp; / &nbsp; LangGraph + MCP</small>
+ <h2>Research<br>assistant</h2>
+ <p data-result="The critic sends the question back to the planner. The retriever looks for stronger sources before the next draft.">Four agents plan, retrieve, write and check an answer. What happens if the sources fall short?</p>
+ <button data-back="Reset agents">Challenge the evidence</button>
+</section>
+<section class="stop" inert>
+ <small>05 &nbsp; / &nbsp; Civic technology</small>
+ <h2>Right to<br>Information</h2>
+ <p data-result="The drafter assembles a request for records from a template. The citizen reviews the draft before filing.">For RTI applications and first appeals, I used BM25 search and fixed rules to match a grievance to a template.</p>
+ <button data-back="Unroll the petition">Prepare a draft</button>
+</section>
+<section class="stop role" inert>
+ <small>Experience &nbsp; / &nbsp; Jun – Sep 2024</small>
+ <h2>Qapp.ai</h2><strong>AI Engineer Intern</strong>
+ <p>I built a drag-and-drop editor for AI agents and developed APIs to analyze video interviews.</p>
+</section>
+<section class="stop role" inert>
+ <small>Experience &nbsp; / &nbsp; Dec 2024 – Jul 2025</small>
+ <h2>Jan Elaaj</h2><strong>AI Engineer</strong>
+ <p>I used BioClinicalBERT to identify symptoms in text and Pinecone to bring relevant context from earlier sessions into a conversation.</p>
+</section>
+<section class="stop role" inert>
+ <small>Experience &nbsp; / &nbsp; Nov 2026 – Present</small>
+ <h2>Uncia</h2><strong>AI Developer · Uncia Technologies</strong>
+ <p>I build Pulse, an internal AI system that automates workflows. I turn feedback from daily demos into weekly releases.</p>
+</section>
+<section id="skills" class="stop" inert>
+ <small>Skills &nbsp; / &nbsp; The lotus garden</small>
+ <h2>My toolkit</h2>
+ <nav aria-label="Skill groups"><button>Agents</button><button>Data</button><button>ML &amp; APIs</button></nav>
+ <p id="tools"></p>
+ <div class="degree">BS in Data Science and Applications<br>IIT Madras · 2025</div>
+</section>
+<section class="stop" id="contact" inert>
+ <small>Back at the palace &nbsp; / &nbsp; Delhi</small>
+ <h2>Let’s build<br>something.</h2>
+ <p>I’m Munawwar Malook. What would you like to explore together?</p>
+ <nav><a class="email" href="mailto:munawwar9022@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/munawwar-malook/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><button id="again">↺ Replay finale</button>
+</section>
+<div id="reveal"></div>
+<div id="hint">↓ &nbsp; Scroll to follow Rana</div>
+<footer><button id="play">▶ Play</button><input aria-label="Scrub through the journey" type="range" min="0" max="10900" value="0"><select aria-label="Jump to chapter" id="chapters"></select><button id="next" title="Fly to the next chapter" aria-label="Next chapter">→</button></footer>
+</main>
+<script type="module" src="scene.js"></script>
+</html>

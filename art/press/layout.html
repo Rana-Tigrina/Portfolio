@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta
+      name="description"
+      content="Munawwar Malook, AI engineer in Delhi. Try five small machines that demonstrate how my projects work."
+    />
+    <title>Munawwar Malook — AI Engineer · Paper Flight V5</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fb5014' d='M1 11L31 1 20 31 14 19 24 8 11 16Z'/%3E%3C/svg%3E"
+    />
+    <style>
+      @font-face{font-family:Tight;font-weight:100 900;src:url("FONTDATA") format("woff2");font-display:swap}
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <div id="paper">
+      <svg id="jack" aria-hidden="true">
+        <defs><path id="plug" /></defs>
+        <use href="#plug" class="shadow" />
+        <use href="#plug" class="lead" />
+        <use href="#plug" class="gloss" />
+      </svg>
+      <canvas id="view" aria-hidden="true"></canvas>
+      <button id="daytime" hidden class="timepiece micro" aria-controls="light" aria-expanded="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path class="moon" d="M17 3A13 13 0 1 0 29 20A12 12 0 0 1 17 3Z" fill="currentColor" />
+          <circle cx="16" cy="16" r="6" fill="currentColor" />
+          <path
+            d="M16 1v5m0 20v5M1 16h5m20 0h5M5 5l4 4m14 14 4 4M5 27l4-4M23 9l4-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          /></svg
+        ><span>Delhi</span><time>06:09</time><b>⌄</b>
+      </button>
+      <div id="light" hidden>
+        <div class="micro">Delhi light <time></time></div>
+        <input type="range" aria-label="Time of day in the scene" min="360" max="1260" step="1" value="369" />
+        <div class="hours micro"><span>Dawn</span><span>Noon</span><span>Night</span></div>
+        <button class="link">Follow scroll</button>
+      </div>
+      <button id="plan" data-show="menu" aria-label="Open flight plan" hidden>
+        <svg viewBox="0 0 26 24" aria-hidden="true">
+          <path fill="currentColor" d="M1 8 25 1 18 23 12 15 20 6 10 13Z" />
+        </svg>
+        <span class="micro">Flight plan</span
+        ><span class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <main>
+        <section id="home" aria-label="Paper Flight">
+          <div class="deck">
+            <div class="cover">
+              <header>
+                <a class="logo" href="#home" aria-label="Munawwar Malook home"
+                  ><svg viewBox="0 0 60 42">
+                    <path d="M5 39V13L29.5 37 55 13V39" stroke="currentColor" fill="none" stroke-width="8" />
+                    <circle cx="30" cy="8" r="6.2" fill="#ff5015" /></svg
+                ></a>
+                <nav>
+                  <a href="#urjalens">Work<sup>05</sup></a
+                  ><a href="#experience">Experience</a><a href="#research">Research</a
+                  ><a class="nav-contact" href="#contact">Contact</a>
+                </nav>
+                <div class="tools">
+                  <button id="sound" aria-pressed="false" aria-label="Toggle sound">
+                    <i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button
+                  ><button id="menu" aria-label="Open index" class="round"><i></i><i></i></button>
+                </div>
+              </header>
+              <div class="copy">
+                <div class="label">AI engineer <b>/</b> Delhi, India</div>
+                <h1>Munawwar<br />Malook<span>.</span></h1>
+                <p>I build AI tools that turn bills, claims and conversations into answers you can check.</p>
+                <div class="actions">
+                  <a class="btn" href="#urjalens">Explore work <span>↓</span></a
+                  ><button class="link" data-show="bio">About me</button>
+                </div>
+              </div>
+              <button id="plane" aria-label="Roll the paper plane">
+                <span class="micro">↻ &nbsp; Tap to roll</span>
+              </button>
+              <div class="baseline">
+                <a href="#press"><span class="round">↓</span> Scroll to fly</a>
+                <button id="morning" class="timepiece micro" aria-controls="light" aria-expanded="false">
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path class="moon" d="M17 3A13 13 0 1 0 29 20A12 12 0 0 1 17 3Z" fill="currentColor" />
+                    <circle cx="16" cy="16" r="6" fill="currentColor" />
+                    <path
+                      d="M16 1v5m0 20v5M1 16h5m20 0h5M5 5l4 4m14 14 4 4M5 27l4-4M23 9l4-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                    /></svg
+                  ><span>Delhi</span><time>06:09</time><b>⌄</b>
+                </button>
+                <div class="pair">
+                  <a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a
+                  ><a
+                    href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="story" inert>
+              <div class="flight-head micro">
+                <span>MM–01 &nbsp; / &nbsp; Delhi</span><a href="#urjalens">Skip to work ↓</a>
+              </div>
+              <p>A power bill<br />lands in Delhi.</p>
+              <p>The total<br />looks wrong.</p>
+              <p>Which line<br />changed?</p>
+              <label class="steer micro"
+                >Steer the plane
+                <input id="rudder" type="range" min="-100" max="100" value="0" aria-valuetext="Centred" />
+              </label>
+              <div class="altimeter"></div>
+            </div>
+          </div>
+        </section>
+        <section id="press" class="stage">
+          <div class="copy">
+            <div class="label">Paper Flight <b>/</b> MM–01</div>
+            <h2>Follow the<br />paper<span>.</span></h2>
+            <p>
+              Start with a Delhi electricity bill. Turn the dial to see how the charge changes. Try a project
+              to collect a cherry blossom on your boarding pass.
+            </p>
+            <div class="actions">
+              <a href="#urjalens" class="btn">Try the meter <span>↓</span></a
+              ><button class="link" data-show="menu">Flight plan</button>
+            </div>
+          </div>
+          <div class="model">
+            <button class="machine" aria-label="Run the printer"></button>
+            <div class="caption"><i>✳</i> Drag to rotate &nbsp; / &nbsp; Tap to print</div>
+          </div>
+          <div class="baseline">
+            <a href="#urjalens"><span class="round">↓</span> Scroll to feed the paper</a>
+          </div>
+        </section>
+
+        <div id="works"></div>
+        <section id="experience" class="stage">
+          <div class="copy">
+            <div class="label">Three roles <b>/</b> 2024 – Present</div>
+            <h2>Experience<span>.</span></h2>
+            <div id="jobs"></div>
+            <div class="career-links">
+              <button class="link" data-show="career">Full work history ↗</button
+              ><button class="link" data-show="bio">Education &amp; skills ↗</button>
+            </div>
+          </div>
+          <div class="model">
+            <button class="machine" aria-label="Cycle experience cards"></button>
+            <div class="caption"><i>✳</i> Swipe or tap to change roles</div>
+          </div>
+        </section>
+        <section id="research" class="stage reverse">
+          <div class="copy">
+            <div class="label">Research <b>/</b> Co-authored</div>
+            <h2>Publications<span>.</span></h2>
+            <div class="selector" aria-label="Choose a publication" role="group"></div>
+            <div id="publication" aria-live="polite"></div>
+          </div>
+          <div class="model">
+            <button class="machine" aria-label="Switch publication"></button>
+            <div class="caption"><i>✳</i> Tap to change the slide</div>
+          </div>
+        </section>
+        <section id="contact" class="stage">
+          <div class="copy">
+            <div class="label">Contact <b>/</b> Delhi, India</div>
+            <h2>Let’s build<br />something<span>.</span></h2>
+            <p>
+              Each blossom on your pass is a project you tried. Flip it for my details, or tell me what you’re
+              working on.
+            </p>
+            <div class="actions">
+              <a class="btn" href="mailto:munawwar9022@gmail.com">Email me <span>↗</span></a
+              ><button id="address" class="link">Copy email</button>
+            </div>
+            <p class="email">munawwar9022@gmail.com</p>
+            <div class="saves">
+              <button class="link" id="save">Save my contact ↓</button
+              ><button class="link" id="pass">Save boarding pass ↓</button>
+            </div>
+          </div>
+          <div class="model">
+            <button class="machine" aria-label="Turn over the boarding pass"></button>
+            <div class="caption"><i>✳</i> Tap to turn over your pass</div>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <a href="#home">↑ &nbsp; Fly again</a><span class="micro">Munawwar Malook</span>
+        <div class="pair">
+          <a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a
+          ><a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener"
+            >LinkedIn ↗</a
+          >
+        </div>
+      </footer>
+    </div>
+    <dialog aria-labelledby="panelLabel">
+      <div class="bar">
+        <div id="panelLabel" class="label"></div>
+        <button class="round" id="close" aria-label="Close">×</button>
+      </div>
+      <article></article>
+    </dialog>
+    <noscript
+      >Please enable JavaScript to try the machines.
+      <a href="https://github.com/Rana-Tigrina">View projects</a></noscript
+    >
+    <script>
+      /*BUNDLE*/
+    </script>
+  </body>
+</html>
