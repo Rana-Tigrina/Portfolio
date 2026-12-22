@@ -15,11 +15,23 @@ const result = await build({
 })
 const html =
   read('layout.html')
+    .replace('<!--ENGRAVINGS-->', () => read('engravings.html'))
+    .replace('DISPLAYFACE', () =>
+      fs.readFileSync('type/fraunces-latin-400-normal.woff2').toString('base64'),
+    )
+    .replace('DISPLAYITALIC', () =>
+      fs.readFileSync('type/fraunces-latin-400-italic.woff2').toString('base64'),
+    )
     .replace('FONTDATA', () => face)
     .replace('/*STYLE*/', () => read('style.css'))
     .replace('/*BUNDLE*/', () => result.outputFiles[0].text) +
   '\n<!--\n' +
-  [read('../../LICENSE'), read('node_modules/three/LICENSE'), read(font + 'LICENSE')].join('\n') +
+  [
+    read('../../LICENSE'),
+    read('type/OFL.txt'),
+    read('node_modules/three/LICENSE'),
+    read(font + 'LICENSE'),
+  ].join('\n') +
   '\n-->'
 fs.mkdirSync('../../public/gravity', { recursive: true })
 fs.writeFileSync('../../public/gravity/index.html', html)
