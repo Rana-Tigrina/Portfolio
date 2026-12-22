@@ -61,59 +61,57 @@ function currents(root) {
   }
 }
 function matter(scene) {
+  // Seeds are immutable. The GPU moves the motes without streaming a new
+  // position buffer across the CPU/GPU boundary on every scroll frame.
   const count = 1840,
-    rand = random(601)
-  const xyz = new T.BufferAttribute(new Float32Array(3 * count), 3)
-  const tint = [],
+    rand = random(601),
     seeds = []
-  for (let j = 0; j < count; j++) {
-    const gold = j % 3 === 0
-    tint.push(1, gold ? 0.56 : 0.87, gold ? 0.17 : 0.57)
-    seeds.push({ a: TAU * rand(), b: rand(), y: rand() - 0.5, z: rand() - 0.5 })
-  }
+  for (let j = 0; j < count; j++) seeds.push(rand() * TAU, rand(), rand() - 0.5, rand() - 0.5)
   const geo = new T.BufferGeometry()
-  geo.setAttribute('position', xyz)
-  geo.setAttribute('color', new T.Float32BufferAttribute(tint, 3))
+  geo.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(count * 3), 3))
+  geo.setAttribute('seed', new T.Float32BufferAttribute(seeds, 4))
+  const uniforms = { params: { value: new T.Vector4() }, size: { value: 0 } }
   const dust = new T.Points(
     geo,
-    new T.PointsMaterial({
+    new T.ShaderMaterial({
+      uniforms,
       transparent: true,
       depthWrite: false,
-      vertexColors: true,
-      size: 0.052,
       blending: T.AdditiveBlending,
+      vertexShader: `
+      attribute vec4 seed;
+      uniform vec4 params;
+      uniform float size;
+      varying vec3 tint;
+      void main(){
+        float a=seed.x+params.x, b=params.y+.43*seed.x;
+        float r=1.15+12.*seed.y;
+        vec3 p=vec3(r*cos(a)*(1.+.35*params.w),
+          mix(seed.z*18.+.53*cos(b),r*sin(a),params.z),
+          seed.w*24.+1.42*sin(b)+5.*params.w);
+        vec4 mv=modelViewMatrix*vec4(p,1.);
+        gl_Position=projectionMatrix*mv;
+        gl_PointSize=clamp(size/max(.1,-mv.z),1.,14.);
+        tint=mod(float(gl_VertexID),3.)==0.?vec3(1.,.56,.17):vec3(1.,.87,.57);
+      }`,
+      fragmentShader: `varying vec3 tint;uniform vec4 params;
+      void main(){gl_FragColor=vec4(tint,.77+.22*params.w);}`,
     }),
   )
   dust.frustumCulled = false
   scene.add(dust)
   const tide = riverBreak(scene)
-  const shocks = []
-  for (let j = 0; j < 3; j++) {
-    let o = ring(scene, 0, 0, -0.639, 1, 0.008, basic('#ffe791'), 115)
+  const shocks = Array.from({ length: 3 }, () => {
+    const o = ring(scene, 0, 0, -0.639, 1, 0.008, basic('#ffe791'), 96)
     o.material.transparent = true
-    shocks.push(o)
-  }
-  return (s, t, kick) => {
+    return o
+  })
+  return (s, t, kick, height) => {
     const blast = Math.max(s.flight, s.release, s.split, s.surge)
     const strength = blast * (1 + kick * 0.56)
     tide(s, t, kick)
-    for (let j = 0; j < count; j++) {
-      const m = seeds[j],
-        a = m.a + 0.083 * t + s.u * 5
-      const r = 1.15 + 12 * m.b
-      const b = 0.088 * t + 0.43 * m.a
-      const x = r * cos(a),
-        y = r * sin(a)
-      xyz.setXYZ(
-        j,
-        x * (1 + 0.35 * strength),
-        mix(m.y * 18 + 0.53 * cos(b), y, blast),
-        m.z * 24 + 1.42 * sin(b) + 5 * strength,
-      )
-    }
-    xyz.needsUpdate = true
-    dust.material.size = 0.034 + 0.022 * strength + 0.029 * kick
-    dust.material.opacity = 0.77 + 0.22 * strength
+    uniforms.params.value.set(0.083 * t + s.u * 5, 0.088 * t, blast, strength)
+    uniforms.size.value = height * 0.5 * (0.034 + 0.022 * strength + 0.029 * kick)
     shocks.forEach((o, i) => {
       const a = s.time - 0.113 * i
       o.visible = a > 0 && a < 0.77
@@ -124,20 +122,55 @@ function matter(scene) {
     })
   }
 }
-
 export function world(renderer) {
   const compact = matchMedia('(pointer:coarse)').matches || navigator.hardwareConcurrency <= 4
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(43, 1, 0.08, 145)
   const bank = group(scene)
-  const landmark = gate(scene),
-    satellites = currents(scene)
-  const city = pulse(scene),
-    memory = sessions(scene),
-    synth = patchbay(scene)
-  const electric = meter(bank),
-    hospital = clinic(bank),
-    debris = matter(scene)
+  // Build the landing chapter synchronously. Prebuild one neighbour per
+  // idle slot, with a synchronous path for deep links and fast scrubbing.
+  const pending = []
+  function stage(parent, factory, visible) {
+    const root = group(parent)
+    root.visible = false
+    let run
+    const prepare = () => (run ??= factory(root))
+    pending.push(prepare)
+    return (s, ...args) => {
+      root.visible = visible(s)
+      if (root.visible) prepare()(s, ...args)
+    }
+  }
+  const landmark = stage(scene, gate, (s) => s.opening < 0.995)
+  const satellites = stage(scene, currents, (s) => s.u < 0.085)
+  const city = stage(scene, pulse, (s) => s.u > 0.044 && s.u < 0.304)
+  const memory = stage(scene, sessions, (s) => s.u > 0.254 && s.u < 0.446)
+  const synth = stage(scene, patchbay, (s) => s.u > 0.388 && s.position < 0.67)
+  const electric = stage(bank, meter, (s) => s.p > 0.182)
+  const hospital = stage(bank, clinic, (s) => s.river > 0.01)
+  const debris = matter(scene)
+  const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 60))
+  function buildNext() {
+    if (document.hidden) {
+      document.addEventListener('visibilitychange', buildNext, { once: true })
+      return
+    }
+    pending.shift()?.()
+    if (pending.length) schedule(buildNext)
+  }
+  schedule(buildNext)
+  // Three updates all descendants even when invisible. Update visible
+  // stage roots explicitly so parked worlds cost no matrix multiplies.
+  scene.matrixWorldAutoUpdate = false
+  function matrices() {
+    for (const o of scene.children) {
+      if (o !== bank && o.visible) o.updateMatrixWorld()
+    }
+    if (bank.visible) {
+      bank.updateWorldMatrix(false, false)
+      for (const o of bank.children) if (o.visible) o.updateMatrixWorld(true)
+    }
+  }
   const key = new T.DirectionalLight('#ffe5bd', 2.51)
   key.position.set(-8, 14, 11)
   key.castShadow = true
@@ -287,6 +320,7 @@ export function world(renderer) {
       lastPosition !== s.position || play?.active || t - lastShadow > 0.09 || lastShadow < 0
     if (renderer.shadowMap.needsUpdate) lastShadow = t
     lastPosition = s.position
+    matrices()
     renderer.setRenderTarget(rt)
     renderer.clear()
     renderer.render(scene, cam)
