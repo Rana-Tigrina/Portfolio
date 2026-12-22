@@ -16,7 +16,11 @@ export const nearest = (p, points = reading) =>
   points.reduce((best, x) => (Math.abs(p - x) < Math.abs(p - best) ? x : best))
 export const chapterOf = (p) => stops.indexOf(nearest(p) === releaseStop ? stops[1] : nearest(p))
 export const slug = (p) => (nearest(p) === releaseStop ? 'pulse' : names[chapterOf(p)])
-export const fromSlug = (name) => (name === 'pulse' ? releaseStop : stops[names.indexOf(name)])
+export function fromSlug(name) {
+  if (name === 'experience') name = 'uncia'
+  if (name === 'work' || name === 'projects') name = 'urjalens'
+  return name === 'pulse' ? releaseStop : stops[names.indexOf(name)]
+}
 export function nextStop(position, forward) {
   const current = nearest(position)
   const tolerance = Math.abs(position - current) < 0.045 ? current : position

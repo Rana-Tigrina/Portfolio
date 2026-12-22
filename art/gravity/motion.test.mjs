@@ -65,3 +65,9 @@ test('Qapp feeds the meter without a second gate, with room to read at each end'
   assert.ok(motion(0.82).split > 0.99)
   assert.ok(motion(0.88).time > 0.25)
 })
+
+test('bookmarks to the previous homepage open the first role or project', () => {
+  assert.equal(slug(fromSlug('experience')), 'uncia')
+  assert.equal(slug(fromSlug('work')), 'urjalens')
+  assert.equal(slug(fromSlug('projects')), 'urjalens')
+})

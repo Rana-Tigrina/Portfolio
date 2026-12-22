@@ -321,10 +321,18 @@ function run() {
   preference.addEventListener('change', () => setMotion(preference.matches))
   syncMotion()
   function chapter() {
-    const target = fromSlug(location.hash.slice(1).toLowerCase()) ?? 0
+    const name = location.hash.slice(1).toLowerCase()
+    const target = fromSlug(name) ?? 0
     if (index.open) index.close()
     controls3D.close(false)
     jump(target)
+    // Keep bookmarks to the former homepage useful when visitors return.
+    const section = name === 'depth' ? 'skills' : name
+    if (['research', 'education', 'skills', 'contact', 'resume', 'overview'].includes(section)) {
+      openIndex()
+      const heading = index.querySelector(`[data-overview="${section}"]`)
+      if (heading) index.scrollTop = heading.offsetTop - index.querySelector('.sheetbar').offsetHeight - 12
+    }
   }
   addEventListener('hashchange', chapter)
   chapter()

@@ -17,6 +17,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Keep the home URL and chapter hashes intact. The same HTML can still
+  // be opened directly from public/gravity, with its relative PDF link.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/gravity/index.html" },
+        { source: "/Munawwar-Malook.pdf", destination: "/gravity/Munawwar-Malook.pdf" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {

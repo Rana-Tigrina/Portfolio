@@ -1,6 +1,6 @@
 # Gravity · Munawwar Malook
 
-The standalone portfolio lives at `/gravity/index.html`. Its HTML includes the scenes, shaders, icons and fonts. Keep `Munawwar-Malook.pdf` beside it. The existing homepage and the other portfolio editions are independent.
+The homepage at `/` serves the same file as `/gravity/index.html` through a Next.js rewrite. Its HTML includes the scenes, shaders, icons and fonts. Keep `Munawwar-Malook.pdf` beside it. The root résumé URL is also rewritten to this directory. The other portfolio editions keep their existing paths.
 
 ## Try the tour
 

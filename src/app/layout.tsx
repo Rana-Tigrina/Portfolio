@@ -24,7 +24,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-rana-tigrina.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-rana-bbdf.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#161614",
