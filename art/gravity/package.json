@@ -2,7 +2,10 @@
   "name": "gravity-portfolio",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test *.test.mjs"
+  },
   "dependencies": {
     "@fontsource-variable/inter-tight": "5.2.6",
     "esbuild": "0.25.10",

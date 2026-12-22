@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { readFileSync } from 'node:fs'
+import { stops } from './motion.js'
+
+const page = new URL('../../public/gravity/index.html', import.meta.url)
+const html = readFileSync(page, 'utf8').split('<script>')[0]
+const overview = html.match(/<dialog\b[^>]*>[\s\S]*?<\/dialog>/)?.[0] || ''
+
+test('every chapter has a route from both the navigation and the overview', () => {
+  const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || ''
+  for (const area of [nav, overview]) {
+    const routes = [...area.matchAll(/data-stop="(\d+)"/g)].map((m) => Number(m[1]))
+    assert.deepEqual(
+      routes,
+      stops.map((_, index) => index),
+    )
+  }
+  assert.match(html, /<input [^>]*type="range"[^>]*aria-label="[^"]+"/)
+  for (const pin of html.matchAll(/<button data-pin="[^"]+"[^>]*>/g)) {
+    assert.match(pin[0], /aria-label="[^"]+"/)
+  }
+})
+
+test('the initial HTML has a usable overview even if the renderer never runs', () => {
+  assert.match(html, /<body class="flat">/)
+  assert.match(overview, /<dialog [^>]* open>/)
+  assert.doesNotMatch(overview, /<button(?![^>]*\bdisabled\b)/)
+  assert.match(overview, /href="mailto:[^"]+"/)
+  const resume = overview.match(/href="([^"]+\.pdf)" download/)?.[1]
+  assert.ok(resume)
+  assert.equal(readFileSync(new URL(resume, page)).subarray(0, 5).toString(), '%PDF-')
+  const repositories = [...overview.matchAll(/href="(https:\/\/github.com\/[^/"]+\/[^"]+)"/g)]
+  assert.equal(repositories.length, 2)
+  for (const [, url] of repositories) assert.equal(html.split(url).length - 1, 2)
+})
+
+test('chapter artwork resolves locally without runtime font or image requests', () => {
+  assert.doesNotMatch(html, /FONTDATA|DISPLAYFACE|DISPLAYITALIC|KITEDATA|<!--ENGRAVINGS-->|<!--KITE-->/)
+  assert.equal(html.match(/data:font\/woff2;base64,/g)?.length, 3)
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])
+  assert.equal(new Set(ids).size, ids.length)
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id)
+})
+
+function luminance(hex) {
+  const channels = hex.match(/[a-f\d]{2}/gi).map((component) => {
+    const value = parseInt(component, 16) / 255
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+}
+
+test('the solid foreground and background pairs meet the normal text contrast threshold', () => {
+  const tokens = [...html.matchAll(/--(ink|paper|accent):\s*(#[a-f0-9]{6});/gi)]
+  const colors = Object.fromEntries(tokens.map(([, name, value]) => [name, value]))
+  const accents = new Set(tokens.filter(([, name]) => name === 'accent').map(([, , v]) => v))
+  assert.equal(accents.size, 2)
+  const [day, night] = accents
+  for (const [a, b] of [
+    [colors.paper, colors.ink],
+    [colors.paper, day],
+    [colors.ink, night],
+  ]) {
+    const [dark, light] = [a, b].map(luminance).sort((x, y) => x - y)
+    assert.ok((light + 0.05) / (dark + 0.05) >= 4.5, a + ' and ' + b)
+  }
+})

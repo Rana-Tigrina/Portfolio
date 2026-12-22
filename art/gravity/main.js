@@ -1,3 +1,4 @@
+'use strict'
 import * as T from 'three'
 import {
   motion,
