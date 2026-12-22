@@ -56,45 +56,45 @@
 
 \heading{Professional Experience}
 \entry{AI Developer \enspace|\enspace Uncia Technologies}{Nov 2026 -- Present}
-\point{Build Pulse, an AI platform that turns signed sales agreements into onboarding and delivery plans.}
-\point{Extract scope, pricing and timelines from contracts and link each field to its source clause for sales review.}
-\point{Present daily demos to leadership and turn feedback into tested features for Friday releases.}
+\point{Build Pulse, an agentic AI platform for workflow automation across sales, onboarding and delivery.}
+\point{Automate contract data extraction and link scope, prices and dates to source clauses for human-in-the-loop review.}
+\point{Run daily demos with leadership, test proposed changes and ship updates every Friday.}
 \entrygap
 \entry{AI Engineer \enspace|\enspace Jan Elaaj}{Dec 2024 -- Jul 2025}
-\point{Applied BioClinicalBERT to extract structured symptom data from mental health conversations.}
-\point{Built a retrieval-augmented generation (RAG) pipeline with Pinecone to recall earlier sessions.}
-\point{Used retrieved passages to guide Gemini’s follow-up questions about previously reported symptoms.}
+\point{Applied clinical NLP with BioClinicalBERT to extract symptoms from mental health conversations.}
+\point{Built a retrieval-augmented generation (RAG) pipeline with Pinecone vector search for cross-session memory.}
+\point{Grounded Gemini’s multi-turn dialogue in past sessions so it could ask about previously reported symptoms.}
 \entrygap
 \entry{AI Engineer Intern \enspace|\enspace Qapp.ai}{Jun 2024 -- Sep 2024}
-\point{Built a drag-and-drop editor for large language models that cut agent development time by an estimated 90\%.}
-\point{Developed APIs for automated video analysis and AI-assisted interviews.}
-\point{Built a browser console for deploying Llama 3.1 and Mistral models.}
+\point{Built a low-code editor for LLM orchestration that cut AI agent development time by an estimated 90\%.}
+\point{Developed APIs for automated video analysis and built AI interview pipelines.}
+\point{Built a web console for deploying large language models (LLMs), including Llama 3.1 and Mistral.}
 
 \heading{Selected Projects}
 \project{UrjaLens | Industrial electricity bill auditor}{UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs}{Python, FastAPI, Docling, LangGraph, ChromaDB}
-\point{Built a local OCR workflow that lets users verify extracted meter readings against the original bill.}
-\point{Recalculated 4 charges on Delhi bills covering energy, fixed demand, excess demand and time of day.}
-\point{Flagged an INR 750 discrepancy on a synthetic bill and traced the difference to the applicable tariff rule.}
+\point{Built a document processing pipeline with Docling OCR to extract meter readings from scanned bills.}
+\point{Built a RAG pipeline with LangGraph and ChromaDB so Gemini could explain the tariff rules behind each charge.}
+\point{Recalculated 4 charges in Python and flagged an INR 750 discrepancy on a synthetic Delhi electricity bill.}
 \entrygap
-\project{Claimline | Medical claim review}{AI-healthcare-claims-auditor}{Python, local LLM inference, rule engines}
-\point{Built 5 agents to read payer terms, compile rules, audit draft claims, check prices and suggest corrections.}
-\point{Linked flagged charges to contract clauses so billers could verify missing evidence before submitting a claim.}
+\project{Claimline | Multi-agent medical claim audit}{AI-healthcare-claims-auditor}{Python, LangGraph, Qwen3-4B, llama.cpp}
+\point{Orchestrated 5 agents in LangGraph to extract payer rules, audit draft claims and recommend corrections.}
+\point{Checked structured LLM outputs against source clauses and deterministic pricing rules before billing.}
 \point{Priced 956 of 1,000 public Texas billing lines under a simplified fee rule and held 44 for review.}
 \entrygap
-\project{Document Q\&A | Multimodal search}{Multimodal-QnA-Rag}{FastAPI, Docling, RapidOCR, ChromaDB, Next.js}
-\point{Extracted tables and text from scans locally and indexed web pages for question answering.}
-\point{Combined BM25 keyword search and 384-dimensional MiniLM embeddings with reciprocal rank fusion.}
-\point{Displayed source excerpts for answers generated locally with llama.cpp or in the cloud with Groq.}
+\project{Document Q\&A | Multimodal RAG}{Multimodal-QnA-Rag}{FastAPI, Docling, RapidOCR, ChromaDB, Next.js}
+\point{Built a hybrid retrieval-augmented generation (RAG) pipeline for scanned PDFs, tables and web pages.}
+\point{Combined keyword matching with ChromaDB vector search using 384-dimensional MiniLM embeddings.}
+\point{Reranked passages from original and rewritten queries to generate cited answers with llama.cpp or Groq.}
 \entrygap
-\project{Therapy Notes | Clinical documentation}{AI-Therpy-Notes-Maker}{Flask, CrisperWhisper, Gemini, Gemma, Docker}
-\point{Connected 2 speech recognition backends to a Flask API for recorded sessions and microphone dictation.}
-\point{Separated transcription from note generation so clinicians could check drafts against the verbatim transcript.}
-\point{Added a verification pass and exported structured notes as JSON and formatted Word documents.}
+\project{Therapy Notes | Speech-to-text and clinical NLP}{AI-Therpy-Notes-Maker}{Flask, CrisperWhisper, Gemini, Gemma, Docker}
+\point{Integrated 2 automatic speech recognition (ASR) backends for recorded sessions and microphone dictation.}
+\point{Used Gemma for clinical summarization and added a second LLM pass to verify notes against the transcript.}
+\point{Exported structured clinical notes as JSON and Word documents for clinician review.}
 \entrygap
-\project{Civic RTI | Public records requests}{RTI-RAG}{Python, FastAPI, BM25, SQLite, Streamlit}
-\point{Routed 5 categories of complaints across 4 cities, directing Delhi water issues to the Delhi Jal Board.}
-\point{Retrieved statutory references from SQLite with BM25 and calculated fees and deadlines locally.}
-\point{Generated Right to Information requests and first appeals through a REST API, CLI and web app.}
+\project{Civic RTI | Legal information retrieval}{RTI-RAG}{Python, FastAPI, BM25, SQLite, Streamlit}
+\point{Built a rule-based classifier to route 5 types of civic complaints to municipal authorities across 4 cities.}
+\point{Used BM25 keyword search over SQLite to retrieve relevant legal citations without an external LLM.}
+\point{Generated Right to Information requests and first appeals through a REST API, CLI and Streamlit app.}
 
 \heading{Technical Skills}
 \textbf{Languages and tools}\enspace Python, SQL, JavaScript, Git, Docker, CI/CD, FastAPI, Flask, Next.js, Streamlit\par
