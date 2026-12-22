@@ -146,6 +146,7 @@ section:not([inert]) :is(a, button) {
 #qapp {
   color: var(--paper);
 }
+#clinic,
 #qapp {
   --accent: #7ce6dd;
 }
@@ -920,6 +921,13 @@ dialog::backdrop {
   .repo {
     margin-left: 12px;
   }
+  /* The moon passes behind the project links on tall screens. */
+  :is(#clinic, #detail.dark) .repo {
+    background: #112336ed;
+    box-shadow: 0 0 0 5px #112336ed;
+    border-radius: 2px;
+    min-height: 30px;
+  }
   #intro h1 br {
     display: none;
   }
@@ -1198,10 +1206,12 @@ p,
 :is(#clinic, #qapp) .primary b {
   border-color: #24192280;
 }
-.primary:hover,
-#clinic .primary:hover {
-  background: #981443;
-  color: white;
+:is(#clinic, #qapp, .dark) .primary:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+:is(#clinic, #qapp, .dark) .primary:focus-visible {
+  outline-color: var(--paper);
 }
 #cue .circle svg {
   width: 60%;
@@ -1406,7 +1416,7 @@ p,
 .inspecting footer:before {
   transform: rotate(180deg);
 }
-.inspecting .dark:before {
+.inspecting :is(header, footer).dark:before {
   background: linear-gradient(#122b3cb0, transparent);
 }
 @media (max-width: 580px) {
@@ -1415,5 +1425,170 @@ p,
   }
   #detail #source {
     margin-left: 9px;
+  }
+}
+.still * {
+  transition: none !important;
+}
+#still {
+  width: 38px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+}
+#still .etch {
+  width: 24px;
+  height: 24px;
+}
+#still[aria-pressed='false'] .slash {
+  display: none;
+}
+#still:hover,
+#still[aria-pressed='true'] {
+  color: var(--accent);
+}
+#still[aria-pressed='true'] .slash {
+  stroke-width: 2.8;
+}
+#play:hover,
+#cue:hover .circle {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: currentColor;
+}
+#play svg {
+  transform: translateX(1px);
+}
+#play.running svg {
+  transform: none;
+}
+#track input:focus-visible {
+  outline-offset: -1px;
+}
+#track input {
+  min-width: 0;
+}
+.dark #track input::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px #102d40;
+}
+#track {
+  min-width: 0;
+}
+header button:focus-visible,
+footer button:focus-visible,
+.mark:focus-visible,
+#spots button:focus-visible {
+  outline: 3px double currentColor;
+  outline-offset: 3px;
+}
+.primary:focus-visible {
+  box-shadow: inset 0 0 0 3px #00968b;
+}
+header,
+footer {
+  isolation: isolate;
+}
+.mark {
+  width: clamp(45px, 4.1vw, 70px);
+}
+.mark svg {
+  height: 100%;
+}
+.mark:hover {
+  transform: rotate(-8deg);
+}
+header.dark .mark:hover {
+  color: var(--paper);
+}
+.sheet h2 {
+  line-height: 1.1;
+}
+.flat article button {
+  pointer-events: none;
+  color: var(--ink);
+  opacity: 1;
+}
+@media (max-width: 600px) {
+  .mark {
+    width: 38px;
+  }
+  footer:not(.crossing)::before {
+    position: absolute;
+    content: '';
+    inset: -26px calc(-1 * var(--pad)) -60px;
+    z-index: -1;
+    pointer-events: none;
+    transform: none;
+    background: linear-gradient(transparent, #f0f6f1ed 44%);
+  }
+  footer.dark:not(.crossing)::before {
+    background: linear-gradient(transparent, #102539ed 44%);
+  }
+  #still .etch {
+    width: 22px;
+    height: 22px;
+  }
+  #track {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    height: 32px;
+    left: 0;
+  }
+  footer {
+    bottom: max(calc(env(safe-area-inset-bottom) + 29px), 4.5vh);
+  }
+  #cue {
+    min-height: 42px;
+  }
+  .timeline {
+    justify-content: flex-end;
+    width: auto;
+    gap: 12px;
+  }
+  output {
+    display: block;
+    order: -1;
+    font-size: 12px;
+  }
+  #track:before {
+    height: 2px;
+  }
+  .timeline #play {
+    width: 36px;
+    height: 36px;
+  }
+  .timeline #still {
+    width: 36px;
+  }
+  .circle {
+    width: 36px;
+    height: 36px;
+  }
+  .primary,
+  .repo {
+    min-height: 40px;
+  }
+  .timeline #track input::-webkit-slider-thumb {
+    width: 13px;
+    height: 18px;
+  }
+  #overview,
+  #chapters {
+    min-height: 44px;
+  }
+}
+@media (max-width: 355px) {
+  .timeline {
+    gap: 7px;
+  }
+  #chapters {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.still) #play:not([hidden]) {
+    display: grid;
   }
 }

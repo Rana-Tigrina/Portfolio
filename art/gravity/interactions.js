@@ -57,7 +57,7 @@ const demos = {
     3,
     'Qapp.ai · Interactive editor',
     'Patch a model',
-    'The orange plug carries the model output. Drag it to the open socket on Agent, or use the button below.',
+    'Drag the plug from Model to the open socket on Agent, or use the button below.',
     'Sample workflow',
     'Llama  →  Waiting for a connection',
     'Plug into Agent',
@@ -151,7 +151,7 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
       const Y =
         name === 'jack' && state.dragging
           ? top
-          : Math.min(top, innerHeight - Math.max(innerHeight * 0.105, 76))
+          : Math.min(top, innerHeight - Math.max(innerHeight * 0.105, innerWidth <= 600 ? 101 : 76))
       if (b.x === X && b.y === Y) return
       b.x = X
       b.y = Y
@@ -213,6 +213,9 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
     if (!mode) {
       origin = button || document.activeElement
       stop()
+      // A button can appear before the 3D pins. Re-anchor the demo
+      // now so the next frame keeps the panel open after the jump.
+      chapter = id
       jump(stops[id])
     }
     mode = state.mode = name
@@ -339,7 +342,7 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
     if (k) activate(k, pins[k])
   }
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mode) close()
+    if (e.key === 'Escape' && mode && !$('#index').open) close()
   })
   return state
 }

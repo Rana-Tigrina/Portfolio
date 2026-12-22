@@ -24,7 +24,9 @@ const play = $('#play'),
   slider = $('input'),
   rail = $('#track'),
   output = $('output')
-const muted = matchMedia('(prefers-reduced-motion: reduce)')
+const preference = matchMedia('(prefers-reduced-motion: reduce)')
+const muted = { matches: preference.matches }
+const still = $('#still')
 const index = $('#index'),
   header = $('header'),
   footer = $('footer')
@@ -50,11 +52,10 @@ function ui(s) {
   const p = s.position
   sections.forEach((el, i) => {
     const f = s[el.id]
-    const hidden = f < 0.14
+    const hidden = f < 0.22
     if (el.hidden !== hidden) el.hidden = hidden
     if (hidden) return
     if (el.inert) el.inert = false
-    el.style.opacity = Math.min(1, 1.8 * f)
     el.style.translate = '0 ' + (1 - f) * (p > stops[i] ? -20 : 20) + 'px'
   })
   briefs[0].hidden = s.brief >= 0.5
@@ -74,7 +75,11 @@ function ui(s) {
       else e.removeAttribute('aria-current')
     }
   }
-  write($('#chapters span'), labels[current])
+  const currentLabel = labels[current]
+  if ($('#chapters span').textContent !== currentLabel) {
+    write($('#chapters span'), currentLabel)
+    $('#chapters').setAttribute('aria-label', currentLabel + ' · Chapters')
+  }
   write(
     $('#hint'),
     p > 0.94
@@ -96,12 +101,15 @@ function ui(s) {
 function fallback() {
   document.body.classList.add('flat')
   $('main').hidden = true
+  document.body.classList.remove('paused')
   if (!index.open) index.show()
   index.classList.remove('directory')
   index.scrollTop = 0
   for (const e of index.querySelectorAll('button')) e.disabled = true
 }
 function run() {
+  document.body.classList.remove('flat')
+  for (const button of index.querySelectorAll('button')) button.disabled = false
   const renderer = new T.WebGLRenderer({
     canvas: $('#view'),
     antialias: false,
@@ -142,8 +150,8 @@ function run() {
   function stop() {
     travel = null
     if (!playing) return
-    play.setAttribute('aria-label', 'Play')
-    play.title = 'Play'
+    play.setAttribute('aria-label', 'Play tour')
+    play.title = 'Play tour'
     play.classList.remove('running')
     playing = false
   }
@@ -209,12 +217,21 @@ function run() {
   })
   $('#overview').onclick = () => openIndex()
   $('#chapters').onclick = () => openIndex(true)
-  $('#chapters').setAttribute('aria-label', 'Chapters')
+
   size()
   addEventListener('resize', () => {
     size()
     sync()
   })
+  // Keyboard activation and assistive technology can trigger clicks without
+  // an earlier pointer event. Pause a running tour for every interaction.
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (!e.target.closest('#play')) stop()
+    },
+    true,
+  )
   for (const name of ['wheel', 'touchstart', 'pointerdown'])
     addEventListener(
       name,
@@ -235,8 +252,8 @@ function run() {
     manual = false
     playing = true
     if (position > 0.998) position = 0
-    play.title = 'Pause'
-    play.setAttribute('aria-label', 'Pause')
+    play.title = 'Pause tour'
+    play.setAttribute('aria-label', 'Pause tour')
     play.classList.add('running')
   })
   slider.addEventListener('input', () => {
@@ -262,6 +279,11 @@ function run() {
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey || paused) return
     if (e.target === slider && !muted.matches) return
+    if (e.key === ' ' && e.target === document.body) {
+      e.preventDefault()
+      go(nextStop(position, !e.shiftKey))
+      return
+    }
     if (e.key === 'Escape') {
       stop()
       return
@@ -280,11 +302,23 @@ function run() {
       pointer.set(e.clientX / innerWidth - 0.5, 0.5 - e.clientY / innerHeight)
   })
   document.documentElement.addEventListener('pointerleave', () => pointer.set(0, 0))
-  muted.addEventListener('change', () => {
+  function syncMotion() {
+    still.setAttribute('aria-pressed', String(muted.matches))
+    still.title = muted.matches ? 'Resume scene motion' : 'Freeze scene motion'
+    play.hidden = muted.matches
+    document.body.classList.toggle('still', muted.matches)
+  }
+  function setMotion(reduced) {
+    muted.matches = reduced
+    syncMotion()
     pointer.set(0, 0)
     mouse.set(0, 0)
     jump(nearest(position))
-  })
+    announce(reduced ? 'Motion frozen. Scroll or use arrow keys to change chapters.' : 'Scene motion on')
+  }
+  still.onclick = () => setMotion(!muted.matches)
+  preference.addEventListener('change', () => setMotion(preference.matches))
+  syncMotion()
   function chapter() {
     const target = fromSlug(location.hash.slice(1).toLowerCase()) ?? 0
     if (index.open) index.close()
@@ -360,7 +394,7 @@ function run() {
     controls3D.update(s, dt)
     draw(s, innerWidth, innerHeight, clock, mouse, kick, controls3D, quality)
     if (change) ui(s)
-    if (!travel && (change || saved !== slug(position))) {
+    if (!travel) {
       const name = slug(position)
       if (saved !== name || old < 0) save(position)
       saved = name

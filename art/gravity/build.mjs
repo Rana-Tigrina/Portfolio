@@ -28,7 +28,7 @@ const html =
     )
     .replace('FONTDATA', () => face)
     .replace('/*STYLE*/', () => read('style.css'))
-    .replace('/*BUNDLE*/', () => result.outputFiles[0].text) +
+    .replace('/*BUNDLE*/', () => result.outputFiles[0].text.replace(/[ \t]+$/gm, '')) +
   '\n<!--\n' +
   [
     read('../../LICENSE'),
