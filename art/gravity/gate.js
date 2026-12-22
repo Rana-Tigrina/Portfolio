@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { kit, mesh, group, v, texture, tree, lamp, PI, TAU, cos, sin } from './craft.js'
-import { mix, ease } from './motion.js'
+import { ease } from './motion.js'
 
 const cut = -3.03,
   sand = '#e48b53',
@@ -186,116 +186,49 @@ export function gate(parent) {
   const k = kit(g, 217)
   const sign = landmark(k, g)
   island(k)
-  const { rand } = k
+
   const obj = new T.Object3D(),
-    axis = v(0, 0, 1)
-  const bands = Array.from({ length: 9 }, () => [])
-  const pieces = k.build((m, j) => {
-    m.start = Math.atan2(m.pos.y, m.pos.x) + 0.68 * (rand() - 0.5)
-    m.radius = 3 + rand() ** 1.21 * 10
-    m.depth = rand() * 18 - 4.8
-    m.spin = rand() * TAU
-    m.d = rand()
-    m.twist = (rand() - 0.5) * 6
-    m.band = j % bands.length
-    bands[m.band].push(m)
-    m.tint = new T.Color(j % 5 === 0 ? '#ffe593' : j % 2 ? '#eb9130' : '#bf5e28')
-    m.floor = m.pos.y > 2.9 ? 1 : m.pos.y < -2.8 ? -1 : 0
-    m.layer = m.pos.y > 2.9 ? 1 : m.pos.y < -2.8 ? -1 : m.pos.x < 0 ? 2 : 3
-  })
-  // Keep circular order within each band so no slab takes a shortcut
-  // through the lens. Every fragment becomes a tooth on the actual rim.
-  for (const row of bands) {
-    row.sort((a, b) => a.start - b.start)
-    row.forEach((m, i) => {
-      m.finish = (i / row.length - 0.5) * TAU + 1.9 + 0.082 * m.band
-      m.width = ((TAU * 3.283) / row.length) * 0.88
-    })
-  }
-  const batches = [...new Set(pieces.map((m) => m.bat))]
-  const origin = v(),
-    scale = v(),
-    target = new T.Quaternion(),
-    color = new T.Color()
-  const rot = new T.Quaternion(),
     end = v()
-  let last = -1
-  return (s, t, mouse, spindle) => {
-    g.visible = s.u < 0.111 || s.u > 0.505
+  const pieces = k.build((m) => {
+    m.floor = m.pos.y > 2.9 ? 1 : m.pos.y < -2.8 ? -1 : 0
+    m.layer = m.floor === 0 ? Math.sign(m.pos.x) : 0
+    m.d = k.rand()
+    m.start = Math.atan2(m.pos.y, m.pos.x) + 0.68 * (k.rand() - 0.5)
+    m.twist = (k.rand() - 0.5) * 6
+  })
+  const batches = [...new Set(pieces.map((m) => m.bat))]
+  let last = 0
+  return (s, t, mouse, play) => {
+    const opening = s.opening
+    g.visible = opening < 0.995
     if (!g.visible) return
-    const opening = s.u < 0.2 ? s.opening : 0
-    const back = s.u > 0.5 ? 1 - s.lock : 0
-    const part = Math.sin(PI * opening)
-    const arch = s.u > 0.49 ? 1 - ease(0.528, 0.613, s.u) : 0
-    sign.visible = s.blast < 0.003 && opening < 0.21 && back < 0.04
-    const swing = 1 - s.blast
+    sign.visible = opening < 0.21
     g.rotation.set(
-      (0.225 - 0.18 * arch) * swing + (0.077 + 0.44 * s.impact) * mouse.y,
-      -0.42 * swing +
-        mouse.x * (0.22 + 0.62 * s.impact) +
-        0.41 * s.blast +
-        1.2 * opening +
-        0.42 * arch,
-      0.084 * s.impact,
+      0.225 + 0.077 * mouse.y,
+      -0.42 + 0.22 * mouse.x + 1.2 * opening + (play?.yaw || 0) * (1 - opening),
+      0,
       'YXZ',
     )
-    g.position.set(0, 0.172 * sin(0.74 * t) * swing, 0)
-    g.scale.setScalar(1)
-    if (s.reform > 0) {
-      spindle.updateWorldMatrix(true, false)
-      spindle.matrixWorld.decompose(origin, target, scale)
-      const follow = ease(0.01, 0.71, s.reform)
-      g.position.lerp(origin, follow)
-      g.quaternion.slerp(target, follow)
-      g.scale.lerp(scale, ease(0.48, 1, s.reform))
-    }
-    if (last === s.u || (last >= 0.74 && s.u >= 0.74)) return
-    last = s.u
+    g.position.y = 0.172 * sin(0.74 * t)
+    play?.pin('gate', g, 0, -4.62, 4.8)
+    if (opening === last) return
+    last = opening
+    const part = sin(PI * opening)
     for (const m of pieces) {
-      if (opening || back) {
-        const a = m.start + opening * 2.5
-        const r = 5.15 - m.floor + 1.2 * m.d
-        const wind = ease(0.2 + 0.18 * m.d, 0.98, opening)
-        obj.position.copy(m.pos)
-        obj.position.y += m.floor * part * 3.9
-        obj.position.x += (m.layer === 2 ? -2 : m.layer === 3 ? 2 : 0) * part
-        obj.position.lerp(end.set(r * cos(a), m.floor * 3.4 - 1.4 + m.d * 0.6, r * sin(a)), wind)
-        // Reconstitute the facade around the synth modules, with the island
-        // arriving last from below. No simulation state to unwind on rewind.
-        const gather = ease(0.06 * m.d, 0.85 + 0.12 * m.d, back)
-        const base = m.floor === -1
-        obj.position.x += gather * (base ? m.twist : m.pos.x * 0.8)
-        obj.position.y += gather * (base ? -6 : m.pos.y * 0.52 + m.d * 2)
-        obj.position.z += gather * (m.depth * 0.8 - 5.5)
-        obj.quaternion.copy(m.rot)
-        obj.rotateY(wind * a + gather * m.twist)
-        obj.rotateZ(wind * m.twist + gather * m.spin)
-        obj.scale.copy(m.scale).multiplyScalar((1 - wind) * (1 - gather))
-        obj.updateMatrix()
-        m.bat.setMatrixAt(m.i, obj.matrix)
-        m.bat.setColorAt(m.i, m.color)
-        continue
-      }
-      const explode = ease(0.018 * m.d, 0.83 + 0.17 * m.d, s.blast)
-      const wind = ease(0.085 * m.d, 0.797 + 0.2 * m.d, s.reform)
-      const a = mix(m.start, m.finish, wind)
-      const r = mix(m.radius, 3.329 + 0.036 * cos(m.band * PI), wind)
-      const z = mix(m.depth, (m.band - 7) * 0.109, wind)
-      obj.position.copy(m.pos).lerp(end.set(r * cos(a), r * sin(a), z), explode)
-      obj.rotation.set(explode * m.twist, explode * m.spin, a * explode)
-      obj.quaternion.slerp(m.rot, 1 - explode)
-      obj.quaternion.slerp(rot.setFromAxisAngle(axis, a), wind)
-      obj.scale
-        .copy(m.scale)
-        .multiplyScalar(mix(1, 0.31, explode))
-        .lerp(end.set(0.169, m.width, 0.101), wind)
+      const a = m.start + opening * 2.5
+      const r = 5.15 - m.floor + 1.2 * m.d
+      const wind = ease(0.2 + 0.18 * m.d, 0.98, opening)
+      obj.position.copy(m.pos)
+      obj.position.y += m.floor * part * 3.9
+      obj.position.x += m.layer * part * 2
+      obj.position.lerp(end.set(r * cos(a), m.floor * 3.4 - 1.4 + m.d * 0.6, r * sin(a)), wind)
+      obj.quaternion.copy(m.rot)
+      obj.rotateY(wind * a)
+      obj.rotateZ(wind * m.twist)
+      obj.scale.copy(m.scale).multiplyScalar(1 - wind)
       obj.updateMatrix()
       m.bat.setMatrixAt(m.i, obj.matrix)
-      m.bat.setColorAt(m.i, color.copy(m.color).lerp(m.tint, wind))
     }
-    batches.forEach((b) => {
-      b.instanceMatrix.needsUpdate = true
-      b.instanceColor.needsUpdate = true
-    })
+    for (const b of batches) b.instanceMatrix.needsUpdate = true
   }
 }

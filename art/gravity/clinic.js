@@ -201,7 +201,7 @@ export function clinic(parent) {
   const icon = mesh(pulse, new T.SphereGeometry(0.083, 12, 10), basic('#fcffff'))
   const rand = random(886)
   const routes = files.map((_, i) => ({ r: rand(), angle: i * 0.761, side: i % 2 ? 1 : -1 }))
-  return (s, t, x, y) => {
+  return (s, t, x, y, play) => {
     pivot.visible = s.river > 0.01
     if (!pivot.visible) return
     const night = s.side
@@ -233,7 +233,15 @@ export function clinic(parent) {
         0.21 - 0.31 * side + 0.33 * sin(a) + (1 - awake) * 5.36,
         0.36 * cos(a * 1.32) + side * 0.227,
       )
-      f.scale.setScalar(0.63 + 0.27 * r)
+      const check = i === 0 && play?.mode === 'check' ? play.signal : 0
+      f.scale.setScalar(0.63 + 0.27 * r + check * 2.41)
+      if (check) {
+        f.position.x = mix(f.position.x, -0.84, check)
+        f.position.y = mix(f.position.y, 1.63, check)
+        f.position.z = mix(f.position.z, 4.4, check)
+        f.rotation.set(-0.14 * check, 0.19 * check, 0.14 * check)
+      }
+      if (i === 0) play?.pin('claim', f, 0, 0, 0.1)
     })
   }
 }

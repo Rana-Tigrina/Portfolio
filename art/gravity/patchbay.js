@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { group, kit, v, glow, ring, metal, basic, mesh, TAU, PI, sin, cos } from './craft.js'
+import { group, kit, v, glow, ring, metal, basic, mesh, wire, TAU, PI, sin, cos } from './craft.js'
 import { ink, mint, ivory, gold, red, plate, flexibleTube } from './workshop.js'
 import { ease, mix } from './motion.js'
 
@@ -7,13 +7,13 @@ const lilac = '#c3afff',
   violet = '#7352c3',
   teal = '#47e6d3',
   dark = '#312651'
-// Module positions, then their forced-perspective targets in the facade.
+// positions of the instrument modules
 const modules = [
-  ['MODEL', -3.67, 1.84, -0.43, -2.42, 1.37, 1.34, ivory],
-  ['TOOLS', -3.81, -1.98, 0.23, -2.42, -1.52, -2.65, lilac],
-  ['AGENT', 0, 0.42, 0.93, 0, 3.82, 0.45, '#ff8348'],
-  ['API', 3.67, 2.17, -0.79, 2.42, 1.37, -2.43, mint],
-  ['DEPLOY', 3.61, -1.73, 0.31, 2.42, -1.52, 1.36, ivory],
+  ['MODEL', -3.67, 1.84, -0.43, ivory],
+  ['TOOLS', -3.81, -1.98, 0.23, lilac],
+  ['AGENT', 0, 0.42, 0.93, '#ff8348'],
+  ['API', 3.67, 2.17, -0.79, mint],
+  ['DEPLOY', 3.61, -1.73, 0.31, ivory],
 ]
 const socketY = -1.04
 function sockets(k) {
@@ -29,7 +29,7 @@ function sockets(k) {
   }
 }
 function rack(parent, id) {
-  const [name, x, y, z, X, Y, Z, col] = modules[id]
+  const [name, x, y, z, col] = modules[id]
   const g = group(parent)
   const k = kit(g, 806 + id)
   const { box, add } = k
@@ -47,6 +47,7 @@ function rack(parent, id) {
   sockets(k)
   plate(g, name, 0, 1.25, 0.835, 1.861, 0.482, ivory, ink)
   const dials = []
+  let scope, light
   if (id === 0 || id === 3) {
     for (let j = 0; j < 2; j++) {
       const px = (j * 2 - 1) * 0.743
@@ -93,39 +94,48 @@ function rack(parent, id) {
     box(ink, 0, 0.134, 0.888, 2.77, 1.531, 0.188)
     for (let j = -5; j <= 5; j++) box('#235468', j * 0.228, 0.133, 1.002, 0.026, 1.29, 0.023)
     for (let j = -2; j <= 2; j++) box('#235468', 0, 0.133 + j * 0.22, 1.003, 2.53, 0.023, 0.019)
-    for (let j = 0; j < 29; j++) {
-      const bar = group(g, (j - 14) * 0.086, 0.133, 1.05)
-      if (j === 0) mesh(bar, new T.BoxGeometry(0.061, 1, 0.042), basic('#7effd1'))
-      else bar.add(dials[0].children[0].clone())
-      dials.push(bar)
-    }
-    glow(g, 0, 0.133, 1.18, 2.81, '#36ffd5', 0.24)
+    scope = new T.InstancedMesh(new T.BoxGeometry(0.061, 1, 0.042), basic('#7effd1'), 29)
+    scope.frustumCulled = false
+    g.add(scope)
+    light = glow(g, 0, 0.133, 1.18, 2.81, '#36ffd5', 0.24)
   }
   k.build()
-  function move(s, t) {
+  const bar = new T.Matrix4()
+  function move(s, t, signal) {
     const turn = ease(0.38 + 0.005 * id, 0.442 + 0.004 * id, s.u)
-    const align = ease(0.497, 0.542, s.u)
-    const tuck = ease(0.531, 0.555, s.u)
-    // Project each centre back along its own viewing ray. They form an arch
-    // head-on, despite staggered heights, distances and box sizes in 3D.
-    const factor = 1 - Z / 21
-    const dx = mix(x + sin(t * 0.69 + id) * 0.073, X * factor, align)
-    const dy = mix(y + 0.133 * cos(t + id), Y * factor, align)
-    const dz = mix(z, Z, align)
+    const pull = ease(0.593, 0.641, s.position)
+    const vanish = ease(0.62, 0.646, s.position)
+    const centre = id === 2
     g.position.set(
-      dx + (1 - turn) * sin(id * 2.14) * 12,
-      dy + (1 - turn) * cos(id * 2.14) * 10,
-      dz - 13 * (1 - turn),
+      (x + 0.073 * sin(0.69 * t + id)) * (1 + pull * 2) +
+        (1 - turn) * sin(id * 2.14) * 12 +
+        (centre ? 0.93 * pull : 0),
+      (y + 0.133 * cos(t + id)) * (1 + pull * 2) +
+        (1 - turn) * cos(id * 2.14) * 10 +
+        (centre ? -0.22 * pull : 0),
+      z - 13 * (1 - turn) + pull * (centre ? 4.3 : 11),
     )
-    g.scale.set((1 - 0.39 * align) * mix(1, factor, align), 1 - 0.22 * align, 1)
-    if (id === 2) g.scale.x = 1 + align * 0.91
-    g.scale.multiplyScalar((1 - 0.998 * tuck) * turn)
-    g.rotation.set((1 - turn) * PI * 1.05, (1 - turn) * PI * 0.74, 0.021 * sin(t * 0.41 + id) * (1 - align))
+    g.scale.setScalar(Math.max(0.001, turn * (1 - vanish)))
+    g.rotation.set(
+      (1 - turn) * PI * 1.05,
+      (1 - turn) * PI * 0.74,
+      0.021 * sin(t * 0.41 + id) + pull * (centre ? 0 : 1.1),
+    )
     g.updateMatrix()
+    if (scope) {
+      for (let j = 0; j < 29; j++) {
+        const phase = 0.96 * t + 2.4 * j + id + 56 * s.u
+        const height =
+          0.04 + (0.26 + 0.74 * signal) * Math.abs(sin(j * 0.43 + 2 * t) * 0.71 + 0.44 * cos(phase))
+        bar.makeScale(1, height, 1).setPosition((j - 14) * 0.086, 0.133, 1.05)
+        scope.setMatrixAt(j, bar)
+      }
+      scope.instanceMatrix.needsUpdate = true
+      light.material.opacity = 0.06 + 0.61 * signal
+    }
     dials.forEach((dial, j) => {
       const a = 0.96 * t + 2.4 * j + id + 56 * s.u
-      if (id === 2) dial.scale.y = 0.04 + Math.abs(sin(j * 0.43 + 2 * t) * 0.71 + 0.44 * cos(a))
-      else if (id === 1 || id === 4) dial.position.y = 0.206 + 0.471 * cos(a)
+      if (id === 1 || id === 4) dial.position.y = 0.206 + 0.471 * cos(a)
       else dial.rotation.z = 1.9 * sin(a)
     })
   }
@@ -156,18 +166,37 @@ function cable(parent, bays, route, i) {
   ])
     end.add('drum', c, 0, 0, z, d, h, d, PI / 2)
   end.build()
-  return (s, t) => {
+  const ray = new T.Raycaster(),
+    plane = new T.Plane(v(0, 0, 1), -2.5)
+  const inv = new T.Matrix4(),
+    loose = v()
+  return (s, t, play) => {
     const insert = ease(0.414 + i * 0.006, 0.447 + i * 0.008, s.u)
-    const remove = ease(0.494 + i * 0.002, 0.517 + i * 0.002, s.u)
+    const remove = ease(0.599 + i * 0.001, 0.631 + i * 0.001, s.position)
     const length = insert * (1 - remove)
     a.set(0.93 * side, socketY, 1.04).applyMatrix4(bays[from].g.matrix)
     b.set(0.93 * other, socketY, 1.18).applyMatrix4(bays[to].g.matrix)
     pts[1].set(0.93 * side, socketY, 1.87).applyMatrix4(bays[from].g.matrix)
     pts[5].set(0.93 * other, socketY, 1.87).applyMatrix4(bays[to].g.matrix)
+    if (!i) {
+      play?.pin('socket', bays[to].g, 0.93 * other, socketY, 1.18)
+      const plugged = Math.max(play?.mode === 'wired' ? play.signal : 0, ease(0.591, 0.614, s.position))
+      if (play?.dragging) {
+        parent.updateWorldMatrix(true, false)
+        ray.setFromCamera(play.dragging, play.camera)
+        ray.ray.applyMatrix4(inv.copy(parent.matrixWorld).invert())
+        ray.ray.intersectPlane(plane, b)
+      } else {
+        loose.set(a.x - 0.02, a.y - 1.26, 3.54)
+        b.lerp(loose, 1 - plugged)
+      }
+      pts[5].set(b.x, b.y - 0.29 * (1 - plugged), b.z + 0.76)
+      play?.pin('jack', parent, b.x, b.y, b.z)
+    }
     pts[2].set(a.x + side * 0.65, a.y + drop * 0.65, depth)
     pts[3].set((a.x + b.x) * 0.5, (a.y + b.y) * 0.5 + drop, depth + 0.54 + 0.12 * sin(t * 1.34 + i))
     pts[4].set(b.x + other * 0.63, b.y + drop * 0.66, depth)
-    draw(length, (t * 0.32 + 1.68 * i + s.u * 4) % 1, jack)
+    draw(length, (t * (play?.mode === 'wired' ? 0.85 : 0.32) + 1.68 * i + s.u * 4) % 1, jack)
   }
 }
 export function patchbay(parent) {
@@ -207,8 +236,10 @@ export function patchbay(parent) {
     const hoop = ring(back, 0, 0, -1.3, 6.7 + j * 0.47, 0.035, basic(j ? '#fbbc6f' : '#ecddff'), 135)
     hoop.rotation.x = j * 0.79
   }
-  return (s, t, mouse) => {
-    g.visible = s.u > 0.388 && s.u < 0.557
+  const wind = windings(parent)
+  return (s, t, mouse, play) => {
+    wind(s, t)
+    g.visible = s.u > 0.388 && s.position < 0.646
     if (!g.visible) return
     const gather = ease(0.495, 0.543, s.u)
     const arrive = ease(0.39, 0.464, s.u)
@@ -221,7 +252,56 @@ export function patchbay(parent) {
     g.position.y = (0.136 * sin(t * 0.71) - 0.22) * (1 - gather)
     back.rotation.z = -0.111 * t + s.u * 9
     back.scale.setScalar(Math.max(0.001, arrive * (1 - gather)))
-    bays.forEach((bay) => bay.move(s, t))
-    cords.forEach((f) => f(s, t))
+    bays.forEach((bay) => bay.move(s, t, play?.mode === 'wired' ? play.signal : 0))
+    cords.forEach((f) => f(s, t, play))
+  }
+}
+
+// Follow the cable jacket through its strands of copper. Axial movement
+// comes from scroll distance so winding backwards retraces the same path.
+function windings(parent) {
+  const shell = group(parent)
+  const conductor = kit(shell, 981)
+  const cable = metal('#cf5d2a'),
+    light = basic('#ffcf62')
+  for (let i = 0; i < 6; i++) {
+    const pts = Array.from({ length: 96 }, (_, j) => {
+      const q = j / 95,
+        r = 4.72 - 3.57 * q
+      const a = (i * TAU) / 6 + q * TAU * 1.56
+      return v(r * cos(a), r * sin(a), -q * 27)
+    })
+    wire(shell, pts, i % 2 ? 0.065 : 0.14, i % 2 ? light : cable, 112)
+  }
+  for (let i = 0; i < 27; i++) {
+    const r = 4.72 - (3.57 * i) / 27
+    for (let j = 0; j < 44; j++) {
+      const a = ((j + 0.21 * i) * TAU) / 44
+      conductor.box(
+        (j + i) % 11 === 0 ? '!#fffacd' : i % 3 === 0 ? '#7b3363' : j % 2 ? '#cf5317' : '#ffac3f',
+        r * cos(a),
+        r * sin(a),
+        -i,
+        0.26,
+        r * 0.134,
+        0.24,
+        0,
+        0,
+        a,
+      )
+    }
+  }
+  conductor.build()
+  const lightCore = glow(shell, 0, 0, -24, 9, '#ff7623')
+  return (s, t) => {
+    const enter = ease(0.605, 0.641, s.position),
+      exit = ease(0.65, 0.669, s.position)
+    shell.visible = enter > 0 && exit < 1
+    if (!shell.visible) return
+    shell.position.set(-0.8 * (1 - enter), -0.58 * (1 - enter), 3.5 + 16.9 * enter + 16 * exit)
+    const radius = 0.042 + enter * 0.958
+    shell.scale.set(radius, radius, 1)
+    shell.rotation.z = -enter * 2.47 - exit * 1.43 + t * 0.115
+    lightCore.material.opacity = 0.79 * (1 - exit)
   }
 }

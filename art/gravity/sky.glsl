@@ -34,7 +34,7 @@ vec3 sky(vec2 q,float dark){
   disc*=mix(1.,moon,dark);
   col+=mix(vec3(.37,.156,.042),vec3(.122,.175,.247),dark)*exp(-5.*d);
   col=mix(col,mix(mix(vec3(1.,.657,.164),vec3(1.,.964,.725),smoothstep(-rad,rad,orb.y)),vec3(1.,.976,.779),dark),disc);
-  for(int j=0;j<3;j++){
+  if(pulse<1. && memory<1. && patchLight<1.) for(int j=0;j<3;j++){
     float i=float(j);
     vec2 f=q*vec2(3.55,8.)+vec2(i*4.1+.009*clockT,0.);
     float h=noise(f)*.82+.15*noise(f*3.)+.09*noise(f*8.1);
@@ -81,6 +81,11 @@ void main(){
   vec3 color=sky(mix(q,-q,dark),dark);
   float dist=length(p);
   float swell=sin((dist-1.24*blast)*53.)*exp(-15.*abs(dist-.72*blast))*blast*(1.-blast);
+  vec4 model;
+  if(river<=.001){
+    model=texture2D(city,v+p*.092*swell/asp);
+    color=paint(model,color);
+  }else{
   float ocean=noise(q*vec2(16.,191.)+clockT*vec2(.25,-.4));
   float ripple=(ocean-.5)+.46*(noise(q*vec2(42.,430.)-clockT*.63)-.5);
   float below=1.-smoothstep(-.028,.006,p.y);
@@ -89,9 +94,9 @@ void main(){
   float wet=river*max(below*fade,.30*pane);
   vec2 off=fwd*vec2(.0065,.009)*ripple*wet;
   vec2 uv=v+(off+p*.092*swell)/asp;
-  vec4 model=texture2D(city,uv);
+  model=texture2D(city,uv);
   color=paint(model,color);
-  if(river>.001){
+
     vec2 mirror=vec2(q.x+.018*ripple,-y+.027*ripple);
     vec4 ref=texture2D(city,origin+fwd*mirror/asp);
     vec3 surf=mix(vec3(.13,.136,.36),vec3(.99,.493,.29),smoothstep(-.073,.073,y));

@@ -313,7 +313,7 @@ export function meter(parent) {
   const arcs = Array.from({ length: 10 }, (_, i) => electric(tunnel, i % 3 ? white : hot, (i * TAU) / 10))
   const energy = glow(tunnel, 0, 0, -6, 4.52, '#ff9427', 1)
   const central = glow(tunnel, 0, 0, -5.9, 2.35, '#fff9a8', 1)
-  return (s, t, x, y, kick) => {
+  return (s, t, x, y, kick, play) => {
     root.visible = s.p > 0.182
     if (!root.visible) return model
     const enter = ease(0.182, 0.38, s.p)
@@ -332,6 +332,10 @@ export function meter(parent) {
     frame.visible = s.p > 0.191
     core.material.opacity = 0.11 + 0.12 * sin(t * 3) + s.split
     hand.rotation.z = mix(3.59, 0.62, ease(0.373, 0.487, s.p)) + 0.064 * sin(t * 2.7) - kick * 0.45
+    const audit = play?.mode === 'audit' ? play.signal : 0
+    hand.rotation.z -= audit * 1.05
+    core.material.opacity += audit * 0.67
+    play?.pin('bill', model, 2.39, 1.17, 0.55)
     const inside = s.split + 1 - ease(0.279, 0.366, s.p)
     tunnel.visible = inside > 0.001
     if (tunnel.visible) {
@@ -355,6 +359,5 @@ export function meter(parent) {
       o.rotation.x = 0.22 * cos(i + s.p * 5) + 0.48 * inside
       o.position.z = inside * (i - 2) * 0.77
     })
-    return model
   }
 }

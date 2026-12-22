@@ -1,78 +1,105 @@
 import * as T from 'three'
-import { motion, stops, names, beats, labels, releaseStop, nearest, clamp, mix, ease } from './motion.js'
+import {
+  motion,
+  stops,
+  reading,
+  labels,
+  releaseStop,
+  nearest,
+  clamp,
+  mix,
+  ease,
+  slug,
+  fromSlug,
+  chapterOf,
+  nextStop,
+} from './motion.js'
 import { world } from './world.js'
+import { interactions } from './interactions.js'
 
 const $ = (s) => document.querySelector(s)
-const controls = [...document.querySelectorAll('nav button')]
+const controls = [...document.querySelectorAll('nav [data-stop]')]
 const play = $('#play'),
   cue = $('#cue'),
   slider = $('input'),
   rail = $('#track'),
   output = $('output')
 const muted = matchMedia('(prefers-reduced-motion: reduce)')
-const ink = '#201d29',
-  cream = '#fff4da'
+const index = $('#index'),
+  header = $('header'),
+  footer = $('footer')
 const sections = ['intro', 'uncia', 'jan', 'qapp', 'power', 'clinic'].map((key) => $('#' + key))
 const briefs = [...document.querySelectorAll('.briefs p')]
-const release = $('#release')
-const readingStops = [...stops, releaseStop].sort((a, b) => a - b)
-const cues = [
-  [0.101, stops[1], 'Explore experience'],
-  [0.168, releaseStop, 'Follow Pulse'],
-  [0.31, stops[2], 'Next · Jan Elaaj'],
-  [0.447, stops[3], 'Next · Qapp.ai'],
-  [0.738, stops[4], 'Next · UrjaLens'],
-  [0.795, 1, 'Turn the river'],
-  [0.973, 1, 'Next · Claimline'],
-  [2, 0, 'Back to India Gate'],
-]
-const cueAt = (u) => cues.find(([until]) => u < until)
 const pointer = new T.Vector2(),
   mouse = new T.Vector2()
-function write(el, s) {
-  if (el.textContent !== s) el.textContent = s
+const cues = [
+  'Next · Uncia',
+  'Next · Pulse',
+  'Next · Jan Elaaj',
+  'Next · Qapp.ai',
+  'Next · UrjaLens',
+  'Turn the river',
+  'Get in touch',
+]
+const write = (el, value) => {
+  if (el.textContent !== value) el.textContent = value
 }
+const announce = (msg) => write($('#announcement'), msg)
+const cueIndex = (p) => reading.indexOf(nextStop(p, true)) - 1
 function ui(s) {
+  const p = s.position
   sections.forEach((el, i) => {
     const f = s[el.id]
-    el.style.opacity = f
-    el.style.translate = '0 ' + (1 - f) * (s.u >= stops[i] ? -38 : 38) + 'px'
-    el.style.visibility = f > 0.002 ? 'visible' : 'hidden'
-    el.inert = f < 0.76
+    const hidden = f < 0.14
+    if (el.hidden !== hidden) el.hidden = hidden
+    if (hidden) return
+    if (el.inert) el.inert = false
+    el.style.opacity = Math.min(1, 1.8 * f)
+    el.style.translate = '0 ' + (1 - f) * (p > stops[i] ? -20 : 20) + 'px'
   })
-  briefs.forEach((el, i) => {
-    const fade = i ? ease(0.46, 0.77, s.brief) : 1 - ease(0.23, 0.54, s.brief)
-    el.style.translate = '0 ' + 16 * (i - s.brief) + 'px'
-    el.style.opacity = fade
-    el.setAttribute('aria-hidden', String(i !== Number(s.brief >= 0.5)))
-  })
-  const later = s.brief >= 0.5
-  write(release.firstChild, later ? 'Launch the release ' : 'Follow the release ')
+  briefs[0].hidden = s.brief >= 0.5
+  briefs[1].hidden = s.brief < 0.5
   const dark = s.patch > 0.59 || (s.p > 0.111 && s.p < 0.368) || s.p > 0.566
-  const header = $('header'),
-    footer = $('footer')
-  header.style.color = dark ? cream : ink
-  header.style.opacity = 0.13 + 0.87 * (1 - s.center)
-  header.style.visibility = s.center > 0.94 ? 'hidden' : 'visible'
-  footer.classList.toggle('end', s.p > 0.842)
-  footer.style.color = (s.p < 0.095 && s.patch < 0.59) || s.p > 0.816 ? ink : cream
-  // The river only crosses the right-hand controls in the wide layout.
+  header.classList.toggle('dark', dark)
+  header.classList.toggle('crossing', s.center > 0.3)
+  footer.classList.toggle('crossing', s.center > 0.3)
+  footer.classList.toggle('dark', (s.p >= 0.095 || s.patch >= 0.59) && s.p < 0.816)
   const wide = innerWidth / innerHeight >= 0.9
-  cue.style.color = wide && s.power > 0.35 ? ink : wide && s.clinic > 0.35 ? cream : 'inherit'
-  footer.style.textShadow = s.center > 0.55 ? '0 1px 6px #25162e' : 'none'
-  const active = s.u > 0.08 && s.u < 0.271 ? 1 : stops.indexOf(nearest(s.u, stops))
-  controls.forEach((e, i) =>
-    active === i ? e.setAttribute('aria-current', 'step') : e.removeAttribute('aria-current'),
+  cue.style.color =
+    wide && s.power > 0.35 ? 'var(--ink)' : wide && s.clinic > 0.35 ? 'var(--paper)' : 'inherit'
+  const current = chapterOf(p)
+  for (const [i, e] of controls.entries()) {
+    if (e.hasAttribute('aria-current') !== (current === i)) {
+      if (current === i) e.setAttribute('aria-current', 'step')
+      else e.removeAttribute('aria-current')
+    }
+  }
+  write($('#chapters span'), labels[current])
+  write(
+    $('#hint'),
+    p > 0.94
+      ? cues[6]
+      : p > 0.765
+        ? 'Next · Claimline'
+        : p < 0.016
+          ? 'Scroll to explore'
+          : cues[cueIndex(p)],
   )
-  cue.classList.toggle('rewind', s.u >= 0.973)
-  write($('#hint'), s.u < 0.016 ? 'Scroll to explore' : cueAt(s.u)[2])
-  rail.style.setProperty('--progress', 100 * s.u + '%')
-  slider.value = Math.round(1000 * s.u)
-  slider.setAttribute(
-    'aria-valuetext',
-    labels[beats.indexOf(nearest(s.u))] + ' · ' + Math.round(100 * s.u) + '%',
-  )
-  write(output, String(Math.round(100 * s.u)).padStart(2, '0') + '%')
+  cue.classList.toggle('contacting', p > 0.94)
+  const percent = Math.round(p * 100)
+  rail.style.setProperty('--progress', 100 * p + '%')
+  if (slider.valueAsNumber !== Math.round(1000 * p)) slider.value = Math.round(1000 * p)
+  const value = labels[current] + ' · ' + percent + '%'
+  if (slider.getAttribute('aria-valuetext') !== value) slider.setAttribute('aria-valuetext', value)
+  write(output, String(percent).padStart(2, '0') + '%')
+}
+function fallback() {
+  document.body.classList.add('flat')
+  $('main').hidden = true
+  if (!index.open) index.show()
+  index.classList.remove('directory')
+  index.scrollTop = 0
+  for (const e of index.querySelectorAll('button')) e.disabled = true
 }
 function run() {
   const renderer = new T.WebGLRenderer({
@@ -96,15 +123,21 @@ function run() {
     travel = null,
     manual = false,
     playing = false
+  let quality = 1,
+    count = 0,
+    slow = 0,
+    fastWindows = 0,
+    dirty = true,
+    paused = false
+  history.scrollRestoration = 'manual'
   function size() {
     const w = innerWidth,
       h = innerHeight
-    renderer.setPixelRatio(Math.min(2, devicePixelRatio, Math.sqrt(2621440 / (w * h))))
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio, Math.sqrt(2097152 / (w * h))))
     renderer.setSize(w, h, false)
     length = Math.max(1, document.documentElement.scrollHeight - h)
     old = -1
   }
-  size()
   const sync = () => scrollTo({ top: position * length, behavior: 'instant' })
   function stop() {
     travel = null
@@ -114,21 +147,70 @@ function run() {
     play.classList.remove('running')
     playing = false
   }
-  function go(to) {
+  function save(to, push = false) {
+    const hash = '#' + slug(to)
+    if (location.hash !== hash) history[push ? 'pushState' : 'replaceState'](null, '', hash)
+  }
+  function jump(to, push = false) {
     stop()
     manual = false
-    if (muted.matches) {
-      position = to
-      sync()
-      return
-    }
-    travel = {
-      from: position,
-      to,
-      start: performance.now(),
-      duration: Math.min(5400, 660 + Math.abs(position - to) * 13200),
+    position = previous = to
+    old = -1
+    kick = 0
+    sync()
+    save(to, push)
+    announce(to === releaseStop ? 'Pulse release' : labels[chapterOf(to)])
+  }
+  function go(to, animate = false) {
+    stop()
+    controls3D.close(false)
+    if (!animate || muted.matches || Math.abs(position - to) > 0.31) jump(to, true)
+    else {
+      manual = false
+      travel = {
+        from: position,
+        to,
+        start: performance.now(),
+        duration: Math.min(1670, 470 + Math.abs(position - to) * 5300),
+      }
     }
   }
+  const controls3D = interactions({
+    stop,
+    jump,
+    reduced: muted,
+    announce,
+    invalidate: () => {
+      dirty = true
+    },
+    launch: () => go(stops[2], true),
+  })
+  function openIndex(chapters = false) {
+    stop()
+    paused = true
+    document.body.classList.add('paused')
+    index.classList.toggle('directory', chapters)
+    index.showModal()
+    index.scrollTop = 0
+    $('#close').focus({ preventScroll: true })
+  }
+  function resume() {
+    document.body.classList.remove('paused')
+    paused = false
+    old = -1
+    last = performance.now()
+  }
+  index.addEventListener('close', () => {
+    if (paused && !index.open) resume()
+  })
+  $('#close').onclick = () => index.close()
+  index.addEventListener('click', (e) => {
+    if (e.target === index) index.close()
+  })
+  $('#overview').onclick = () => openIndex()
+  $('#chapters').onclick = () => openIndex(true)
+  $('#chapters').setAttribute('aria-label', 'Chapters')
+  size()
   addEventListener('resize', () => {
     size()
     sync()
@@ -137,8 +219,9 @@ function run() {
     addEventListener(
       name,
       (e) => {
-        if (e.type === 'wheel' || !e.target.closest('#play')) stop()
-        if (e.type === 'wheel' || !e.target.closest('#track')) manual = false
+        if (paused) return
+        if (name === 'wheel' || !e.target.closest('#play')) stop()
+        if (name === 'wheel' || !e.target.closest('#track')) manual = false
       },
       { passive: true },
     )
@@ -147,6 +230,7 @@ function run() {
       stop()
       return
     }
+    controls3D.close(false)
     travel = null
     manual = false
     playing = true
@@ -157,113 +241,147 @@ function run() {
   })
   slider.addEventListener('input', () => {
     stop()
+    controls3D.close(false)
     manual = true
     position = slider.valueAsNumber / 1000
+    if (muted.matches) position = nearest(position)
     sync()
   })
-  slider.addEventListener('change', () => {
-    if (!muted.matches) manual = false
-  })
-  document
-    .querySelectorAll('[data-stop]')
-    .forEach((el) => el.addEventListener('click', () => go(stops[el.dataset.stop])))
-  cue.addEventListener('click', () => go(cueAt(position)[1]))
-  release.addEventListener('click', () => go(position < 0.168 ? releaseStop : stops[2]))
+  slider.addEventListener('change', () => (manual = false))
+  document.querySelectorAll('[data-stop]').forEach((el) =>
+    el.addEventListener('click', () => {
+      if (index.open) {
+        index.close()
+        resume()
+      }
+      go(stops[el.dataset.stop], el.closest('section') !== null)
+      if (!el.closest('header')) $('.mark').focus({ preventScroll: true })
+    }),
+  )
+  cue.onclick = () => (position > 0.94 ? openIndex() : go(nextStop(position, true), true))
   addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.altKey || e.metaKey || e.target === slider) return
-    if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
-      e.preventDefault()
-      if (e.key === 'Home' || e.key === 'End') go(e.key === 'End' ? 1 : 0)
-      else
-        go(
-          e.key === 'ArrowLeft'
-            ? (steps()
-                .filter((x) => x < position - 0.017)
-                .pop() ?? 0)
-            : (steps().find((x) => x > position + 0.017) ?? 1),
-        )
-    } else if ([' ', 'PageUp', 'PageDown', 'ArrowDown', 'ArrowUp', 'Escape'].includes(e.key)) {
+    if (e.ctrlKey || e.altKey || e.metaKey || paused) return
+    if (e.target === slider && !muted.matches) return
+    if (e.key === 'Escape') {
       stop()
-      manual = false
+      return
     }
+    const first = e.key === 'Home',
+      end = e.key === 'End'
+    const forward = ['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)
+    if (first || end || forward || ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+      e.preventDefault()
+      go(first ? 0 : end ? 1 : nextStop(position, forward))
+      if (!e.target.closest('header,footer')) $('.mark').focus({ preventScroll: true })
+    } else if (e.key === ' ') stop()
   })
   addEventListener('pointermove', (e) => {
-    if (!muted.matches && e.pointerType === 'mouse')
+    if (!muted.matches && e.pointerType === 'mouse' && !paused)
       pointer.set(e.clientX / innerWidth - 0.5, 0.5 - e.clientY / innerHeight)
   })
   document.documentElement.addEventListener('pointerleave', () => pointer.set(0, 0))
   muted.addEventListener('change', () => {
-    stop()
-    manual = false
     pointer.set(0, 0)
     mouse.set(0, 0)
-    kick = 0
-    old = -1
+    jump(nearest(position))
   })
-  function steps() {
-    return muted.matches ? readingStops : beats
-  }
   function chapter() {
-    const hash = location.hash.slice(1).toLowerCase()
-    const target = hash === 'pulse' ? releaseStop : stops[names.indexOf(hash)]
-    if (target === undefined) return
-    stop()
-    position = target
-    manual = false
-    sync()
-    old = -1
+    const target = fromSlug(location.hash.slice(1).toLowerCase()) ?? 0
+    if (index.open) index.close()
+    controls3D.close(false)
+    jump(target)
   }
   addEventListener('hashchange', chapter)
-  position = clamp(scrollY / length)
   chapter()
+  let saved = slug(position)
+  // Change render scale only after a sustained slowdown. Never resize the
+  // text/UI layer or degrade rendering because of intentionally idle frames.
+  function adapt(delta) {
+    if (delta < 5 || delta > 150) return
+    if (delta > 26) slow++
+    if (++count < 36) return
+    fastWindows = slow < 2 ? fastWindows + 1 : 0
+    if (slow > 9) quality = Math.max(0.72, quality - 0.14)
+    else if (fastWindows >= 5) {
+      quality = Math.min(1, quality + 0.07)
+      fastWindows = 0
+    }
+    count = slow = 0
+  }
+  let wasBusy = false
   function frame(now) {
-    const dt = Math.min((now - last) / 1000, 0.102)
-    if (document.hidden) {
+    if (document.hidden || paused) {
       last = now
       requestAnimationFrame(frame)
       return
     }
+    const delta = Math.max(0, now - last),
+      dt = Math.min(delta / 1000, 0.08)
     if (playing) {
-      const reading = ease(0.041, 0.014, Math.abs(position - nearest(position, readingStops)))
-      position = clamp(position + dt * mix(0.033, 0.013, reading))
+      const read = ease(0.055, 0.022, Math.abs(position - nearest(position)))
+      position = clamp(position + dt * mix(0.062, 0.018, read))
       sync()
       if (position >= 1) stop()
     } else if (travel) {
       const k = clamp((now - travel.start) / travel.duration)
       position = mix(travel.from, travel.to, ease(0, 1, k))
       sync()
-      if (k >= 1) travel = null
+      if (k >= 1) {
+        travel = null
+        announce(position === releaseStop ? 'Pulse release' : labels[chapterOf(position)])
+      }
     } else {
       const goal = clamp(scrollY / length)
-      if (manual || Math.abs(goal - position) < 0.00006) position = goal
-      else if (muted.matches) position = nearest(goal, readingStops)
-      else position = mix(position, goal, 1 - Math.exp(-11.4 * dt))
+      if (muted.matches) position = nearest(goal)
+      else if (manual || Math.abs(goal - position) < 0.0001) position = goal
+      else position = mix(position, goal, 1 - Math.exp(-17 * dt))
     }
     const change = old < 0 || Math.abs(old - position) > 0.000001
-    const velocity = Math.abs(position - previous) / Math.max(0.008, dt)
-    if (!change && (muted.matches || now - last < 32)) {
+    const busy =
+      change ||
+      dirty ||
+      (!muted.matches && (controls3D.active || mouse.distanceToSquared(pointer) > 0.00008))
+    if (!busy && (muted.matches || delta < 31)) {
       requestAnimationFrame(frame)
       return
     }
-    kick =
-      muted.matches || old < 0 ? 0 : mix(kick, clamp((velocity - 0.056) * 2.8), 1 - Math.exp(-7.2 * dt))
+    if (wasBusy && busy) adapt(delta)
+    if ((!busy || muted.matches) && quality < 1) {
+      // Drop back to full detail when the camera stops.
+      quality = 1
+      count = slow = fastWindows = 0
+    }
+    wasBusy = !!busy
+    const velocity = Math.abs(position - previous) / Math.max(0.008, dt)
+    kick = muted.matches || old < 0 ? 0 : mix(kick, clamp((velocity - 0.085) * 1.65), 1 - Math.exp(-8 * dt))
     if (!muted.matches) clock += dt
-    mouse.lerp(pointer, 1 - Math.exp(-6.4 * dt))
+    mouse.lerp(pointer, 1 - Math.exp(-7.4 * dt))
     const s = motion(position)
-    draw(s, innerWidth, innerHeight, clock, mouse, kick)
+    controls3D.update(s, dt)
+    draw(s, innerWidth, innerHeight, clock, mouse, kick, controls3D, quality)
     if (change) ui(s)
-    previous = position
-    old = position
+    if (!travel && (change || saved !== slug(position))) {
+      const name = slug(position)
+      if (saved !== name || old < 0) save(position)
+      saved = name
+    }
+    previous = old = position
+    dirty = false
     last = now
     $('#message').hidden = true
     requestAnimationFrame(frame)
   }
+  renderer.domElement.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault()
+    paused = true
+    fallback()
+  })
   frame(performance.now())
 }
+index.close()
 try {
   run()
 } catch (e) {
   console.error(e)
-  $('#message').textContent =
-    'This 3D portfolio needs WebGL 2. Try a browser with hardware acceleration enabled.'
+  fallback()
 }

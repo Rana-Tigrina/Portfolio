@@ -14,18 +14,20 @@
   <header>
     <button class="mark" data-stop="0" aria-label="Munawwar Malook, return to India Gate"><svg viewBox="0 0 60 42"><path d="M5 39V13L29.5 37 55 13V39" stroke="currentColor" fill="none" stroke-width="8"/><circle cx="30" cy="8" r="6.2" fill="#fc5420"/></svg></button>
     <nav aria-label="Chapters">
-      <button data-stop="0" aria-current="step">India Gate</button>
+      <button id="chapters" aria-haspopup="dialog"><span>India Gate</span> <b>⌄</b></button>
+      <button class="home" data-stop="0" aria-current="step">India Gate</button>
       <button data-stop="1">Uncia</button>
       <button data-stop="2">Jan Elaaj</button>
       <button data-stop="3">Qapp.ai</button>
       <button data-stop="4">UrjaLens</button>
       <button data-stop="5">Claimline</button>
     </nav>
+    <div class="tools"><button id="overview" aria-haspopup="dialog">Overview <span aria-hidden="true">☰</span></button><a class="contact" href="mailto:munawwar9022@gmail.com">Contact ↗</a></div>
   </header>
   <section id="intro">
     <div class="micro">AI engineer <i></i> Delhi, India</div>
-    <h1>Munawwar<br><em>Malook</em><span>.</span></h1>
-    <p>I build AI systems, from the models to the interfaces people use. Currently at <strong>Uncia Technologies.</strong></p>
+    <h1>Munawwar <br><em>Malook</em><span>.</span></h1>
+    <p>At <strong>Uncia Technologies</strong>, I build AI that reads contracts. After hours, I build things like this little piece of Delhi. Try turning it.</p>
     <button class="primary" data-stop="1">Explore experience <b>↓</b></button>
   </section>
   <section class="role" id="uncia" inert>
@@ -33,37 +35,61 @@
     <h2>Uncia <br><em>Technologies</em><span>.</span></h2>
     <h3>AI Developer</h3>
     <div class="briefs">
-      <p>I build <strong>Pulse</strong>, our internal platform for automating the handoffs between sales, onboarding and delivery teams.</p>
-      <p>I work directly with leadership, demo changes to Pulse every day and use that feedback to shape our Friday release.</p>
+      <p>I build <strong>Pulse</strong> to turn signed agreements into project handoffs. Pick a floor to follow a sample project from sales to delivery.</p>
+      <p>I demo Pulse to leadership daily. Their feedback shapes what I build, test and ship each Friday. Explore the three floors to see how it works.</p>
     </div>
-    <button id="release" class="primary">Follow the release <b>↓</b></button>
+    <button class="primary" data-demo="sales">Explore Pulse <b>+</b></button>
   </section>
   <section class="role" id="jan" inert>
     <div class="micro">Experience 02 <i></i> Dec 2024 – Jul 2025</div>
     <h2>Jan <em>Elaaj</em><span>.</span></h2>
     <h3>AI Engineer</h3>
-    <p>I built a conversation system that identifies symptoms in text and brings relevant details from earlier sessions into the next conversation.</p>
-    <div class="stack">BioClinicalBERT · Pinecone · Gemini</div>
+    <p>I built a system that finds symptoms in text and retrieves relevant moments from earlier conversations.</p>
+    <button class="primary" data-demo="memory">Recall a session <b>+</b></button>
   </section>
   <section class="role" id="qapp" inert>
     <div class="micro">Experience 03 <i></i> Jun – Sep 2024</div>
     <h2>Qapp<em>.ai</em><span>.</span></h2>
     <h3>AI Engineer Intern</h3>
-    <p>I built a drag-and-drop editor for connecting language models to tools, video interview APIs and a browser interface for deploying models.</p>
-    <div class="stack">Visual editor · Llama · Mistral</div>
+    <p>I built a visual editor for AI agents, video interview APIs and a browser interface for deploying Llama and Mistral.</p>
+    <button class="primary" data-demo="jack">Connect the cable <b>+</b></button>
   </section>
   <section id="power" inert>
     <div class="micro">Project 01 <i></i> Energy</div>
     <h2>Urja<em>Lens</em><span>.</span></h2>
     <p>I built an AI auditor that checks Delhi electricity bills and traces each discrepancy to a tariff rule.</p>
-    <a class="primary" href="https://github.com/Rana-Tigrina/UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs" target="_blank" rel="noopener">View on GitHub <b>↗</b></a>
+    <button class="primary" data-demo="bill">Audit a bill <b>+</b></button>
+    <a class="repo" href="https://github.com/Rana-Tigrina/UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs" target="_blank" rel="noopener">View on GitHub <b>↗</b></a>
   </section>
   <section id="clinic" inert>
     <div class="micro">Project 02 <i></i> Healthcare</div>
     <h2>Claim<em>line</em><span>.</span></h2>
     <p>I built five AI agents that check a draft medical claim against the payer agreement and flag missing evidence before submission.</p>
-    <a class="primary" href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor" target="_blank" rel="noopener">View on GitHub <b>↗</b></a>
+    <button class="primary" data-demo="claim">Check a claim <b>+</b></button>
+    <a class="repo" href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor" target="_blank" rel="noopener">View on GitHub <b>↗</b></a>
   </section>
+  <section id="detail" hidden aria-live="polite" aria-atomic="true">
+    <button id="leave">← <span></span></button>
+    <div class="micro"></div>
+    <h2></h2>
+    <p></p>
+    <div class="sample"><strong></strong><span></span></div>
+    <button id="signing" class="primary" hidden>On signing</button>
+    <button id="action" class="primary"></button>
+    <a class="repo" id="source" target="_blank" rel="noopener">GitHub ↗</a>
+  </section>
+  <div id="spots" aria-label="Explore the model" role="group">
+    <button data-pin="gate" aria-label="Rotate India Gate">↔ <span>Drag to turn</span></button>
+    <button data-pin="sales" aria-label="Explore floor 1, Sales"><span>1</span></button>
+    <button data-pin="pulse" aria-label="Explore floor 2, Pulse AI"><span>2</span></button>
+    <button data-pin="live" aria-label="Explore floor 3, Delivery"><span>3</span></button>
+    <button data-pin="memory" aria-label="Recall a session"><span>+</span></button>
+    <button data-pin="jack" aria-label="Drag cable or select model"><span>↔</span></button>
+    <button data-pin="socket" aria-label="Connect to Agent"><span>+</span></button>
+    <button data-pin="bill" aria-label="Inspect the meter"><span>+</span></button>
+    <button data-pin="claim" aria-label="Inspect the claim"><span>+</span></button>
+  </div>
+  <div id="announcement" role="status" class="sr-only"></div>
   <footer>
     <button id="cue"><span class="circle"><svg viewBox="0 0 22 22"><path d="M11 2v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.65"/></svg></span><span id="hint">Scroll to explore</span></button>
     <div class="timeline">
@@ -75,8 +101,31 @@
     </div>
   </footer>
   <div id="message" role="status">Building Delhi…</div>
-  <noscript>Enable JavaScript to explore the 3D portfolio.</noscript>
+  
 </main>
+<dialog aria-label="Portfolio overview" id="index" open>
+  <div class="sheet">
+    <div class="sheetbar"><div class="micro">Portfolio <i></i> Delhi, India</div><button id="close">Close &nbsp; ×</button></div>
+    <h2>Munawwar <em>Malook</em><span>.</span></h2>
+    <p>I’m an AI engineer in Delhi. I build software that lets people check what an AI has read, correct it and decide what happens next. My research explores how technology changes the way we learn and communicate.</p>
+    <div class="links"><a class="primary" href="Munawwar-Malook.pdf" download>Résumé ↓</a><a href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a><a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <button data-stop="0" class="return">Explore in 3D · India Gate ↗</button>
+    <h3>Experience</h3>
+    <article><button data-stop="1">Uncia Technologies</button><small>AI Developer · Nov 2026 – Present</small><p>I build Pulse. It reads project terms from agreements, shows the source behind each field and gives teams a way to verify what passes from sales to delivery. I demo changes daily and ship on Fridays.</p></article>
+    <article><button data-stop="2">Jan Elaaj</button><small>AI Engineer · Dec 2024 – Jul 2025</small><p>I used BioClinicalBERT to extract symptoms, Pinecone to retrieve earlier conversations and Gemini to ask follow-up questions.</p></article>
+    <article><button data-stop="3">Qapp.ai</button><small>AI Engineer Intern · Jun – Sep 2024</small><p>I built a drag-and-drop editor for AI agents, APIs for video interviews and a browser interface for deploying Llama and Mistral.</p></article>
+    <h3>Selected projects</h3>
+    <article><button data-stop="4">UrjaLens</button><a href="https://github.com/Rana-Tigrina/UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs" target="_blank" rel="noopener">GitHub ↗</a><p>Python recalculates electricity charges. The auditor links each discrepancy to the relevant Delhi tariff rule.</p></article>
+    <article><button data-stop="5">Claimline</button><a href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor" target="_blank" rel="noopener">GitHub ↗</a><p>Five agents compare a draft medical claim with a payer agreement and surface missing evidence for a human reviewer.</p></article>
+    <h3>Research</h3>
+    <article><a href="https://ieeexplore.ieee.org/document/11735829" target="_blank" rel="noopener">The Impact of AI Educational Tools on Cognitive Processes ↗</a><small>IEEE · Systematic review</small></article>
+    <article><a href="https://doi.org/10.1201/9781003731689-3" target="_blank" rel="noopener">Beyond Words · Eye gaze and facial expressions in teletherapy ↗</a><small>CRC Press · Book chapter</small></article>
+    <h3>Education</h3>
+    <article><strong>IIT Madras</strong><small>B.S. in Data Science and Applications · 2025</small></article>
+    <a class="primary" href="mailto:munawwar9022@gmail.com">Contact me ↗</a>
+  </div>
+</dialog>
+<noscript><style>main,#close,.return{display:none}body{height:auto}</style></noscript>
 <script>/*BUNDLE*/</script>
 </body>
 </html>

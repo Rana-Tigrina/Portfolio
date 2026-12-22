@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { kit, group, ring, v, metal, basic, wire, glow, PI, TAU, sin, cos } from './craft.js'
-import { ink, ivory, gold, mint, red, flexibleTube } from './workshop.js'
+import { ink, ivory, gold, mint, red, plate, flexibleTube } from './workshop.js'
 import { ease, mix } from './motion.js'
 
 // The centre of the dial is a suspended broadcast microphone. Its swivel,
@@ -142,9 +142,10 @@ function echo(parent) {
     for (let j = 0; j < 3; j++)
       k.box(j === 1 ? gold : ink, -0.14 * j, -0.186 - j * 0.125, 0.143, 1.51 - 0.28 * j, 0.042, 0.032)
     k.build()
+    if (!i) plate(o, 'EARLY WAKING', 0, -0.244, 0.19, 1.57, 0.35, ivory, ink)
     slips.push(o)
   }
-  return (s, t) => {
+  return (s, t, recall) => {
     const open = ease(0.249, 0.319, s.u)
     const stretch = ease(0.371, 0.425, s.u)
     const twist = s.rewind
@@ -179,7 +180,15 @@ function echo(parent) {
       const a = 2.47 + i * 1.96 + 1.14 * ease(0.28, 0.39, s.u) + t * 0.051
       o.position.set(5.42 * cos(a), 4.242 * sin(a), 1.89 * sin(1.71 * a) + 0.24 + stretch * 6)
       o.rotation.set(0.11 * cos(a), 0.36 * sin(a), 0.31 * cos(a) + stretch * PI)
-      o.scale.setScalar((0.98 + sin(a) * 0.18) * (1 - ease(0.386, 0.417, s.u)))
+      if (i === 0 && recall) {
+        o.position.lerp(pos.position.set(0.67, 1, 4.6), recall)
+        o.rotation.x *= 1 - recall
+        o.rotation.y *= 1 - recall
+        o.rotation.z = mix(o.rotation.z, 0.18, recall)
+      }
+      o.scale.setScalar(
+        (1 + (i === 0 ? 1.54 * recall : 0)) * (0.98 + sin(a) * 0.18) * (1 - ease(0.386, 0.417, s.u)),
+      )
     })
   }
 }
@@ -188,7 +197,7 @@ export function sessions(parent) {
   const mic = voice(g),
     dial = clock(g),
     wave = echo(g)
-  return (s, t, mouse) => {
+  return (s, t, mouse, play) => {
     g.visible = s.u > 0.254 && s.u < 0.446
     if (!g.visible) return
     const land = ease(0.253, 0.309, s.u)
@@ -203,6 +212,7 @@ export function sessions(parent) {
     )
     mic(s, t)
     dial(s, t)
-    wave(s, t)
+    wave(s, t, play?.mode === 'recall' ? play.signal : 0)
+    play?.pin('memory', g, 2.34, 1.68, 1.25)
   }
 }

@@ -267,9 +267,11 @@ function railway(g) {
     if (!i) glow(o, 0.61, 0.41, 0, 1.33, '#ffac22')
     cars.push(o)
   }
-  return (u, t) =>
+  return (u, t, focus, level, blocked) =>
     cars.forEach((o, i) => {
-      const step = 0.272 + 1.895 * ease(0.112, 0.231, u) + 0.046 * sin(t * 0.73)
+      const step =
+        mix(0.272 + 1.895 * ease(0.112, 0.231, u), 0.215 + level * 0.962, focus) +
+        (blocked ? 0 : 0.046 * sin(t * 0.73))
       const f = step - (i * 0.2) / Math.max(4.1, 6.3 - step)
       o.position.copy(track(f))
       o.rotation.set(0, TAU * (f - 0.19) + 0.032, 0.106, 'YXZ')
@@ -351,43 +353,79 @@ export function pulse(parent) {
     k.build()
     gears.push(axis)
   }
-  return (s, t, mouse) => {
+  const markers = decks.map((deck, i) => {
+    const orbit = group(deck)
+    ring(orbit, 0, 0.14, 0, radii[i] + 0.06, 0.047, basic('#fff2a0'), 80).rotation.x = PI / 2
+    for (let j = 0; j < 4; j++) {
+      const a = (j * PI) / 2
+      glow(orbit, radii[i] * cos(a), 0.2, radii[i] * sin(a), 2.77, '#ffb540')
+    }
+    return orbit
+  })
+  return (s, t, mouse, play) => {
     const u = s.u
     g.visible = u > 0.044 && u < 0.304
     if (!g.visible) return
+    const focus = play?.focus || 0,
+      level = play?.level || 0
     const rise = ease(0.044, 0.108, u)
     const pan = ease(0.099, 0.234, u)
     const ignition = ease(0.212, 0.258, u)
     const takeoff = ease(0.243, 0.295, u)
-    g.position.set(0, -0.3 - s.macro * 2.52 - s.lift * 23 + 0.11 * sin(t * 0.91), 0)
+    g.position.set(0, -0.3 - s.macro * 0.87 - s.lift * 23 + 0.11 * sin(t * 0.91), 0)
     g.rotation.set(
       0.203 + 0.128 * sin(pan * PI) - s.macro * 0.23 + mouse.y * 0.146,
       -1.45 * (1 - rise) - 0.44 + 0.91 * pan + 0.25 * mouse.x + 0.045 * sin(t * 0.59),
       0.024 * sin(t * 0.63),
       'YXZ',
     )
-    g.scale.setScalar((0.21 + 0.79 * rise) * (1 + 0.31 * s.macro))
+    g.scale.setScalar((0.21 + 0.79 * rise) * (1 + 0.02 * s.macro))
+    // Raise the selected deck into the lens. Keep the rest of the city
+    // on its axis so visitors can follow the carriage to the next floor.
+    const z = 1.26 + level * 0.127
+    const tilt = 0.175 + 0.04 * mouse.y
+    const targetY = -(floors[0] + 3.36 * level + 1.04) * z * cos(tilt)
+    g.position.y = mix(g.position.y, targetY, focus)
+    g.scale.setScalar(mix(g.scale.x, z, focus))
+    g.rotation.x = mix(g.rotation.x, tilt, focus)
+    g.rotation.y = mix(g.rotation.y, -0.3 + 0.27 * level + 0.19 * mouse.x, focus)
     decks.forEach((o, j) => {
       const part = ease(0.048 + 0.008 * j, 0.087 + 0.008 * j, u)
-      o.position.y = floors[j] * mix(1.84, 1, part)
+      const weight = play?.floorWeights[j] || 0
+      o.position.y = floors[j] * mix(1.84, 1, part) + (j - level) * focus * 0.94
+      o.position.z = weight * 1.05
+      markers[j].visible = weight > 0.1
+      markers[j].rotation.y = t * 0.83
       o.rotation.y = (j % 2 === 1 ? -1 : 1) * (1 - part) * 2.4
-      o.scale.setScalar(Math.max(0.001, part))
+      o.scale.setScalar(Math.max(0.001, part) * (1 - 0.53 * (focus - weight)))
+      play?.pin(
+        ['sales', 'pulse', 'live'][j],
+        o,
+        j === 1 ? -3.51 : 2.53,
+        j === 2 ? 1.37 : 1.13,
+        j === 2 ? 1.56 : 2.74,
+      )
     })
+    rails.position.y = focus * (level - 1) * 0.82
     rails.scale.setScalar(Math.max(0.001, ease(0.07, 0.114, u)))
-    train(u, t)
+    const blocked = play?.blocked
+    train(u, t, focus, level, blocked)
+    markers[1].children[0].material.color.set(blocked ? '#ff351b' : '#fff2a0')
     meters.forEach(({ bat, i, pos, scale }) => {
       bar.position.copy(pos)
       bar.scale.copy(scale)
-      bar.scale.y =
-        0.19 + 0.62 * Math.abs(sin(t * 2.9 + 0.86 * pos.x + pan * 7) * cos(4.1 * pos.x - t * 1.5))
+      bar.scale.y = blocked
+        ? 0.09
+        : 0.19 + 0.62 * Math.abs(sin(t * 2.9 + 0.86 * pos.x + pan * 7) * cos(4.1 * pos.x - t * 1.5))
       bar.updateMatrix()
       bat.setMatrixAt(i, bar.matrix)
       bat.instanceMatrix.needsUpdate = true
     })
-    gears.forEach((o, j) => (o.rotation.z = (j ? 1 : -1) * (t * 0.81 + pan * 4)))
-    ship.g.position.y = 2.54 + takeoff * 32
+    if (!blocked) gears.forEach((o, j) => (o.rotation.z = (j ? 1 : -1) * (t * 0.81 + pan * 4)))
+    ship.g.position.y = decks[2].position.y + takeoff * 32
+    ship.g.position.z = decks[2].position.z
     trails(s, ship.g.position.y)
-    ship.g.scale.setScalar(Math.max(0.001, ease(0.084, 0.115, u)))
+    ship.g.scale.setScalar(Math.max(0.001, ease(0.084, 0.115, u)) * decks[2].scale.x)
     ship.fire.scale.set(ignition, ignition * (1.1 + 0.19 * sin(27 * t) + s.lift * 2.6), ignition)
     ship.fire.visible = ignition > 0.001
     steam(s, t, ease(0.227, 0.269, u))
