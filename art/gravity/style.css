@@ -2,9 +2,9 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #201d29;
-  --paper: #fff3df;
-  --accent: #fa521e;
+  --ink: #102d40;
+  --paper: #f0f6f1;
+  --accent: #a11c4c;
   --pad: clamp(26px, 5.35vw, 126px);
 }
 body {
@@ -129,9 +129,11 @@ section {
   top: 48%;
   width: 43.4%;
   transform: translateY(-50%);
-  will-change: transform, opacity;
-  opacity: 0;
+  will-change: translate;
   pointer-events: none;
+}
+section[inert] {
+  visibility: hidden;
 }
 section:not([inert]) :is(a, button) {
   pointer-events: auto;
@@ -145,7 +147,7 @@ section:not([inert]) :is(a, button) {
   color: var(--paper);
 }
 #qapp {
-  --accent: #ff956e;
+  --accent: #7ce6dd;
 }
 #uncia h2 {
   font-size: min(7.94vw, 12.5vh);
@@ -282,7 +284,7 @@ p {
   display: flex;
   align-items: center;
   gap: 15px;
-  width: clamp(220px, 23vw, 395px);
+  width: clamp(270px, 28vw, 425px);
 }
 #play {
   width: 36px;
@@ -340,7 +342,7 @@ input::-webkit-slider-thumb {
   height: 12px;
   border-radius: 10px;
   background: var(--accent);
-  box-shadow: 0 0 0 4px #fc64212b;
+  box-shadow: 0 0 0 4px #a11c4c2b;
 }
 input::-moz-range-thumb {
   border: none;
@@ -593,13 +595,13 @@ footer.crossing:before {
   position: absolute;
   z-index: -1;
   inset: -6vh calc(-1 * var(--pad)) -4vh;
-  background: linear-gradient(#fff0daec 35%, transparent);
+  background: linear-gradient(#eaf4f2ec 35%, transparent);
 }
 footer.crossing:before {
   transform: rotate(180deg);
 }
 .crossing.dark:before {
-  background: linear-gradient(#1b1636ec 35%, transparent);
+  background: linear-gradient(#102539ec 35%, transparent);
 }
 #cue.contacting svg {
   transform: rotate(225deg);
@@ -676,21 +678,21 @@ footer.crossing:before {
   color: var(--ink);
   height: 38px;
   border-radius: 30px;
-  background: #fff6e6eb;
-  box-shadow: 0 4px 12px #59304722;
+  background: #f2faf7eb;
+  box-shadow: 0 4px 12px #162a3e22;
   padding: 0 14px;
 }
 #spots button:not([data-pin='gate']) span {
   display: grid;
   place-items: center;
-  background: #fff8e7;
+  background: #f8fefc;
   color: #291c2b;
   min-width: 30px;
   height: 30px;
   border: 1.5px solid #332431;
   border-radius: 100%;
   box-shadow:
-    0 0 0 5px #fff7dc70,
+    0 0 0 5px #f6fffe70,
     0 4px 14px #36161a60;
   font:
     650 15px Tight,
@@ -702,7 +704,7 @@ footer.crossing:before {
 #spots button:not([data-pin='gate']):is(:hover, :focus-visible, .target) span,
 #spots button[data-pin='jack'] span,
 #spots.connected button[data-pin='socket'] span {
-  background: #ed4714;
+  background: #a11c4c;
   color: white;
   scale: 1.12;
 }
@@ -823,7 +825,7 @@ dialog::backdrop {
 }
 .sheet article button:not(:disabled):after {
   content: ' ↗';
-  color: #d23b0e;
+  color: #a11c4c;
   margin-left: 8px;
 }
 .sheet article button:disabled {
@@ -831,7 +833,7 @@ dialog::backdrop {
 }
 .sheet small {
   font-size: 14px;
-  color: #695a5b;
+  color: #3f5861;
 }
 .return {
   margin-top: 18px;
@@ -885,8 +887,8 @@ dialog::backdrop {
 }
 @media (max-aspect-ratio: 9/10) {
   .timeline {
-    width: 48%;
-    gap: 10px;
+    width: 52%;
+    gap: 7px;
   }
   .circle,
   #play {
@@ -936,7 +938,7 @@ dialog::backdrop {
     height: 25px;
     font-size: 13px;
     box-shadow:
-      0 0 0 3px #fff7dc9e,
+      0 0 0 3px #f6fffe9e,
       0 2px 9px #36161a77;
   }
   @media (max-height: 715px) {
@@ -1041,7 +1043,7 @@ dialog::backdrop {
     z-index: -1;
   }
   .inspecting #detail.dark:before {
-    background: linear-gradient(transparent, #151037d9 74%, transparent);
+    background: linear-gradient(transparent, #112737d9 74%, transparent);
   }
   #intro h1 {
     font-size: min(10.5vw, 6.25vh);
@@ -1051,11 +1053,6 @@ dialog::backdrop {
   }
 }
 /* Letterpress lettering, engraved chapter marks and a punched ticket. */
-:root {
-  --ink: #271b22;
-  --paper: #fff2da;
-  --accent: #cd3c12;
-}
 .etch {
   display: inline-block;
   width: 1.5em;
@@ -1107,7 +1104,7 @@ nav button[aria-current] .etch {
   color: var(--accent);
 }
 .dark {
-  --accent: #ff9461;
+  --accent: #7ce6dd;
 }
 .micro {
   letter-spacing: 0.135em;
@@ -1164,7 +1161,7 @@ p,
   display: inline-block;
   margin-left: 0.28em;
   vertical-align: -0.075em;
-  color: #b83e1b;
+  color: #a11c4c;
   transform: rotate(-14deg);
   opacity: 0.91;
   overflow: visible;
@@ -1203,7 +1200,7 @@ p,
 }
 .primary:hover,
 #clinic .primary:hover {
-  background: #bc391b;
+  background: #981443;
   color: white;
 }
 #cue .circle svg {
@@ -1230,7 +1227,7 @@ p,
   height: 15px;
   width: 9px;
   border-radius: 2px;
-  box-shadow: 0 0 0 2px #fff1d1;
+  box-shadow: 0 0 0 2px #f3fffe;
   transform: rotate(0);
 }
 #spots button:not([data-pin='gate']) span {
@@ -1240,8 +1237,8 @@ p,
     serif;
   color: var(--ink);
   border: 1px solid #292027;
-  outline: 2px solid #fff6e3;
-  background: #fff1d4;
+  outline: 2px solid #f2fbfa;
+  background: #f0f8f6;
 }
 #spots [data-pin='gate'] {
   border-radius: 4px;
@@ -1282,7 +1279,6 @@ p,
   }
 }
 @media (max-aspect-ratio: 9/10) {
-  h1#name,
   #intro h1 {
     font-size: min(13.7vw, 7vh);
     line-height: 0.98;
@@ -1332,9 +1328,6 @@ p,
     font-size: 17px !important;
   }
   @media (max-height: 720px) {
-    #intro h1 {
-      font-size: min(12vw, 6.6vh);
-    }
     #intro h1 br {
       display: none;
     }
@@ -1381,12 +1374,12 @@ p,
 #signing {
   margin-right: 10px;
   color: var(--ink);
-  background: #ffefd7;
+  background: #e8f3ee;
   border: 1px solid currentColor;
   mask: none;
 }
 #signing:hover {
-  background: #ffe0b8;
+  background: #cfebe4;
 }
 #spots [data-pin='jack'] .etch {
   width: 19px;
@@ -1395,10 +1388,10 @@ p,
 #spots button[data-pin='jack']:not([hidden]) span,
 #spots button.target:not([hidden]) span,
 #spots.connected button[data-pin='socket'] span {
-  background: #d44015;
-  color: #fff7dc;
+  background: #a11c4c;
+  color: #f6fffe;
 }
-.inspection #detail {
+.inspecting #detail {
   isolation: isolate;
 }
 .inspecting header:before,
@@ -1408,13 +1401,13 @@ p,
   pointer-events: none;
   z-index: -1;
   inset: -7vh calc(-1 * var(--pad)) -3vh;
-  background: linear-gradient(#fff2dad9, transparent);
+  background: linear-gradient(#f0f6f1d9, transparent);
 }
 .inspecting footer:before {
   transform: rotate(180deg);
 }
 .inspecting .dark:before {
-  background: linear-gradient(#1d173bb0, transparent);
+  background: linear-gradient(#122b3cb0, transparent);
 }
 @media (max-width: 580px) {
   #spots button:not([data-pin='gate']):hover:after {

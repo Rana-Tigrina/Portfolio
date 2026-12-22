@@ -16,7 +16,7 @@ function currents(root) {
   for (let j = 0; j < 3; j++) {
     const r = 8.41 + j * 0.49
     const o = group(bodies)
-    ring(o, 0, 0, 0, r, 0.015, basic(j === 1 ? '#ffe8a7' : '#fffbce'), 148)
+    ring(o, 0, 0, 0, r, 0.015, basic(j === 1 ? '#fafaf5' : '#c8f8fd'), 148)
     for (const d of [-1, 1]) {
       const ball = mesh(o, new T.SphereGeometry(0.089, 10, 8), basic('#ffffd5'), d * r, 0, 0)
       glow(ball, 0, 0, 0, 1.19, '#ffac37')
@@ -30,7 +30,7 @@ function currents(root) {
     const x = cos(a) * r,
       z = sin(a) * r,
       y = 3.38 * k.rand() + 0.72
-    const col = i % 3 ? '!#ff502b' : '!#ed2864'
+    const col = i % 3 ? '!#b71650' : '!#008b8a'
     const b = 0.107 + 0.18 * k.rand()
     k.add('spark', col, x, y, z, b, b * 1.48, 0.051, 0, 0.35, a * 0.068 + 0.3)
     for (let j = 0; j < 3; j++)
@@ -171,7 +171,7 @@ export function world(renderer) {
       for (const o of bank.children) if (o.visible) o.updateMatrixWorld(true)
     }
   }
-  const key = new T.DirectionalLight('#ffe5bd', 2.51)
+  const key = new T.DirectionalLight('#fff1dc', 2.51)
   key.position.set(-8, 14, 11)
   key.castShadow = true
   const shadowSize = compact ? 768 : 1280
@@ -179,15 +179,15 @@ export function world(renderer) {
   Object.assign(key.shadow.camera, { near: 1, far: 50, left: -13, right: 13, bottom: -13, top: 13 })
   key.shadow.normalBias = 0.025
   key.shadow.bias = -0.00024
-  const skyLight = new T.HemisphereLight('#fff7ee', '#db87b5', 1.63)
-  const rim = new T.DirectionalLight('#ffae62', 2.24)
+  const skyLight = new T.HemisphereLight('#ebfcff', '#84afbc', 1.63)
+  const rim = new T.DirectionalLight('#b5f4f9', 2.24)
   rim.position.set(9, 4, -6)
   const lamp = new T.PointLight('#ff7722', 0, 15, 1.5)
   lamp.position.set(0, 0, 2)
   scene.add(key, skyLight, rim, lamp)
-  const day = new T.Color('#fff1c8'),
+  const day = new T.Color('#fff5e4'),
     blue = new T.Color('#8ecbff'),
-    saffron = new T.Color('#fe9551'),
+    mist = new T.Color('#b3edff'),
     purple = new T.Color('#805dff')
   const bg = new T.Scene(),
     eye = new T.Camera()
@@ -306,7 +306,7 @@ export function world(renderer) {
     synth(s, t, mouse, play)
     hospital(s, t, mouse.x, mouse.y, play)
     key.color.copy(day).lerp(blue, side + 0.48 * s.memory + 0.29 * s.patch)
-    rim.color.copy(saffron).lerp(purple, side + 0.61 * s.memory + s.patch)
+    rim.color.copy(mist).lerp(purple, side + 0.61 * s.memory + s.patch)
     skyLight.intensity = 1.49 - 0.38 * side
     key.intensity = 2.33 - 0.45 * side
     lamp.intensity = 18 * flight + 13 * split + kick * 6.7 + 12 * s.surge

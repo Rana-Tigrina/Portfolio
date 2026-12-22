@@ -15,6 +15,10 @@ const result = await build({
 })
 const html =
   read('layout.html')
+    .replace('<!--KITE-->', () => read('kite.svg'))
+    .replace('KITEDATA', () =>
+      Buffer.from(read('kite.svg').replace('currentColor', '#102d43')).toString('base64'),
+    )
     .replace('<!--ENGRAVINGS-->', () => read('engravings.html'))
     .replace('DISPLAYFACE', () =>
       fs.readFileSync('type/fraunces-latin-400-normal.woff2').toString('base64'),
