@@ -50,6 +50,8 @@ npm run build
 npm test
 ```
 
+To change the résumé, edit `art/gravity/resume.py` and run `python3 art/gravity/resume.py` from the repository root in an environment with ReportLab 4.4.10. The generated PDF uses embedded fonts and one column. Review both pages and check text extraction before committing. The site serves the committed PDF directly.
+
 The tests cover 10,001 positions in both directions, navigation, chapter timing, links in the static overview, bundled icons and fonts, and [contrast for solid color pairs](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Review moving backgrounds separately. Manual checks included 320 × 568 and 390 × 844 phone viewports and 1280 × 720 desktop. This review does not certify WCAG conformance.
 
 The Fraunces Latin roman and italic files come from @fontsource/fraunces 5.3.2. The build includes their OFL alongside the Inter Tight, Three.js and project licenses.
