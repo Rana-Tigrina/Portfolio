@@ -1,0 +1,110 @@
+% Compile with Tectonic or XeLaTeX. All content follows a single reading order.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=13mm,top=14mm,bottom=12mm]{geometry}
+\usepackage{fontspec,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Munawwar Malook | AI Engineer},pdfauthor={Munawwar Malook}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{accent}{HTML}{00625D}
+\definecolor{muted}{HTML}{354D5A}
+\definecolor{hairline}{HTML}{8AAEAC}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\raggedbottom
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% Vector marks keep decorative characters out of the selectable text.
+\newcommand{\markpath}[1]{\raisebox{-.7pt}[9pt][1pt]{\makebox[13pt][l]{%
+  \special{pdf:content q 0 .38 .36 RG 0 .38 .36 rg .9 w 1 J 1 j #1 Q}}}}
+\newcommand{\mailmark}{\markpath{.4 1.1 10 7.3 re S .5 8.1 m 5.4 4.5 l 10.3 8.1 l S}}
+\newcommand{\webmark}{\markpath{.5 5 m .5 11.4 10.1 11.4 10.1 5 c 10.1 -1.4 .5 -1.4 .5 5 c S
+  5.3 .2 m 2.3 2.4 2.3 7.6 5.3 9.8 c 8.3 7.6 8.3 2.4 5.3 .2 c S .5 5 m 10.1 5 l S}}
+\newcommand{\gitmark}{\markpath{2 2.9 m 2 7.2 l S 2 3 m 2 5 8 4 8 7 c S
+  2 .3 m .2 .3 .2 2.9 2 2.9 c 3.8 2.9 3.8 .3 2 .3 c S
+  2 7.2 m .2 7.2 .2 9.8 2 9.8 c 3.8 9.8 3.8 7.2 2 7.2 c S
+  8 7 m 6.2 7 6.2 9.6 8 9.6 c 9.8 9.6 9.8 7 8 7 c S}}
+\newcommand{\networkmark}{\markpath{.5 .4 1.9 6.1 re f .5 7.8 1.9 1.9 re f
+  4 .4 m 4 6.5 l 5.8 6.5 l 5.8 5.6 l 6.6 7.1 10 7.3 10 4 c 10 .4 l 8.1 .4 l
+  8.1 3.8 l 8.1 5.8 5.9 5.6 5.9 3.8 c 5.9 .4 l h f}}
+
+\newcommand{\heading}[1]{\par\vspace{11.5pt}
+  {\sffamily\bfseries\fontsize{10.9}{12.7}\selectfont\color{accent}\MakeUppercase{#1}\par}
+  \vspace{3pt}{\color{hairline}\hrule height .5pt}\vspace{6pt}}
+\newcommand{\entry}[2]{\par
+  {\bfseries\fontsize{12}{14}\selectfont #1}\hfill{\sffamily\fontsize{9.5}{11}\selectfont\color{muted}#2}\par}
+\newcommand{\point}[1]{\par\hangindent=11pt\hangafter=1%
+  \makebox[11pt][l]{\color{accent}\textbullet}#1\par}
+\newcommand{\project}[3]{\par
+  {\bfseries\fontsize{12}{14}\selectfont\href{https://github.com/Rana-Tigrina/#2}{#1}}%
+  \hfill{\sffamily\fontsize{9.2}{11}\selectfont\color{muted}#3}\par}
+\newcommand{\entrygap}{\vspace{7pt}}
+\begin{document}
+\color{ink}\fontsize{11}{14.35}\selectfont
+{\fontsize{26}{29}\selectfont\bfseries Munawwar Malook}\hfill
+{\sffamily\fontsize{11.2}{13}\selectfont\bfseries\color{accent}AI Engineer \enspace|\enspace Delhi, India}\par
+\vspace{6pt}
+{\sffamily\fontsize{10.2}{12}\selectfont
+\href{mailto:munawwar9022@gmail.com}{\XeTeXLinkBox{\mailmark}munawwar9022@gmail.com}\hfill
+\href{https://portfolio-rana-bbdf.vercel.app/}{\XeTeXLinkBox{\webmark}Portfolio}\hfill
+\href{https://github.com/Rana-Tigrina}{\XeTeXLinkBox{\gitmark}GitHub}\hfill
+\href{https://www.linkedin.com/in/md-munawwar-malook-6a310a434}{\XeTeXLinkBox{\networkmark}LinkedIn}\par}
+
+\heading{Professional Experience}
+\entry{AI Developer \enspace|\enspace Uncia Technologies}{Nov 2026 -- Present}
+\point{Build Pulse, an AI platform that turns signed sales agreements into onboarding and delivery plans.}
+\point{Extract scope, pricing and timelines from contracts and link each field to its source clause for sales review.}
+\point{Present daily demos to leadership and turn feedback into tested features for Friday releases.}
+\entrygap
+\entry{AI Engineer \enspace|\enspace Jan Elaaj}{Dec 2024 -- Jul 2025}
+\point{Applied BioClinicalBERT to extract structured symptom data from mental health conversations.}
+\point{Built a retrieval-augmented generation (RAG) pipeline with Pinecone to recall earlier sessions.}
+\point{Used retrieved passages to guide Gemini’s follow-up questions about previously reported symptoms.}
+\entrygap
+\entry{AI Engineer Intern \enspace|\enspace Qapp.ai}{Jun 2024 -- Sep 2024}
+\point{Built a drag-and-drop editor for large language models that cut agent development time by an estimated 90\%.}
+\point{Developed APIs for automated video analysis and AI-assisted interviews.}
+\point{Built a browser console for deploying Llama 3.1 and Mistral models.}
+
+\heading{Selected Projects}
+\project{UrjaLens | Industrial electricity bill auditor}{UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs}{Python, FastAPI, Docling, LangGraph, ChromaDB}
+\point{Built a local OCR workflow that lets users verify extracted meter readings against the original bill.}
+\point{Recalculated 4 charges on Delhi bills covering energy, fixed demand, excess demand and time of day.}
+\point{Flagged an INR 750 discrepancy on a synthetic bill and traced the difference to the applicable tariff rule.}
+\entrygap
+\project{Claimline | Medical claim review}{AI-healthcare-claims-auditor}{Python, local LLM inference, rule engines}
+\point{Built 5 agents to read payer terms, compile rules, audit draft claims, check prices and suggest corrections.}
+\point{Linked flagged charges to contract clauses so billers could verify missing evidence before submitting a claim.}
+\point{Priced 956 of 1,000 public Texas billing lines under a simplified fee rule and held 44 for review.}
+\entrygap
+\project{Document Q\&A | Multimodal search}{Multimodal-QnA-Rag}{FastAPI, Docling, RapidOCR, ChromaDB, Next.js}
+\point{Extracted tables and text from scans locally and indexed web pages for question answering.}
+\point{Combined BM25 keyword search and 384-dimensional MiniLM embeddings with reciprocal rank fusion.}
+\point{Displayed source excerpts for answers generated locally with llama.cpp or in the cloud with Groq.}
+\entrygap
+\project{Therapy Notes | Clinical documentation}{AI-Therpy-Notes-Maker}{Flask, CrisperWhisper, Gemini, Gemma, Docker}
+\point{Connected 2 speech recognition backends to a Flask API for recorded sessions and microphone dictation.}
+\point{Separated transcription from note generation so clinicians could check drafts against the verbatim transcript.}
+\point{Added a verification pass and exported structured notes as JSON and formatted Word documents.}
+\entrygap
+\project{Civic RTI | Public records requests}{RTI-RAG}{Python, FastAPI, BM25, SQLite, Streamlit}
+\point{Routed 5 categories of complaints across 4 cities, directing Delhi water issues to the Delhi Jal Board.}
+\point{Retrieved statutory references from SQLite with BM25 and calculated fees and deadlines locally.}
+\point{Generated Right to Information requests and first appeals through a REST API, CLI and web app.}
+
+\heading{Technical Skills}
+\textbf{Languages and tools}\enspace Python, SQL, JavaScript, Git, Docker, CI/CD, FastAPI, Flask, Next.js, Streamlit\par
+\textbf{AI and retrieval}\enspace Natural language processing (NLP), LLMs, RAG, LangGraph, OCR, Pinecone, ChromaDB\par
+
+\heading{Education}
+\entry{Indian Institute of Technology Madras (IIT Madras)}{Dec 2025}
+Bachelor of Science in Data Science and Applications\par
+
+\heading{Publications}
+\href{https://ieeexplore.ieee.org/document/11735829}{\textbf{The Impact of AI Educational Tools on Cognitive Processes: A Systematic Review}}\hfill IEEE, IC-SIT 2026\par
+\href{https://doi.org/10.1201/9781003731689-3}{\textbf{Beyond Words: Multimodal Approach to Teletherapy Using Eye Gaze and Facial Expressions}}\hfill CRC Press\par
+\end{document}

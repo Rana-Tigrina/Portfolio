@@ -50,7 +50,7 @@ npm run build
 npm test
 ```
 
-To change the résumé, edit `art/gravity/resume.py` and run `python3 art/gravity/resume.py` from the repository root in an environment with ReportLab 4.4.10. The generated PDF uses embedded fonts and one column. Review both pages and check text extraction before committing. The site serves the committed PDF directly.
+The public résumé is a one-page LaTeX document. From the repository root, run `tectonic --outdir public/gravity art/gravity/Munawwar-Malook.tex`. The checked-in PDF uses Times New Roman and Arial. TeX Gyre Termes and Heros are fallback fonts. Check the rendered page and text extraction after a font change. Keep each role and project to three bullets. The site serves the committed PDF directly.
 
 The tests cover 10,001 positions in both directions, navigation, chapter timing, links in the static overview, bundled icons and fonts, and [contrast for solid color pairs](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Review moving backgrounds separately. Manual checks included 320 × 568 and 390 × 844 phone viewports and 1280 × 720 desktop. This review does not certify WCAG conformance.
 
