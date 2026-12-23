@@ -17,12 +17,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Keep the home URL and chapter hashes intact. The same HTML can still
-  // be opened directly from public/gravity, with its relative PDF link.
+  // Keep the home URL and chapter hashes intact. The offline edition remains
+  // at /gravity/index.html, with its relative PDF link.
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", destination: "/gravity/index.html" },
+        { source: "/", destination: "/gravity/home.html" },
         { source: "/Munawwar-Malook.pdf", destination: "/gravity/Munawwar-Malook.pdf" },
       ],
       afterFiles: [],
@@ -31,6 +31,12 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/gravity/assets/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
       {
         source: "/(.*)",
         headers: [

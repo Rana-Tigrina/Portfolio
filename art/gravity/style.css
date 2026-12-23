@@ -1530,10 +1530,10 @@ header.dark .mark:hover {
   }
 }
 
-/* Ten chapters, with a compact chapter directory on smaller screens. */
+/* Eleven chapters, with a compact chapter directory on smaller screens. */
 body:not(.flat) {
-  height: 1767vh;
-  height: 1767svh;
+  height: 1994vh;
+  height: 1994svh;
 }
 nav {
   gap: clamp(15px, 2.15vw, 38px);
@@ -1552,7 +1552,7 @@ main p strong {
 }
 #soap h2,
 #research h2,
-#education h2 {
+:is(#education,#delhi) h2 {
   font-size: min(6.8vw, 12vh);
 }
 #assistant h2 {
@@ -1589,7 +1589,7 @@ main p strong {
 .directory article :is(small, a) {
   display: none;
 }
-#education a.primary {
+:is(#education,#delhi) a.primary {
   vertical-align: baseline;
 }
 
@@ -1611,7 +1611,7 @@ main p strong {
   #soap h2,
   #assistant h2,
   #research h2,
-  #education h2 {
+  :is(#education,#delhi) h2 {
     font-size: min(12.4vw, 6.7vh);
   }
   #assistant h2 {

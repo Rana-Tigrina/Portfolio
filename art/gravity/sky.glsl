@@ -20,29 +20,33 @@ vec3 paint(vec4 town,vec3 under){
 vec3 sky(vec2 q,float dark){
   float y=q.y;
   float n=noise(q*vec2(3.4,6.)+clockT*.012);
-  vec3 rain=mix(vec3(.28,.56,.62),vec3(.76,.888,.883),smoothstep(-.21,.285,y+.065*n));
-  rain=mix(rain,vec3(.35,.64,.75),smoothstep(.20,.755,y+.08*n));
-  vec3 dusk=mix(vec3(.212,.37,.49),vec3(.036,.089,.188),smoothstep(0.,.456,y+.083*n));
-  vec3 col=mix(rain,dusk,dark);
   float haze=noise(q*vec2(3.9,10.)-vec2(.011*clockT,0.))*.65+noise(q*vec2(13.,28.)+.04*clockT)*.19+.16*n;
-  col+=vec3(.95,1.,1.)*smoothstep(.525,.745,haze)*.168*(1.-.74*dark);
-  vec2 orb=q-vec2(mix(.097,.216,river)*(1.-.39*portrait),mix(.147,mix(.379,.269,portrait),river));
-  float rad=mix(.258,.124,river);
-  rad*=1.-portrait*.32;
-  float d=length(orb);
-  float disc=1.-smoothstep(rad-.001,rad+.001,d);
-  float moon=smoothstep(.81*rad,.84*rad,length(orb-vec2(.027,.033)));
-  disc*=mix(1.,moon,dark);
-  col+=mix(vec3(.20,.26,.25),vec3(.122,.175,.247),dark)*exp(-5.*d);
-  col=mix(col,mix(mix(vec3(.80,.925,.91),vec3(.99,.995,.91),smoothstep(-rad,rad,orb.y)),vec3(.94,.995,.992),dark),disc);
-  if(pulse<1. && memory<1. && patchLight<1.) for(int j=0;j<3;j++){
-    float i=float(j);
-    vec2 f=q*vec2(3.55,8.)+vec2(i*4.1+.009*clockT,0.);
-    float h=noise(f)*.82+.15*noise(f*3.)+.09*noise(f*8.1);
-    float level=.10+.14*i-.27*river;
-    float edge=y+level-(h-.4)*.173;
-    vec3 cloud=mix(vec3(.59,.79,.827),vec3(.975,.975,.92),smoothstep(-.082,0.,edge));
-    col=mix(col,cloud,(.63-.48*dark)*(1.-smoothstep(-.022,.012,edge)));
+  // An opaque chapter sky completely replaces the Delhi cloud layers.
+  vec3 col=vec3(0.);
+  if(max(max(pulse,memory),max(patchLight,afterRiver))<1.){
+    vec3 rain=mix(vec3(.28,.56,.62),vec3(.76,.888,.883),smoothstep(-.21,.285,y+.065*n));
+    rain=mix(rain,vec3(.35,.64,.75),smoothstep(.20,.755,y+.08*n));
+    vec3 dusk=mix(vec3(.212,.37,.49),vec3(.036,.089,.188),smoothstep(0.,.456,y+.083*n));
+    col=mix(rain,dusk,dark);
+    col+=vec3(.95,1.,1.)*smoothstep(.525,.745,haze)*.168*(1.-.74*dark);
+    vec2 orb=q-vec2(mix(.097,.216,river)*(1.-.39*portrait),mix(.147,mix(.379,.269,portrait),river));
+    float rad=mix(.258,.124,river);
+    rad*=1.-portrait*.32;
+    float d=length(orb);
+    float disc=1.-smoothstep(rad-.001,rad+.001,d);
+    float moon=smoothstep(.81*rad,.84*rad,length(orb-vec2(.027,.033)));
+    disc*=mix(1.,moon,dark);
+    col+=mix(vec3(.20,.26,.25),vec3(.122,.175,.247),dark)*exp(-5.*d);
+    col=mix(col,mix(mix(vec3(.80,.925,.91),vec3(.99,.995,.91),smoothstep(-rad,rad,orb.y)),vec3(.94,.995,.992),dark),disc);
+    for(int j=0;j<3;j++){
+      float i=float(j);
+      vec2 f=q*vec2(3.55,8.)+vec2(i*4.1+.009*clockT,0.);
+      float h=noise(f)*.82+.15*noise(f*3.)+.09*noise(f*8.1);
+      float level=.10+.14*i-.27*river;
+      float edge=y+level-(h-.4)*.173;
+      vec3 cloud=mix(vec3(.59,.79,.827),vec3(.975,.975,.92),smoothstep(-.082,0.,edge));
+      col=mix(col,cloud,(.63-.48*dark)*(1.-smoothstep(-.022,.012,edge)));
+    }
   }
   if(pulse>0.){
     vec3 station=mix(vec3(.225,.446,.53),vec3(.592,.815,.793),smoothstep(-.44,.31,y+.16*haze));

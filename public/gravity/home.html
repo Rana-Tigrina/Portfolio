@@ -1,0 +1,2354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf4f1">
+<title>Homecoming · Munawwar Malook · AI Engineer, Delhi</title>
+<meta name="description" content="Munawwar Malook, AI engineer in Delhi. Python, LangGraph, multi-agent systems, RAG and clinical NLP. Explore my experience, project evaluations and publications.">
+<link rel="canonical" href="https://portfolio-rana-bbdf.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Munawwar Malook · AI Engineer, Delhi">
+<meta property="og:url" content="https://portfolio-rana-bbdf.vercel.app/">
+<meta property="og:description" content="Explore multi-agent systems, retrieval-augmented generation and clinical NLP through interactive projects and evaluation results.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MiA1NiIgZmlsbD0ibm9uZSIgYXJpYS1oaWRkZW49InRydWUiPgogIDxwYXRoIGZpbGw9IiMwODdjN2MiIGQ9Ik02IDE1IDM5IDMgNTUgMzIgMjQgNDJaIi8+CiAgPHBhdGggZmlsbD0iI2FkMWQ1NyIgZD0iTTM5IDMgMjQgNDIgNiAxNVoiLz4KICA8cGF0aCBmaWxsPSIjZjJmNmVlIiBkPSJNNiAxNVEyNCA3IDM0IDE2TDI0IDQyWiIvPgogIDxnIHN0cm9rZT0iIzEwMmQ0MyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNiAxNSAzOSAzIDU1IDMyIDI0IDQyWk0zOSAzIDI0IDQyTTYgMTVRMzYgNCA1NSAzMiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxwYXRoIGQ9Ik0yNCA0MlExOSA1NCA5IDQ3QzIgNDEgMTMgMzcgMTYgNDZxMyA5IDE1IDdNNDAgMjhsNyAzTTIyIDIwbDMtNiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8L2c+CiAgPHBhdGggZD0iTTE5IDM3IDI0IDQyIDMwIDQwIDI4IDQ4IDIyIDQ0IDE1IDQ0WiIgZmlsbD0iI2I0MjE1NiIvPgo8L3N2Zz4K">
+<link rel="preload" href="/gravity/assets/homecoming-6943be54d626b1b0.js" as="script" fetchpriority="high">
+<link rel="preload" href="/gravity/assets/tight-77fefe8ca19b9f69.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/gravity/assets/fraunces-e558f39453a9c611.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/gravity/assets/italic-ed2efc3595c8a2a1.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Tight;src:url(/gravity/assets/tight-77fefe8ca19b9f69.woff2) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:Fraunces;src:url(/gravity/assets/fraunces-e558f39453a9c611.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Fraunces;font-style:italic;src:url(/gravity/assets/italic-ed2efc3595c8a2a1.woff2) format('woff2');font-display:swap}* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #102d40;
+  --paper: #f0f6f1;
+  --accent: #a11c4c;
+  --pad: clamp(26px, 5.35vw, 126px);
+}
+body {
+  height: 1100vh;
+  height: 1100svh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    510 16px/1.3 Tight,
+    Arial,
+    sans-serif;
+  overscroll-behavior-y: none;
+}
+html {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+main,
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+main {
+  isolation: isolate;
+}
+#view {
+  z-index: -1;
+  display: block;
+}
+button,
+a {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+header,
+footer {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+}
+header {
+  top: max(env(safe-area-inset-top), 4.4vh);
+}
+footer {
+  bottom: max(env(safe-area-inset-bottom), 4.7vh);
+}
+header button,
+footer button,
+nav,
+.timeline {
+  pointer-events: auto;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: clamp(35px, 3.8vw, 64px);
+  height: 45px;
+}
+.mark svg {
+  display: block;
+  width: 100%;
+}
+nav {
+  display: flex;
+  gap: clamp(19px, 2.3vw, 42px);
+  align-items: center;
+}
+nav button {
+  position: relative;
+  min-height: 42px;
+  font-size: clamp(14px, 1.19vw, 19px);
+  font-weight: 565;
+}
+nav button[aria-current]:before {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+nav button:hover {
+  color: var(--accent);
+}
+section {
+  position: absolute;
+  left: var(--pad);
+  top: 48%;
+  width: 43.4%;
+  transform: translateY(-50%);
+  will-change: translate;
+  pointer-events: none;
+}
+section[inert] {
+  visibility: hidden;
+}
+section:not([inert]) :is(a, button) {
+  pointer-events: auto;
+}
+#intro {
+  opacity: 1;
+  width: 48%;
+}
+#clinic,
+#qapp {
+  color: var(--paper);
+}
+#clinic,
+#qapp {
+  --accent: #7ce6dd;
+}
+#uncia h2 {
+  font-size: min(7.94vw, 12.5vh);
+  line-height: 0.9;
+}
+#uncia h2 em {
+  font-size: 0.88em;
+}
+.role h3 {
+  font-size: clamp(17px, min(1.74vw, 3vh), 30px);
+  letter-spacing: -0.03em;
+  font-weight: 640;
+  margin: 0 0 0.45em;
+}
+.role p {
+  max-width: 24em;
+  width: 94%;
+}
+.stack {
+  font-size: clamp(13px, 1.12vw, 18px);
+  font-weight: 610;
+  margin-top: 1.8em;
+}
+.briefs {
+  display: grid;
+}
+.briefs p {
+  grid-area: 1 / 1;
+}
+.micro,
+output {
+  font:
+    500 clamp(11px, 0.89vw, 15px) / 1.25 'SFMono-Regular',
+    Menlo,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.117em;
+}
+.micro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.micro i {
+  background: var(--accent);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+}
+h1,
+h2 {
+  font:
+    400 min(9.7vw, 16.08vh) / 0.897 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.079em;
+  margin: 0.214em 0 0.228em -0.043em;
+}
+h2 {
+  font-size: min(9.32vw, 14.9vh);
+  line-height: 1;
+}
+em {
+  letter-spacing: -0.066em;
+}
+h1 span,
+h2 span {
+  color: var(--accent);
+}
+p {
+  font-size: clamp(16px, min(1.6vw, 2.7vh), 27px);
+  margin: 0;
+  width: 86%;
+  max-width: 21.3em;
+  line-height: 1.4;
+  font-weight: 465;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  min-height: clamp(44px, 6.15vh, 60px);
+  letter-spacing: 0.005em;
+  margin-top: clamp(21px, 3.84vh, 43px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 11px 23px;
+  border-radius: 60px;
+  font-size: clamp(14px, 1.16vw, 18px);
+  font-weight: 555;
+  transition: transform 0.22s;
+}
+.primary b {
+  font: 400 20px/1 Arial;
+}
+:is(#clinic, #qapp, .dark) .primary {
+  background: var(--paper);
+  color: var(--ink);
+}
+.primary:hover,
+:is(#clinic, #qapp, .dark) .primary:hover,
+#cue:hover .circle {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+#cue {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(14px, 1.115vw, 19px);
+}
+.circle {
+  display: grid;
+  border: 1px solid currentColor;
+  place-items: center;
+  border-radius: 50%;
+  width: 41px;
+  height: 41px;
+  transition: transform 0.23s;
+}
+.circle svg {
+  width: 50%;
+}
+#cue.rewind svg {
+  transform: rotate(180deg);
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: clamp(270px, 28vw, 425px);
+}
+input:focus-visible {
+  outline-offset: 0;
+  border-radius: 15px;
+}
+output {
+  min-width: 4ch;
+  text-align: right;
+}
+#track {
+  flex: 1;
+  position: relative;
+  height: 42px;
+  --progress: 0%;
+}
+#track:before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  border-radius: 2px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--progress),
+    color-mix(in srgb, currentColor 40%, transparent) var(--progress)
+  );
+}
+input {
+  cursor: ew-resize;
+  appearance: none;
+  background: transparent;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  touch-action: none;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 10px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px #a11c4c2b;
+}
+input::-moz-range-thumb {
+  border: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 10px;
+  background: var(--accent);
+}
+#message,
+noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  z-index: 8;
+  padding: 10vw;
+  text-align: center;
+  background: var(--paper);
+  font:
+    italic 28px Georgia,
+    serif;
+}
+#message[hidden] {
+  display: none;
+}
+@media (max-aspect-ratio: 9/10) {
+  :root {
+    --pad: 6vw;
+  }
+  header {
+    top: max(env(safe-area-inset-top), 2.2vh);
+  }
+  footer {
+    bottom: max(env(safe-area-inset-bottom), 2vh);
+  }
+  nav {
+    gap: 4.7vw;
+  }
+  nav button {
+    font-size: clamp(13px, 3.36vw, 17px);
+  }
+  .mark {
+    width: 32px;
+  }
+  section,
+  #intro {
+    top: max(11.5vh, 64px);
+    transform: none;
+    width: 89%;
+  }
+  h1 {
+    font-size: min(15.89vw, 8.79vh);
+    margin: 0.189em 0 0.19em -0.03em;
+  }
+  h2 {
+    font-size: min(15.7vw, 8.1vh);
+    margin: 0.17em 0;
+  }
+  #uncia h2 {
+    font-size: min(11.94vw, 6.35vh);
+    margin-bottom: 0.25em;
+  }
+  #uncia h2 br {
+    display: none;
+  }
+  #uncia h2 em {
+    font-size: 0.84em;
+  }
+  .role h3 {
+    font-size: clamp(15px, 2.2vh, 20px);
+    margin-bottom: 0.3em;
+  }
+  .role p {
+    width: 100%;
+    max-width: 31em;
+  }
+  .stack {
+    margin-top: 1.2vh;
+    font-size: clamp(12px, 3vw, 16px);
+  }
+
+  p {
+    font-size: clamp(14px, min(4vw, 1.99vh), 22px);
+    width: 100%;
+    max-width: 25em;
+  }
+
+  .primary {
+    min-height: 36px;
+    padding: 8px 16px;
+    gap: 16px;
+    font-size: 14px;
+    margin-top: 1.48vh;
+  }
+  #cue {
+    font-size: 13px;
+    gap: 9px;
+  }
+  .circle {
+    width: 34px;
+    height: 34px;
+  }
+  .timeline {
+    width: 38%;
+    gap: 10px;
+  }
+  output {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .mark {
+    width: clamp(24px, 6.8vw, 34px);
+  }
+  .micro {
+    gap: 9px;
+    letter-spacing: 0.078em;
+    font-size: clamp(9px, 2.55vw, 11px);
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  header {
+    top: 1.7vh;
+  }
+  footer {
+    bottom: 1.9vh;
+  }
+  .mark {
+    width: 31px;
+  }
+  h1 {
+    font-size: 14vh;
+  }
+  .primary {
+    min-height: 35px;
+    font-size: 13px;
+    padding: 7px 16px;
+    gap: 12px;
+    margin-top: 3vh;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.26;
+    width: 96%;
+  }
+  .circle {
+    width: 31px;
+    height: 31px;
+  }
+  #cue {
+    font-size: 13px;
+  }
+  @media (max-height: 425px) {
+    .stack {
+      display: none;
+    }
+    .role p {
+      font-size: 13px;
+    }
+    .role h3 {
+      font-size: 15px;
+    }
+    #uncia h2 {
+      font-size: 10vh;
+    }
+    .micro {
+      font-size: 10px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+[hidden],
+.inspecting main > section:not(#detail),
+.flat main,
+.flat #close,
+.flat .return {
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.dark,
+.dark #detail {
+  color: var(--paper);
+}
+#view {
+  touch-action: pan-y pinch-zoom;
+}
+#view.turnable,
+[data-pin='gate'],
+[data-pin='jack'] {
+  cursor: grab;
+}
+#view.turnable:active,
+[data-pin='gate']:active,
+[data-pin='jack']:active {
+  cursor: grabbing;
+}
+#view.hovering {
+  cursor: pointer;
+}
+.tools,
+.tools button,
+.tools a {
+  display: flex;
+  align-items: center;
+  gap: 1.6vw;
+  pointer-events: auto;
+}
+.tools {
+  font-size: clamp(14px, 1.14vw, 18px);
+  font-weight: 580;
+}
+.tools button,
+.tools a {
+  min-height: 44px;
+  gap: 9px;
+}
+.tools button {
+  border: 1px solid currentColor;
+  border-radius: 40px;
+  padding: 0 18px;
+}
+.tools :is(a, button):hover,
+.repo:hover,
+#leave:hover,
+.sheet a:not(.primary):hover,
+.sheet article button:hover {
+  color: var(--accent);
+}
+#chapters {
+  display: none;
+}
+header.crossing:before,
+footer.crossing:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -6vh calc(-1 * var(--pad)) -4vh;
+  background: linear-gradient(#eaf4f2ec 35%, transparent);
+}
+footer.crossing:before {
+  transform: rotate(180deg);
+}
+.crossing.dark:before {
+  background: linear-gradient(#102539ec 35%, transparent);
+}
+#cue.contacting svg {
+  transform: rotate(225deg);
+}
+.repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 1.4vw;
+  min-height: 44px;
+  font-size: clamp(14px, 1.12vw, 18px);
+  font-weight: 600;
+}
+#detail {
+  opacity: 1;
+  width: min(40%, 560px);
+  top: 50%;
+  pointer-events: auto;
+}
+#detail h2 {
+  font-size: min(5.6vw, 10vh);
+  letter-spacing: -0.058em;
+  margin: 0.25em 0;
+}
+#detail h2:after {
+  content: '.';
+  color: var(--accent);
+}
+#detail p {
+  font-size: clamp(15px, min(1.42vw, 2.54vh), 23px);
+  max-width: 26em;
+  width: 100%;
+}
+#leave {
+  font-weight: 600;
+  min-height: 44px;
+  margin-bottom: 2.6vh;
+}
+.sample {
+  margin-top: 2.8vh;
+  padding-left: 1.1em;
+  border-left: 2px solid var(--accent);
+  display: grid;
+  gap: 0.38em;
+  font-size: clamp(14px, 1.24vw, 19px);
+}
+.sample strong {
+  font-size: 0.83em;
+  letter-spacing: 0.035em;
+}
+#spots button {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  user-select: none;
+  touch-action: manipulation;
+}
+#spots [data-pin='jack'] {
+  touch-action: none;
+}
+#spots [data-pin='gate'] {
+  touch-action: pan-y;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+  font-weight: 550;
+  color: var(--ink);
+  height: 38px;
+  border-radius: 30px;
+  background: #f2faf7eb;
+  box-shadow: 0 4px 12px #162a3e22;
+  padding: 0 14px;
+}
+#spots button:not([data-pin='gate']) span {
+  display: grid;
+  place-items: center;
+  background: #f8fefc;
+  color: #291c2b;
+  min-width: 30px;
+  height: 30px;
+  border: 1.5px solid #332431;
+  border-radius: 100%;
+  box-shadow:
+    0 0 0 5px #f6fffe70,
+    0 4px 14px #36161a60;
+  font:
+    650 15px Tight,
+    sans-serif;
+  transition:
+    scale 0.18s,
+    background 0.18s;
+}
+#spots button:not([data-pin='gate']):is(:hover, :focus-visible, .target) span,
+#spots button[data-pin='jack'] span,
+#spots.connected button[data-pin='socket'] span {
+  background: #a11c4c;
+  color: white;
+  scale: 1.12;
+}
+#spots.connected [data-pin='jack'] {
+  visibility: hidden;
+}
+#spots button[data-pin='socket'].target span {
+  scale: 1.42;
+}
+#spots button:not([data-pin='gate']):hover:after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 3px);
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+@media (hover: none) {
+  #spots button:after {
+    display: none;
+  }
+}
+.paused {
+  overflow: hidden;
+}
+.flat {
+  height: auto;
+}
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(850px, 94vw);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  border: 0;
+  padding: 0;
+  border-radius: 18px;
+  scrollbar-width: thin;
+}
+dialog[open]:not(:modal) {
+  inset: 0;
+  margin: auto;
+  position: relative;
+  width: min(900px, 100%);
+  max-height: none;
+}
+dialog::backdrop {
+  background: #130e24a3;
+}
+.sheet {
+  padding: 0 clamp(22px, 5vw, 68px) 46px;
+}
+.sheetbar {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #241d2830;
+  margin-bottom: 30px;
+}
+.sheetbar button,
+.return,
+.links a,
+.sheet article button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.sheet h2 {
+  font-size: clamp(43px, 6vw, 76px);
+  margin-bottom: 22px;
+}
+.sheet p {
+  font-size: 17px;
+  max-width: 42em;
+  width: auto;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 20px;
+  margin-top: 24px;
+  font-size: 15px;
+}
+.links .primary {
+  margin-top: 0;
+}
+.sheet h3 {
+  font:
+    italic 34px Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 26px 0 14px;
+}
+.sheet article {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid #33243935;
+  padding: 10px 0 16px;
+}
+.sheet article p {
+  flex: 0 0 100%;
+  font-size: 16px;
+}
+.sheet article > :first-child {
+  font-size: 18px;
+  font-weight: 620;
+}
+.sheet article button:not(:disabled):after {
+  content: ' ↗';
+  color: #a11c4c;
+  margin-left: 8px;
+}
+.sheet article button:disabled {
+  cursor: text;
+}
+.sheet small {
+  font-size: 14px;
+  color: #3f5861;
+}
+.return {
+  margin-top: 18px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.directory .sheet > :is(h2, p, .links),
+.directory article p,
+.directory article:has(a:first-child) {
+  display: none;
+}
+.directory .sheetbar {
+  margin-bottom: 0;
+}
+.directory article,
+.directory .return {
+  padding: 0;
+  margin: 0;
+}
+.directory h3 {
+  font-size: 26px;
+  margin: 12px 0 8px;
+}
+@media (max-width: 950px) {
+  nav [data-stop],
+  .contact {
+    display: none !important;
+  }
+  #chapters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+  }
+  #chapters b {
+    font-size: 18px;
+  }
+  nav {
+    margin-left: auto;
+    margin-right: 20px;
+  }
+  .tools button {
+    padding: 0 13px;
+    min-height: 40px;
+  }
+  .sheet article small {
+    flex-basis: 100%;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .timeline {
+    width: 52%;
+    gap: 7px;
+  }
+  .circle {
+    width: 38px;
+    height: 38px;
+  }
+  #detail {
+    top: max(9vh, 58px);
+    width: 88%;
+  }
+  #detail h2 {
+    font-size: clamp(30px, 5.55vh, 66px);
+    margin: 0.15em 0;
+  }
+  #detail p {
+    font-size: clamp(14px, 1.82vh, 19px);
+    line-height: 1.28;
+  }
+  #leave {
+    margin: 0 0 0.22em;
+    min-height: 32px;
+    font-size: 14px;
+  }
+  .sample {
+    font-size: clamp(13px, 1.64vh, 17px);
+    gap: 0.1em;
+    margin-top: 1vh;
+  }
+  .repo {
+    margin-left: 12px;
+  }
+  /* The moon passes behind the project links on tall screens. */
+  :is(#clinic, #detail.dark) .repo {
+    background: #112336ed;
+    box-shadow: 0 0 0 5px #112336ed;
+    border-radius: 2px;
+    min-height: 30px;
+  }
+  #intro h1 br {
+    display: none;
+  }
+  #intro h1 {
+    font-size: min(10.8vw, 6.4vh);
+    margin: 0.25em 0;
+  }
+  #spots [data-pin='gate'] {
+    font-size: 12px;
+    padding: 0 11px;
+    gap: 6px;
+    height: 33px;
+  }
+  #spots button:not([data-pin='gate']) span {
+    min-width: 25px;
+    height: 25px;
+    font-size: 13px;
+    box-shadow:
+      0 0 0 3px #f6fffe9e,
+      0 2px 9px #36161a77;
+  }
+  @media (max-height: 715px) {
+    #detail .micro {
+      display: none;
+    }
+    #detail h2 {
+      margin: 0.06em 0 0.18em;
+    }
+    #detail {
+      top: 52px;
+    }
+    #detail p {
+      font-size: 13px;
+      line-height: 1.22;
+    }
+    #detail .sample {
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    #detail .primary {
+      margin-top: 8px;
+    }
+    .primary,
+    .repo {
+      font-size: 13px;
+    }
+    .sheet article {
+      gap: 0 6px;
+    }
+    #cue {
+      font-size: 12px;
+      gap: 6px;
+    }
+    .circle {
+      width: 32px;
+      height: 32px;
+    }
+    header {
+      top: 6px;
+    }
+    .tools button {
+      min-height: 36px;
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #detail {
+    width: 43%;
+  }
+  #detail h2 {
+    font-size: 7vh;
+    margin: 0.18em 0;
+  }
+  #detail p,
+  .sample {
+    font-size: clamp(11px, 3.4vh, 15px);
+    line-height: 1.2;
+  }
+  #leave {
+    margin: 0;
+    min-height: 28px;
+    font-size: 13px;
+  }
+  #detail .micro {
+    display: none;
+  }
+  .sample {
+    margin-top: 7px;
+    gap: 0.15em;
+  }
+  .primary,
+  #detail .primary {
+    margin-top: 9px;
+    min-height: 33px;
+  }
+  .repo {
+    font-size: 13px;
+    margin-left: 7px;
+  }
+  .tools button {
+    min-height: 34px;
+  }
+  .role h2 {
+    font-size: 10vh;
+  }
+  .role p {
+    line-height: 1.24;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .inspecting #detail:before {
+    content: '';
+    position: absolute;
+    inset: -3vh -6vw -2.4vh;
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--paper), transparent 14%) 74%,
+      transparent
+    );
+    z-index: -1;
+  }
+  .inspecting #detail.dark:before {
+    background: linear-gradient(transparent, #112737d9 74%, transparent);
+  }
+  #intro h1 {
+    font-size: min(10.5vw, 6.25vh);
+  }
+  #intro h1 em {
+    margin-left: 0.1em;
+  }
+}
+/* Letterpress lettering, engraved chapter marks and a punched ticket. */
+.etch {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  vertical-align: middle;
+}
+.mark {
+  width: clamp(37px, 3.45vw, 62px);
+}
+.mark:hover {
+  color: var(--accent);
+}
+.tools button {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.tools .etch {
+  width: 1.42em;
+  height: 1.42em;
+}
+nav {
+  gap: clamp(19px, 1.84vw, 36px);
+}
+nav [data-stop] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  font-size: clamp(14px, 1.11vw, 20px);
+  letter-spacing: 0.003em;
+  font-weight: 540;
+}
+nav button[aria-current]:before {
+  left: 2em;
+  height: 1.5px;
+  bottom: 5px;
+}
+nav button[aria-current] .etch {
+  color: var(--accent);
+}
+.dark {
+  --accent: #7ce6dd;
+}
+.micro {
+  letter-spacing: 0.135em;
+  font-family: Menlo, monospace;
+  font-size: clamp(11px, 0.86vw, 16px);
+}
+.micro .etch {
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--accent);
+}
+h1,
+h2,
+#detail h2,
+.sheet h3 {
+  font-family: Fraunces, Georgia, serif;
+  letter-spacing: -0.065em;
+  line-height: 1.015;
+}
+h1 {
+  font-size: min(8.26vw, 14.13vh);
+  margin-top: 0.23em;
+  margin-bottom: 0.235em;
+}
+h1 em {
+  letter-spacing: -0.069em;
+}
+h2 {
+  font-size: min(8.15vw, 13.4vh);
+}
+#uncia h2 {
+  font-size: min(7.52vw, 11.53vh);
+  line-height: 0.97;
+}
+#uncia h2 em {
+  font-size: 0.83em;
+}
+h2 em {
+  letter-spacing: -0.068em;
+}
+#detail h2 {
+  font-size: min(4.85vw, 9.5vh);
+}
+#detail h2:after {
+  content: none;
+}
+p,
+.role p {
+  letter-spacing: 0;
+  font-weight: 450;
+}
+.post {
+  width: 1.18em;
+  display: inline-block;
+  margin-left: 0.28em;
+  vertical-align: -0.075em;
+  color: #a11c4c;
+  transform: rotate(-14deg);
+  opacity: 0.91;
+  overflow: visible;
+  pointer-events: none;
+}
+.post text {
+  font:
+    700 11px Tight,
+    Arial,
+    sans-serif;
+  letter-spacing: 2.5px;
+  text-anchor: middle;
+}
+.primary {
+  position: relative;
+  border-radius: 5px;
+  gap: 16px;
+  padding: 10px 19px;
+  font-weight: 555;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 3.6px, #000 4px) left/51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 3.6px, #000 4px) right/51% 100% no-repeat;
+}
+.primary:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.primary b {
+  padding-left: 14px;
+  border-left: 1px dashed #ffffff80;
+  font-size: 15px;
+}
+:is(#clinic, #qapp) .primary b {
+  border-color: #24192280;
+}
+:is(#clinic, #qapp, .dark) .primary:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+:is(#clinic, #qapp, .dark) .primary:focus-visible {
+  outline-color: var(--paper);
+}
+#cue .circle svg {
+  width: 60%;
+  height: 60%;
+  transform: rotate(90deg);
+}
+#cue.contacting .circle svg {
+  transform: rotate(-45deg);
+}
+#track .ticks {
+  position: absolute;
+  inset: calc(50% - 5px) 6px auto;
+  height: 10px;
+  opacity: 0.46;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10%);
+  border-right: 1px solid;
+}
+#track:before {
+  height: 1px;
+  top: 50%;
+}
+#track input::-webkit-slider-thumb {
+  height: 15px;
+  width: 9px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #f3fffe;
+  transform: rotate(0);
+}
+#spots button:not([data-pin='gate']) span {
+  font:
+    400 16px Fraunces,
+    Georgia,
+    serif;
+  color: var(--ink);
+  border: 1px solid #292027;
+  outline: 2px solid #f2fbfa;
+  background: #f0f8f6;
+}
+#spots [data-pin='gate'] {
+  border-radius: 4px;
+  font-weight: 540;
+}
+#spots [data-pin='gate'] .etch {
+  stroke-width: 1.7;
+}
+.sheet h2 {
+  font-size: clamp(39px, 5vw, 64px);
+}
+.sheet article button .etch {
+  margin-right: 10px;
+  color: var(--accent);
+}
+.sheet h3 {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+.sheetbar {
+  z-index: 1;
+}
+@media (max-width: 1110px) {
+  nav [data-stop] .etch {
+    display: none;
+  }
+  nav button[aria-current]:before {
+    left: 0;
+  }
+}
+@media (max-width: 950px) {
+  #chapters .etch {
+    width: 17px;
+    height: 17px;
+  }
+  #overview {
+    gap: 6px;
+  }
+  .mark {
+    width: 35px;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  #intro h1 {
+    font-size: min(13.7vw, 7vh);
+    line-height: 0.98;
+  }
+  #intro h1 br {
+    display: block;
+  }
+  #intro h1 em {
+    margin-left: 0;
+  }
+  h2 {
+    font-size: min(14vw, 7.5vh);
+  }
+  #uncia h2 {
+    font-size: min(10.78vw, 5.9vh);
+  }
+  #uncia h2 em {
+    font-size: 0.83em;
+  }
+  .micro {
+    font-size: clamp(9px, 2.6vw, 13px);
+    letter-spacing: 0.085em;
+    gap: 10px;
+  }
+  #detail h2 {
+    font-size: min(10.3vw, 5.9vh);
+  }
+  .primary {
+    padding: 8px 16px;
+    gap: 12px;
+  }
+  .primary b {
+    font-size: 13px;
+    padding-left: 11px;
+  }
+  .primary b .etch {
+    width: 18px;
+    height: 18px;
+  }
+  #intro {
+    top: max(9.3vh, 62px);
+  }
+  .post {
+    width: 1.33em;
+  }
+  .sheet article button {
+    font-size: 17px !important;
+  }
+  @media (max-height: 720px) {
+    #intro h1 br {
+      display: none;
+    }
+    #intro h1 em {
+      margin-left: 0.05em;
+    }
+    #intro h1 {
+      font-size: 9.2vw;
+    }
+    .post {
+      display: none;
+    }
+    .sheet article button .etch {
+      display: none;
+    }
+    .role p,
+    #intro p {
+      line-height: 1.3;
+    }
+    .primary {
+      padding: 8px 13px;
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  h1 {
+    font-size: 12.6vh;
+  }
+  #uncia h2 {
+    font-size: 9.2vh;
+  }
+  #detail h2 {
+    font-size: 7vh;
+  }
+  .primary {
+    padding: 7px 13px;
+    gap: 10px;
+  }
+  .primary b {
+    font-size: 12px;
+    padding-left: 10px;
+  }
+}
+#signing {
+  margin-right: 10px;
+  color: var(--ink);
+  background: #e8f3ee;
+  border: 1px solid currentColor;
+  mask: none;
+}
+#signing:hover {
+  background: #cfebe4;
+}
+#spots [data-pin='jack'] .etch {
+  width: 19px;
+  height: 19px;
+}
+#spots button[data-pin='jack']:not([hidden]) span,
+#spots button.target:not([hidden]) span,
+#spots.connected button[data-pin='socket'] span {
+  background: #a11c4c;
+  color: #f6fffe;
+}
+.inspecting #detail {
+  isolation: isolate;
+}
+.inspecting header:before,
+.inspecting footer:before {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+  z-index: -1;
+  inset: -7vh calc(-1 * var(--pad)) -3vh;
+  background: linear-gradient(#f0f6f1d9, transparent);
+}
+.inspecting footer:before {
+  transform: rotate(180deg);
+}
+.inspecting :is(header, footer).dark:before {
+  background: linear-gradient(#122b3cb0, transparent);
+}
+@media (max-width: 580px) {
+  #spots button:not([data-pin='gate']):hover:after {
+    display: none;
+  }
+  #detail #source {
+    margin-left: 9px;
+  }
+}
+.still * {
+  transition: none !important;
+}
+#still {
+  min-height: 42px;
+  font-size: clamp(12px, 1vw, 16px);
+  white-space: nowrap;
+  font-weight: 550;
+}
+#still:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#still[aria-pressed='true'] {
+  color: var(--accent);
+}
+#cue:hover .circle {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: currentColor;
+}
+#track input:focus-visible {
+  outline-offset: -1px;
+}
+#track input {
+  min-width: 0;
+}
+.dark #track input::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px #102d40;
+}
+#track {
+  min-width: 0;
+}
+header button:focus-visible,
+footer button:focus-visible,
+.mark:focus-visible,
+#spots button:focus-visible {
+  outline: 3px double currentColor;
+  outline-offset: 3px;
+}
+.primary:focus-visible {
+  box-shadow: inset 0 0 0 3px #00968b;
+}
+header,
+footer {
+  isolation: isolate;
+}
+.mark {
+  width: clamp(45px, 4.1vw, 70px);
+}
+.mark svg {
+  height: 100%;
+}
+.mark:hover {
+  transform: rotate(-8deg);
+}
+header.dark .mark:hover {
+  color: var(--paper);
+}
+.sheet h2 {
+  line-height: 1.1;
+}
+.flat article button {
+  pointer-events: none;
+  color: var(--ink);
+  opacity: 1;
+}
+@media (max-width: 600px) {
+  .mark {
+    width: 38px;
+  }
+  footer:not(.crossing)::before {
+    position: absolute;
+    content: '';
+    inset: -26px calc(-1 * var(--pad)) -60px;
+    z-index: -1;
+    pointer-events: none;
+    transform: none;
+    background: linear-gradient(transparent, #f0f6f1ed 44%);
+  }
+  footer.dark:not(.crossing)::before {
+    background: linear-gradient(transparent, #102539ed 44%);
+  }
+
+  #track {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    height: 32px;
+    left: 0;
+  }
+  footer {
+    bottom: max(calc(env(safe-area-inset-bottom) + 29px), 4.5vh);
+  }
+  #cue {
+    min-height: 42px;
+  }
+  .timeline {
+    justify-content: flex-end;
+    width: auto;
+    gap: 12px;
+  }
+  output {
+    display: block;
+    order: -1;
+    font-size: 12px;
+  }
+  #track:before {
+    height: 2px;
+  }
+
+  .circle {
+    width: 36px;
+    height: 36px;
+  }
+  .primary,
+  .repo {
+    min-height: 40px;
+  }
+  .timeline #track input::-webkit-slider-thumb {
+    width: 13px;
+    height: 18px;
+  }
+  #overview,
+  #chapters {
+    min-height: 44px;
+  }
+}
+@media (max-width: 355px) {
+  .timeline {
+    gap: 7px;
+  }
+  #chapters {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+
+/* Eleven chapters, with a compact chapter directory on smaller screens. */
+body:not(.flat) {
+  height: 1994vh;
+  height: 1994svh;
+}
+nav {
+  gap: clamp(15px, 2.15vw, 38px);
+}
+nav [data-stop] {
+  font-size: clamp(14px, 1.11vw, 19px);
+  white-space: nowrap;
+}
+#intro p,
+main section:not(#detail) p {
+  max-width: 24em;
+  width: 95%;
+}
+main p strong {
+  font-weight: 680;
+}
+#soap h2,
+#research h2,
+:is(#education,#delhi) h2 {
+  font-size: min(6.8vw, 12vh);
+}
+#assistant h2 {
+  font-size: min(7.4vw, 10.6vh);
+  line-height: 0.94;
+}
+.paper {
+  display: block;
+  position: relative;
+  width: 94%;
+  max-width: 24em;
+  font-size: clamp(16px, 1.53vw, 25px);
+  border-top: 1px solid #102d4055;
+  padding: 0.88em 2em 0.88em 0;
+}
+.paper small {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.3em;
+}
+.paper b {
+  position: absolute;
+  right: 0;
+  top: 38%;
+}
+.paper:hover {
+  color: var(--accent);
+}
+.outro {
+  margin-top: 1em;
+}
+
+.directory article :is(small, a) {
+  display: none;
+}
+:is(#education,#delhi) a.primary {
+  vertical-align: baseline;
+}
+
+@media (max-width: 950px) {
+  nav [data-stop] {
+    display: none;
+  }
+  #chapters {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  nav {
+    margin-left: auto;
+    margin-right: 22px;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  #soap h2,
+  #assistant h2,
+  #research h2,
+  :is(#education,#delhi) h2 {
+    font-size: min(12.4vw, 6.7vh);
+  }
+  #assistant h2 {
+    font-size: min(9.15vw, 5.1vh);
+    line-height: 1.15;
+  }
+  #assistant h2 br {
+    display: none;
+  }
+  #intro p,
+  main section:not(#detail) p {
+    width: 100%;
+    max-width: 32em;
+  }
+  .paper {
+    font-size: clamp(14px, 3.85vw, 20px);
+    width: 100%;
+    padding-block: 0.6em;
+  }
+  .outro {
+    margin-top: 0.55em;
+  }
+  #intro h1 {
+    font-size: min(12.5vw, 6.3vh);
+  }
+  @media (max-height: 740px) {
+    main section:not(#detail),
+    #intro {
+      top: 57px;
+    }
+    main section:not(#detail) p {
+      line-height: 1.26;
+    }
+    #intro h1 {
+      font-size: 9.2vw;
+    }
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #assistant h2,
+  #research h2 {
+    font-size: 8.9vh;
+  }
+  #assistant h2 br {
+    display: none;
+  }
+  .paper {
+    font-size: 13px;
+    padding-block: 0.4em;
+  }
+  .role p,
+  main section:not(#detail) p {
+    font-size: clamp(12px, 3.4vh, 15px);
+  }
+  section {
+    top: 50%;
+  }
+}
+
+.tech {
+  margin-top: 1.2em;
+  font-size: clamp(13px, 1.08vw, 19px);
+  font-weight: 620;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+.sheet [data-overview='skills'] {
+  margin-top: 0.9em;
+  font-size: 15px;
+}
+.sheet article p a {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sheet article p strong {
+  font-weight: 660;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 1em;
+}
+.choices button {
+  font-size: clamp(13px, 1.12vw, 18px);
+  padding: 0 0.85em;
+  min-height: 40px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-weight: 540;
+}
+.choices button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dark .choices button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.coverage {
+  height: 7px;
+  margin: 0.95em 0 0.5em;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--priced), #ffbb79 var(--priced));
+}
+.counts {
+  font-size: clamp(14px, 1.21vw, 20px);
+  font-variant-numeric: tabular-nums;
+}
+#detail:has(#evidence:not([hidden])) .sample {
+  display: none;
+}
+#detail:has(#evidence:not([hidden])) h2 {
+  font-size: min(4.45vw, 8.5vh);
+}
+#detail:has(#evidence:not([hidden])) #leave {
+  margin-bottom: 1vh;
+}
+#detail:has(#evidence:not([hidden])) .primary {
+  margin-top: 2.1vh;
+}
+@media (max-aspect-ratio: 9/10) {
+  .tech {
+    margin-top: 0.75em;
+    font-size: clamp(12px, 3.31vw, 16px);
+  }
+  .choices {
+    margin-top: 9px;
+    gap: 6px;
+  }
+  .choices button {
+    min-height: 35px;
+    font-size: 13px;
+  }
+  #detail:has(#evidence:not([hidden])) h2 {
+    font-size: min(9.5vw, 5.4vh);
+  }
+  .coverage {
+    margin: 0.75em 0 0.4em;
+  }
+  #intro .repo {
+    margin-left: 9px;
+  }
+  @media (max-height: 740px) {
+    .tech {
+      margin-top: 6px;
+    }
+    .choices button {
+      font-size: 12px;
+      min-height: 32px;
+    }
+    #detail:has(#evidence:not([hidden])) .primary {
+      margin-top: 8px;
+    }
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .tech {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .choices {
+    margin-top: 6px;
+  }
+  .choices button {
+    min-height: 29px;
+    font-size: 12px;
+  }
+  .coverage {
+    margin: 0.5em 0 0.3em;
+  }
+  #detail:has(#evidence:not([hidden])) h2 {
+    font-size: 7vh;
+  }
+  #detail:has(#evidence:not([hidden])) .primary {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 359px) {
+  #intro .primary {
+    padding-inline: 11px;
+    gap: 7px;
+  }
+  #intro .repo {
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  #intro .primary b {
+    display: none;
+  }
+  .choices button {
+    padding: 0 0.6em;
+  }
+}
+/* The river reverses the sky and water colors behind the footer. */
+footer.river::before,
+.inspecting footer.river::before {
+  content: '';
+  position: absolute;
+  inset: -4vh calc(-1 * var(--pad)) -6vh;
+  z-index: -1;
+  transform: none;
+  pointer-events: none;
+  background: linear-gradient(transparent, #102539e8 38%);
+}
+footer.river.hospital::before,
+.inspecting footer.river.hospital::before {
+  background: linear-gradient(transparent, #f0f6f1ed 38%);
+}
+@media (max-aspect-ratio: 9/10) {
+  #detail:not(.dark) .repo {
+    background: #f0f6f1ed;
+    border-radius: 3px;
+    padding: 0 6px;
+  }
+  @media (max-height: 700px) {
+    #clinic .tech {
+      display: table;
+      background: #112336ed;
+      box-shadow: 0 0 0 3px #112336ed;
+    }
+    #jan h2,
+    #qapp h2 {
+      font-size: 6.15vh;
+    }
+  }
+}
+</style>
+</head>
+<body class="flat">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="arch" viewBox="0 0 32 32">
+      <path d="M3 28h26M6 28V13h20v15M8 10V6h16v4M6 6h20M12 3h8M4 10h24l-2 3H6zM12 28v-8a4 4 0 0 1 8 0v8M9 16v7m14-7v7M5 25h6m10 0h6"/>
+    </symbol>
+    <symbol id="train" viewBox="0 0 32 32">
+      <path d="m7 30 6-8m12 8-6-8M5 26h22M8 29h16M6 20V9Q6 5 16 5T26 9v11l-3 2H9zM10 3h12M9 10h14v5H9zM16 10v5m-6 3.5h2m8 0h2"/>
+    </symbol>
+    <symbol id="mic" viewBox="0 0 32 32">
+      <rect x="10" y="3" width="12" height="18" rx="6"/>
+      <path d="M6 13v2a10 10 0 0 0 20 0v-2M16 25v4m-6 0h12M10 9h4m4 0h4m-12 3h4m4 0h4m-12 3h4m4 0h4"/>
+    </symbol>
+    <symbol id="cable" viewBox="0 0 32 32">
+      <path d="M4 9h10v4l-3 3H7l-3-3zm2 0V4m6 5V4M9 16v5c0 10 14 10 14 0v-4M18 9h10v4l-3 3h-4l-3-3zm2 0V4m6 5V4"/>
+    </symbol>
+    <symbol id="dial" viewBox="0 0 32 32">
+      <circle cx="16" cy="15" r="12"/>
+      <path d="M7.5 17a8.7 8.7 0 1 1 17 0M16 16l4-6m-8 10h8M8 28h16M16 6v2m-6.5 1 1.5 1.5M7 15h2m14 0h2"/>
+      <circle cx="16" cy="16" r="1.4"/>
+    </symbol>
+    <symbol id="file" viewBox="0 0 32 32">
+      <path d="M11 5H6v24h20V5h-5M11 4h3q2-4 4 0h3v4H11zm5 8v7m-3.5-3.5h7M11 23h10"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 32 32">
+      <path d="M16 9Q9 5 3 7v18q6-2 13 2 7-4 13-2V7q-6-2-13 2v18M7 12l5 1m-5 3 5 1m8-4 5-1m-5 5 5-1"/>
+    </symbol>
+    <symbol id="letter" viewBox="0 0 32 32">
+      <path d="M3 7h26v18H3zM3 8l13 10L29 8M3 24l9-9m17 9-9-9"/>
+    </symbol>
+    <symbol id="next" viewBox="0 0 32 32">
+      <path d="M3 16h25M19 7c1 5 4 8 9 9-5 1-8 4-9 9M4 12h8"/>
+    </symbol>
+    <symbol id="pin-turn" viewBox="0 0 32 32">
+      <path d="M21 11c6 .7 9 2.5 9 5 0 3-6 5-14 5S2 19 2 16c0-2.5 3-4.3 9-5m-5-3 5 3-3 5m18-8-5 3 3 5"/>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 24 24">
+      <g fill="currentColor" stroke="none">
+        <path id="petal" d="M12 11Q7 4 12 0q5 4 0 11"/>
+        <use href="#petal" transform="rotate(45 12 12)"/><use href="#petal" transform="rotate(90 12 12)"/>
+        <use href="#petal" transform="rotate(135 12 12)"/><use href="#petal" transform="rotate(180 12 12)"/>
+        <use href="#petal" transform="rotate(225 12 12)"/><use href="#petal" transform="rotate(270 12 12)"/>
+        <use href="#petal" transform="rotate(315 12 12)"/>
+      </g>
+    </symbol>
+    <symbol id="notes" viewBox="0 0 32 32"><path d="M8 14V3h16v11M12 7h8m-8 4h5M5 14h22l3 13H2zM9 18h1m4 0h1m4 0h1m4 0h1M10 23h12"/></symbol>
+    <symbol id="scope" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path d="M20 20l9 9M8 13h10m-5-5v10"/></symbol>
+    <symbol id="cap" viewBox="0 0 32 32"><path d="M2 12l14-7 14 7-14 7zM7 15v8q9 6 18 0v-8M29 13v10"/></symbol>
+  </defs>
+</svg>
+
+<main>
+  <canvas id="view" aria-hidden="true"></canvas>
+  <header>
+    <button class="mark" data-stop="0" aria-label="Munawwar Malook, return to India Gate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 56" fill="none" aria-hidden="true">
+  <path fill="#087c7c" d="M6 15 39 3 55 32 24 42Z"/>
+  <path fill="#ad1d57" d="M39 3 24 42 6 15Z"/>
+  <path fill="#f2f6ee" d="M6 15Q24 7 34 16L24 42Z"/>
+  <g stroke="currentColor" stroke-linejoin="round">
+    <path d="M6 15 39 3 55 32 24 42ZM39 3 24 42M6 15Q36 4 55 32" stroke-width="2.5"/>
+    <path d="M24 42Q19 54 9 47C2 41 13 37 16 46q3 9 15 7M40 28l7 3M22 20l3-6" stroke-width="1.8"/>
+  </g>
+  <path d="M19 37 24 42 30 40 28 48 22 44 15 44Z" fill="#b42156"/>
+</svg>
+</button>
+    <nav aria-label="Chapters">
+      <button aria-label="India Gate · Chapters" id="chapters" aria-haspopup="dialog"><span>India Gate</span><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path d="M5 8l7 7 7-7"/></svg></button>
+      <button data-stop="0" aria-current="step"><svg aria-hidden="true" class="etch"><use href="#arch"/></svg>Home</button>
+      <button data-stop="1"><svg aria-hidden="true" class="etch"><use href="#train"/></svg>Experience</button>
+      <button data-stop="4"><svg aria-hidden="true" class="etch"><use href="#dial"/></svg>Projects</button>
+      <button data-stop="8"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Publications</button>
+      <button data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>Education</button>
+    </nav>
+    <div class="tools"><button id="overview" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Overview</button><a class="contact" href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg>Contact</a></div>
+  </header>
+  <section id="intro">
+    <div class="micro">AI engineer <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Delhi, India</div>
+    <h1>Munawwar <br><em>Malook</em><svg aria-hidden="true" class="post" viewBox="0 0 148 112">
+  <defs>
+    <path id="postal-north" d="M17 56a39 39 0 0 1 78 0"/>
+    <path id="postal-south" d="M10 56a46 46 0 0 0 92 0"/>
+    <path id="cancel" d="M84 53c17-12 22 6 40-2l19-6"/>
+  </defs>
+  <g fill="none" stroke="currentColor">
+    <circle cx="56" cy="56" r="52" stroke-width="1.8"/><circle cx="56" cy="56" r="49" stroke-dasharray="1.5 2.5" stroke-width="1.7"/>
+    <circle cx="56" cy="56" r="34" stroke-width="1.5"/>
+    <use href="#arch" x="28" y="29" width="56" height="56" stroke-width="1.4"/>
+    <g stroke-width="2"><use href="#cancel"/><use href="#cancel" y="7"/><use href="#cancel" y="14"/></g>
+  </g>
+  <g fill="currentColor">
+    <text><textPath href="#postal-north" startOffset="50%">NEW DELHI</textPath></text>
+    <text><textPath href="#postal-south" startOffset="50%">INDIA</textPath></text>
+    <use href="#flower" x="10" y="51" width="9" height="9"/>
+  </g></svg></h1>
+    <p>I build <strong>multi-agent systems</strong> and <strong>RAG pipelines</strong> with Python and LangGraph. My work spans clinical NLP, U.S. healthcare claims and enterprise automation.</p>
+    <button class="primary" data-stop="1">Take flight <b><svg aria-hidden="true" class="etch"><use href="#next"/></svg></b></button>
+    <a class="repo" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
+    <a class="repo" href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a>
+  </section>
+  <section class="role" id="uncia" inert>
+    <div class="micro">Experience 01 <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Nov 2026 – Present</div>
+    <h2>Uncia <br><em>Technologies</em></h2>
+    <h3>AI Developer</h3>
+    <div class="briefs">
+      <p>I’m building <strong>Pulse</strong>, Uncia’s internal AI platform. It connects Zoho, Teams and SharePoint to automate customer onboarding and the handoff from sales to the go-live team.</p>
+      <p>I built contract extraction with clause-level citations. Pulse calculates project costs and lets teams ask an AI chatbot about commitments in meetings and messages.</p>
+    </div>
+    <button class="primary" data-demo="sales">Explore Pulse <b><svg aria-hidden="true" class="etch"><use href="#train"/></svg></b></button>
+  </section>
+  <section class="role" id="jan" inert>
+    <div class="micro">Experience 02 <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Dec 2024 – Jul 2025</div>
+    <h2>Jan <em>Elaaj</em></h2>
+    <h3>AI Engineer</h3>
+    <p>I built a diagnostic support chatbot for mental health. BioClinicalBERT identified symptoms with <strong>91% accuracy</strong>. Gemini used past sessions from Pinecone to ask follow-up questions.</p>
+    <div class="tech">Clinical NLP · Conversational AI · RAG</div>
+    <button class="primary" data-demo="memory">Recall a session <b><svg aria-hidden="true" class="etch"><use href="#mic"/></svg></b></button>
+  </section>
+  <section class="role" id="qapp" inert>
+    <div class="micro">Experience 03 <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Jun – Sep 2024</div>
+    <h2>Qapp<em>.ai</em></h2>
+    <h3>AI Engineer Intern</h3>
+    <p>I developed a low-code platform for AI agents and RAG workflows. Connecting LLMs, tools and data sources visually cut agent development time by an estimated <strong>90%</strong>.</p>
+    <div class="tech">LLM orchestration · Llama · Mistral</div>
+    <button class="primary" data-demo="jack">Connect a model <b><svg aria-hidden="true" class="etch"><use href="#cable"/></svg></b></button>
+  </section>
+  <section id="power" inert>
+    <div class="micro">Project 01 <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Energy</div>
+    <h2>Urja<em>Lens</em></h2>
+    <p>To help Delhi manufacturers spot overbilling, I built an AI auditor that reads scanned bills and checks 4 charges against electricity tariffs. It flagged a <strong>₹750 discrepancy</strong> on a synthetic bill.</p>
+    <div class="tech">Docling OCR · Python · ChromaDB · RAG</div>
+    <button class="primary" data-demo="bill">Audit a bill <b><svg aria-hidden="true" class="etch"><use href="#dial"/></svg></b></button>
+    <a class="repo" href="https://github.com/Rana-Tigrina/UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs" target="_blank" rel="noopener">View on GitHub <b>↗</b></a>
+  </section>
+  <section id="clinic" inert>
+    <div class="micro">Project 02 <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Healthcare</div>
+    <h2>Claim<em>line</em></h2>
+    <p>My multi-agent system checks U.S. medical claims against payer contracts before submission. A simplified fee rule priced <strong>956 of 1,000</strong> Texas billing lines and held 44 for review.</p>
+    <div class="tech">LangGraph · 5 agents · Qwen3 · Python</div>
+    <button class="primary" data-demo="results">Explore results <b><svg aria-hidden="true" class="etch"><use href="#file"/></svg></b></button>
+    <a class="repo" href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor" target="_blank" rel="noopener">View on GitHub <b>↗</b></a>
+  </section>
+  <section id="soap" class="dark" inert>
+    <div class="micro">Project 03 <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> SOAP note generation</div>
+    <h2>AI <em>Scribe</em></h2>
+    <p>My speech-to-text pipeline cut therapy documentation time by <strong>65%</strong>. Gemma drafts structured SOAP notes and a second pass checks each note against the transcript.</p>
+    <div class="tech">CrisperWhisper · Gemma · Flask</div>
+    <button class="primary" data-demo="dictate">Verify a note <b><svg aria-hidden="true" class="etch"><use href="#notes"/></svg></b></button>
+    <a class="repo" href="https://github.com/Rana-Tigrina/AI-Therpy-Notes-Maker" target="_blank" rel="noopener">View on GitHub <b>↗</b></a>
+  </section>
+  <section id="assistant" class="dark" inert>
+    <div class="micro">Project 04 <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Multi-agent research</div>
+    <h2>Research <br><em>Assistant</em></h2>
+    <p>A paper can be real and still fail to support a claim. I built a four-agent workflow that checks each claim against the retrieved passage and repeats the search when evidence is weak.</p>
+    <div class="tech">LangGraph · MCP · Tavily</div>
+    <button class="primary" data-demo="search">Test a citation <b><svg aria-hidden="true" class="etch"><use href="#scope"/></svg></b></button>
+  </section>
+  <section id="research" inert>
+    <div class="micro">Research <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> 2 publications</div>
+    <h2>Published <em>work</em></h2>
+    <a class="paper" href="https://ieeexplore.ieee.org/document/11735829" target="_blank" rel="noopener"><small>IEEE · Systematic review</small>How do AI learning tools affect memory and critical thinking? <b>↗</b></a>
+    <a class="paper" href="https://doi.org/10.1201/9781003731689-3" target="_blank" rel="noopener"><small>CRC Press · Book chapter</small>What can eye gaze and facial expressions tell us in teletherapy? <b>↗</b></a>
+  </section>
+  <section id="education" inert>
+    <div class="micro">Education <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> December 2025</div>
+    <h2>IIT <em>Madras</em></h2>
+    <p><strong>BS in Data Science and Applications</strong><br>Indian Institute of Technology Madras</p>
+    <button class="primary" data-stop="10">Fly back to Delhi <b><svg aria-hidden="true" class="etch"><use href="#next"/></svg></b></button>
+    <a class="repo" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
+  </section>
+  <section id="delhi" inert>
+    <div class="micro">Munawwar Malook <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> AI Engineer</div>
+    <h2>Back in<br><em>Delhi.</em></h2>
+    <p>If you’re hiring an AI engineer or working on a problem like these, I’d love to hear from you.</p>
+    <a class="primary" href="mailto:munawwar9022@gmail.com">Email me <b><svg aria-hidden="true" class="etch"><use href="#letter"/></svg></b></a>
+    <button class="repo" data-stop="0">Fly again ↻</button>
+  </section>
+  <section id="detail" hidden aria-live="polite" aria-atomic="true">
+    <button id="leave">← <span></span></button>
+    <div class="micro"></div>
+    <h2></h2>
+    <p></p>
+    <div class="sample"><strong></strong><span></span></div>
+    <div id="evidence" hidden>
+      <div class="choices" role="group" aria-label="Texas public billing lines">
+        <button data-period="all" aria-pressed="true">All lines</button>
+        <button data-period="jan" aria-pressed="false">Jan 2024</button>
+        <button data-period="jul" aria-pressed="false">Jul 2025</button>
+      </div>
+      <div class="coverage" aria-hidden="true"></div>
+      <div class="counts"></div>
+    </div>
+    <div id="amounts" hidden class="choices" role="group" aria-label="Choose the billed amount">
+      <button data-amount="32550">₹32,550</button>
+      <button data-amount="33300">₹33,300</button>
+      <button data-amount="34000">₹34,000</button>
+    </div>
+    <button class="primary" id="signing" hidden>On signing</button>
+    <button id="action" class="primary"></button>
+    <a class="repo" id="source" target="_blank" rel="noopener">GitHub ↗</a>
+  </section>
+  <div id="spots" aria-label="Explore the model" role="group">
+    <button data-pin="gate" aria-label="Drag to turn or tap to rotate India Gate"><svg aria-hidden="true" class="etch"><use href="#pin-turn"/></svg><span>Drag to turn</span></button>
+    <button data-pin="sales" aria-label="Explore floor 1, Sales"><span>1</span></button>
+    <button data-pin="pulse" aria-label="Explore floor 2, Pulse AI"><span>2</span></button>
+    <button data-pin="live" aria-label="Explore floor 3, Delivery"><span>3</span></button>
+    <button data-pin="memory" aria-label="Recall a session"><span>+</span></button>
+    <button data-pin="jack" aria-label="Drag cable or select model"><span><svg aria-hidden="true" class="etch"><use href="#cable"/></svg></span></button>
+    <button data-pin="socket" aria-label="Connect to Agent"><span>+</span></button>
+    <button data-pin="bill" aria-label="Inspect the meter"><span>+</span></button>
+    <button data-pin="claim" aria-label="Inspect the claim"><span>+</span></button>
+    <button data-pin="dictate" aria-label="Try the typewriter"><span>+</span></button>
+    <button data-pin="search" aria-label="Check the source"><span>+</span></button>
+  </div>
+  <div id="announcement" role="status" class="sr-only"></div>
+  <footer>
+    <button id="cue"><span class="circle"><svg aria-hidden="true" class="etch"><use href="#next"/></svg></span><span id="hint">Scroll to explore</span></button>
+    <div class="timeline" role="group" aria-label="Scene controls">
+      <button id="still" aria-label="Reduce motion" aria-pressed="false">Motion on</button>
+      <div id="track"><span class="ticks" aria-hidden="true"></span><input type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub through the 3D portfolio"></div>
+      <output aria-hidden="true">00%</output>
+    </div>
+  </footer>
+  <div id="message" role="status">Building Delhi…</div>
+
+</main>
+<dialog aria-label="Portfolio overview" id="index" open>
+  <div class="sheet">
+    <div class="sheetbar"><div class="micro">Portfolio <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Delhi, India</div><button disabled id="close">Close &nbsp; ×</button></div>
+    <h2>Munawwar <em>Malook</em></h2>
+    <p>AI engineer in Delhi and IIT Madras graduate. I build LLM applications for healthcare and enterprise automation, from clinical chatbots to multi-agent claims review.</p>
+    <p data-overview="skills"><strong>Core skills</strong> · Python, FastAPI, LangGraph, retrieval-augmented generation (RAG), clinical NLP, vector search and Docker</p>
+    <div class="links"><a class="primary" href="Munawwar-Malook.pdf" download>Résumé ↓</a><a href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a><a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <button disabled data-stop="0" class="return">Explore in 3D · India Gate ↗</button>
+    <h3>Experience</h3>
+    <article><button disabled data-stop="1"><svg aria-hidden="true" class="etch"><use href="#train"/></svg>Uncia Technologies</button><small>AI Developer · Nov 2026 – Present</small><p>I’m building Pulse, an internal AI platform connecting Zoho, Teams and SharePoint. I built contract extraction with source citations for human review. Pulse automates onboarding, cost sheet calculations and sales handoffs. Its chatbot helps the go-live team check commitments across meetings and messages.</p></article>
+    <article><button disabled data-stop="2"><svg aria-hidden="true" class="etch"><use href="#mic"/></svg>Jan Elaaj</button><small>AI Engineer · Dec 2024 – Jul 2025</small><p>I built a mental health chatbot for diagnostic support. BioClinicalBERT achieved <strong>91% accuracy</strong> on symptom identification. I used Pinecone for cross-session retrieval so Gemini could ask targeted follow-up questions.</p></article>
+    <article><button disabled data-stop="3"><svg aria-hidden="true" class="etch"><use href="#cable"/></svg>Qapp.ai</button><small>AI Engineer Intern · Jun – Sep 2024</small><p>I built a low-code LLM orchestration platform for AI agents and RAG workflows, reducing development time by an estimated <strong>90%</strong>. I also built video interview APIs and a deployment console for Llama and Mistral.</p></article>
+    <h3>Selected projects</h3>
+    <article><button disabled data-stop="4"><svg aria-hidden="true" class="etch"><use href="#dial"/></svg>UrjaLens</button><a href="https://github.com/Rana-Tigrina/UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs" target="_blank" rel="noopener">GitHub ↗</a><p>I built an industrial bill auditor for Delhi MSMEs. Docling OCR extracts readings, Python recalculates 4 charges and a LangGraph RAG pipeline retrieves tariff rules from ChromaDB. It flagged a <strong>₹750 discrepancy</strong> on a synthetic bill.</p></article>
+    <article><button disabled data-stop="5"><svg aria-hidden="true" class="etch"><use href="#file"/></svg>Claimline</button><a href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor" target="_blank" rel="noopener">GitHub ↗</a><p>I orchestrated 5 LangGraph agents to check draft U.S. medical claims against payer contracts. A simplified $15 rule priced <strong>956 of 1,000</strong> public Texas billing lines and held 44 for review. <a href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor/blob/master/data/agent_validation/README.md" target="_blank" rel="noopener">Evaluation report ↗</a></p></article>
+    <article><button disabled data-stop="6"><svg aria-hidden="true" class="etch"><use href="#notes"/></svg>AI Scribe</button><a href="https://github.com/Rana-Tigrina/AI-Therpy-Notes-Maker" target="_blank" rel="noopener">GitHub ↗</a><p>I built a Flask application that transcribes therapy sessions with CrisperWhisper or Gemini and generates SOAP notes with Gemma. Transcript verification precedes clinician review. Documentation time fell by <strong>65%</strong>.</p></article>
+    <article><button disabled data-stop="7"><svg aria-hidden="true" class="etch"><use href="#scope"/></svg>Research Assistant</button><small>LangGraph · MCP</small><p>I built a four-agent LangGraph workflow with Model Context Protocol (MCP) tools for search and retrieval. A critic checks each citation against the source and routes unsupported claims back to the planner for a new search.</p></article>
+    <h3 data-overview="research">Research</h3>
+    <article><button disabled data-stop="8"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Published work</button><small>2 publications</small></article>
+    <article><a href="https://ieeexplore.ieee.org/document/11735829" target="_blank" rel="noopener">The Impact of AI Educational Tools on Cognitive Processes: A Systematic Review ↗</a><small>IEEE · Systematic review</small></article>
+    <article><a href="https://doi.org/10.1201/9781003731689-3" target="_blank" rel="noopener">Beyond Words: Multimodal Approach to Teletherapy Using Eye Gaze and Facial Expressions ↗</a><small>CRC Press · Book chapter</small></article>
+    <h3 data-overview="education">Education</h3>
+    <article><button disabled data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>IIT Madras</button><small>B.S. in Data Science and Applications · 2025</small></article>
+    <article><button disabled data-stop="10"><svg aria-hidden="true" class="etch"><use href="#arch"/></svg>Back in Delhi</button></article>
+    <a class="primary" href="mailto:munawwar9022@gmail.com">Contact me ↗</a>
+  </div>
+</dialog>
+
+<script src="/gravity/assets/homecoming-6943be54d626b1b0.js"></script>
+</body>
+</html>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Mohammad Munawwar Malook
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) Fraunces-Italic[SOFT,WONK,opsz,wght].ttf: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->

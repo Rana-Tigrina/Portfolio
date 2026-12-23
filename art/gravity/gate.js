@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { kit, mesh, group, v, texture, tree, lamp, PI, TAU, cos, sin } from './craft.js'
-import { ease } from './motion.js'
+import { animateGate } from './studies/homecoming/gate-motion.js'
 
 const cut = -3.03,
   sand = '#e48b53',
@@ -187,17 +187,12 @@ export function gate(parent) {
   const sign = landmark(k, g)
   island(k)
 
-  const obj = new T.Object3D(),
-    end = v()
   const pieces = k.build((m) => {
-    m.floor = m.pos.y > 2.9 ? 1 : m.pos.y < -2.8 ? -1 : 0
-    m.layer = m.floor === 0 ? Math.sign(m.pos.x) : 0
     m.d = k.rand()
     m.start = Math.atan2(m.pos.y, m.pos.x) + 0.68 * (k.rand() - 0.5)
     m.twist = (k.rand() - 0.5) * 6
   })
-  const batches = [...new Set(pieces.map((m) => m.bat))]
-  let last = 0
+  const phase = animateGate(pieces)
   return (s, t, mouse, play) => {
     const opening = s.opening
     g.visible = opening < 0.995
@@ -211,24 +206,6 @@ export function gate(parent) {
     )
     g.position.y = 0.172 * sin(0.74 * t)
     play?.pin('gate', g, 0, -4.62, 4.8)
-    if (opening === last) return
-    last = opening
-    const part = sin(PI * opening)
-    for (const m of pieces) {
-      const a = m.start + opening * 2.5
-      const r = 5.15 - m.floor + 1.2 * m.d
-      const wind = ease(0.2 + 0.18 * m.d, 0.98, opening)
-      obj.position.copy(m.pos)
-      obj.position.y += m.floor * part * 3.9
-      obj.position.x += m.layer * part * 2
-      obj.position.lerp(end.set(r * cos(a), m.floor * 3.4 - 1.4 + m.d * 0.6, r * sin(a)), wind)
-      obj.quaternion.copy(m.rot)
-      obj.rotateY(wind * a)
-      obj.rotateZ(wind * m.twist)
-      obj.scale.copy(m.scale).multiplyScalar(1 - wind)
-      obj.updateMatrix()
-      m.bat.setMatrixAt(m.i, obj.matrix)
-    }
-    for (const b of batches) b.instanceMatrix.needsUpdate = true
+    phase.value = opening
   }
 }

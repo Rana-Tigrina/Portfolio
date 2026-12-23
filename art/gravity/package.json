@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test *.test.mjs"
+    "test": "node --test *.test.mjs studies/homecoming/*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "5.2.6",

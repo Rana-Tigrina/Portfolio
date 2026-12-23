@@ -1,17 +1,17 @@
 # Gravity · Munawwar Malook
 
-The homepage at `/` serves the same file as `/gravity/index.html` through a Next.js rewrite. Its HTML includes the scenes, shaders, icons and fonts. Keep `Munawwar-Malook.pdf` beside it. The root résumé URL is also rewritten to this directory. The other portfolio editions keep their existing paths.
+The homepage at `/` serves `/gravity/home.html` through a Next.js rewrite. The engine and three fonts use content-hashed URLs in `/gravity/assets/`. The self-contained version at `/gravity/index.html` includes the same scenes, shaders, icons and fonts for offline use. The current tour entry point is `studies/homecoming/main.js`. Keep `Munawwar-Malook.pdf` beside it. The root résumé URL is also rewritten to this directory. The other portfolio editions keep their existing paths.
 
 ## Try the tour
 
 Start at India Gate and drag the island or tap its turn control. Scroll to Uncia and pick **Explore Pulse**. Compare the delivery clause with the two possible start dates. **On signing** holds the handoff and explains why. **On approval** lets you launch the rocket toward Jan Elaaj.
 
-Recall a conversation, patch the cable at Qapp.ai, and check the meter at UrjaLens. Watch the hospital in the water as you scroll to Claimline. Use the SOAP typewriter to catch an unsupported detail, then ask the research assistant to test a citation. The book opens to two publications and the IIT Madras finale. The seven demos use fictional inputs and run locally. Claimline also compares the two public Texas samples in the linked replay report. Its coverage chart counts priced lines independently of payment matches. No employer documents, patient records or model credentials are needed.
+Recall a conversation, patch the cable at Qapp.ai, and check the meter at UrjaLens. Watch the hospital in the water as you scroll to Claimline. Use the SOAP typewriter to catch an unsupported detail, then ask the research assistant to test a citation. The book opens to two publications and IIT Madras. Choose **Fly back to Delhi** to follow the campus kite home. **Take flight** plays the entire tour. The seven demos use fictional inputs and run locally. Claimline also compares the two public Texas samples in the linked replay report. Its coverage chart counts priced lines independently of payment matches. No employer documents, patient records or model credentials are needed.
 
 - Arrow keys and Page Up or Page Down move between stops. Home and End go to the first and last scenes. Escape dismisses an example.
 - The motion control freezes scene movement. The initial setting follows the device preference. Scrolling into an empty transition settles on a reading stop after the gesture ends.
 - **Overview** gives visitors the text, résumé, project repositories, research and contact links in one place. The page also starts with this view when JavaScript or WebGL is unavailable.
-- Direct links use `#gate`, `#uncia`, `#pulse`, `#jan-elaaj`, `#qapp`, `#urjalens`, `#claimline`, `#soap`, `#assistant`, `#research` and `#education`.
+- Direct links use `#gate`, `#uncia`, `#pulse`, `#jan-elaaj`, `#qapp`, `#urjalens`, `#claimline`, `#soap`, `#assistant`, `#research` `#education` and `#delhi`.
 
 ## Design and usability review
 

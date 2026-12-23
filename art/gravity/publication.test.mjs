@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { stops } from './motion.js'
+import { stops } from './studies/homecoming/motion.js'
 
 const page = new URL('../../public/gravity/index.html', import.meta.url)
 const html = readFileSync(page, 'utf8').split('<script>')[0]
@@ -93,4 +93,20 @@ test('recruiters can find the results and both publication links in either viewi
   assert.match(intro, /href="https:\/\/github.com\/Rana-Tigrina"/)
   assert.match(overview, /agent_validation\/README.md/)
   assert.doesNotMatch(tour, /id="play"/)
+})
+
+test('the production shell keeps the offline content and loads the same engine', () => {
+  const site = readFileSync(new URL('home.html', page), 'utf8')
+  const offline = readFileSync(page, 'utf8')
+  const body = (text) => text.slice(text.indexOf('<body'), text.indexOf('</dialog>'))
+  assert.equal(body(site), body(offline))
+  const paths = [...site.matchAll(/rel="preload" href="(\/gravity\/assets\/[^"]+)"/g)].map((m) => m[1])
+  assert.equal(paths.length, 4)
+  for (const path of paths) {
+    assert.match(path, /-[0-9a-f]{16}\.(js|woff2)$/)
+    const bytes = readFileSync(new URL(path.slice('/gravity/'.length), page))
+    assert.ok(offline.includes(bytes.toString(path.endsWith('.js') ? 'utf8' : 'base64')))
+    assert.equal(site.split(path).length, 3)
+  }
+  assert.ok(Buffer.byteLength(site) < Buffer.byteLength(offline) / 10)
 })
