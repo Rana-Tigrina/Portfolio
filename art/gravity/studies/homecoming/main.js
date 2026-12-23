@@ -18,6 +18,7 @@ import {
 } from './motion.js'
 import { world } from './world.js'
 import { interactions } from './interactions.js'
+import { setupContact } from './contact.js'
 
 const $ = (s) => document.querySelector(s)
 const controls = [...document.querySelectorAll('nav [data-stop]')]
@@ -30,6 +31,7 @@ const still = $('#still')
 const main = $('main')
 const chapterLinks = [...document.querySelectorAll('#index [data-stop]')]
 const turnHint = $('[data-pin="gate"]')
+const contact = setupContact()
 const index = $('#index'),
   header = $('header'),
   footer = $('footer')
@@ -471,12 +473,14 @@ function run() {
   function chapter() {
     const name = location.hash.slice(1).toLowerCase()
     const target = fromSlug(name) ?? 0
+    if (contact.open) contact.close()
     if (index.open) index.close()
     controls3D.close(false)
     jump(target)
     // Keep bookmarks to the former homepage useful when visitors return.
     const section = name === 'depth' ? 'skills' : name
-    if (['skills', 'contact', 'resume', 'overview'].includes(section)) {
+    if (section === 'contact' && contact.showModal) contact.showModal()
+    else if (['skills', 'contact', 'resume', 'overview'].includes(section)) {
       openIndex()
       showEntry(section)
     }
@@ -504,7 +508,7 @@ function run() {
   let wasBusy = false,
     lastBusy = 0
   function frame(now) {
-    if (document.hidden || paused) {
+    if (document.hidden || paused || (contact.open && old >= 0)) {
       if (document.hidden) stop()
       last = now
       requestAnimationFrame(frame)

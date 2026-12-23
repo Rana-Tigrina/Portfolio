@@ -240,3 +240,38 @@ footer.opening { justify-content: center }
   .directory h3 { font-size: 21px }
   #index.directory { width: 100% }
 }
+
+/* One contact sheet for the tour, its ending and Quick View. */
+body:has(#contact-sheet[open]) { overflow: hidden }
+#contact-sheet {
+  --paper: #f9f8f0;
+  width: min(420px, 94vw);
+  max-width: 100%;
+  background: var(--paper);
+  box-shadow: 0 24px 90px #06162752;
+}
+#contact-sheet::backdrop { background: #031c2db0 }
+.letter { padding: 0 clamp(16px,5vw,26px) 12px }
+.letter .sheetbar { margin-bottom: 20px; border-bottom: 1px solid #102d4030 }
+.letter .micro { font-size: 12px }
+#dismiss-contact { gap: 8px; font-size: 14px }
+#dismiss-contact span { font-size: 24px }
+#contact-title { font-size: clamp(30px,8.3vw,39px); margin: 0 0 8px }
+#contact-title em { margin-left: .06em }
+.address { display: flex; align-items: center; justify-content: space-between; gap: 6px }
+#email-address { user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; font-size: clamp(14px,4vw,17px) }
+#copy-email { min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 620; min-width: 44px }
+#copy-status { min-height: 1.5em; color: #385464; font-size: 13px }
+.letter a { width: 100%; justify-content: center; min-height: 46px; font-size: 15px; display: flex; align-items: center }
+.letter .primary { margin-top: 6px }
+.mail-app, #dismiss-contact { font-weight: 560 }
+:is(.mail-app,#dismiss-contact):hover { color: var(--accent) }
+@media (max-width: 950px) {
+  .tools .contact { display: flex !important; justify-content: center; min-width: 44px }
+  .contact span { display: none }
+  nav { margin-right: clamp(10px,4vw,20px) }
+}
+@media (max-width: 500px) {
+  #contact-sheet { width: 100%; margin: auto auto 0; border-radius: 18px 18px 0 0 }
+  .letter { padding-bottom: calc(10px + env(safe-area-inset-bottom)) }
+}

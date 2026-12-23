@@ -175,3 +175,20 @@ test('each Quick View highlight has a matching entry on the same sheet', () => {
   ])
   for (const [, id] of highlights) assert.equal(overview.split('data-overview="' + id + '"').length, 2)
 })
+
+test('every contact link offers the same address in Gmail, copy and the default email app', () => {
+  for (const file of ['index.html', 'home.html']) {
+    const site = readFileSync(new URL(file, page), 'utf8')
+    const [content, panel] = site.split('<dialog id="contact-sheet"')
+    const email = panel.match(/id="email-address">([^<]+)</)[1]
+    const links = [...content.matchAll(/<a [^>]*data-email href="mailto:([^"]+)"/g)]
+    assert.equal(links.length, 4)
+    for (const [, recipient] of links) assert.equal(recipient, email)
+    assert.ok(panel.includes('id="copy-email"'))
+    assert.ok(panel.includes('href="mailto:' + email + '"'))
+    const href = panel.match(/href="(https:\/\/mail\.google\.com\/[^"]+)"/)[1]
+    const compose = new URL(href.replaceAll('&amp;', '&'))
+    assert.equal(compose.searchParams.get('view'), 'cm')
+    assert.equal(compose.searchParams.get('to'), email)
+  }
+})

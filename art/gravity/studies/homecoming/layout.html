@@ -85,7 +85,7 @@
       <button data-stop="8"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Publications</button>
       <button data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>Education</button>
     </nav>
-    <div class="tools"><button id="overview" aria-controls="index" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Quick View</button><a class="contact" href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg>Contact</a></div>
+    <div class="tools"><button id="overview" aria-controls="index" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Quick View</button><a class="contact" aria-label="Contact" data-email href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg><span>Contact</span></a></div>
   </header>
   <section id="intro">
     <h1>Munawwar <br><em>Malook</em><svg aria-hidden="true" class="post" viewBox="0 0 148 112">
@@ -185,7 +185,7 @@
     <div class="micro">Munawwar Malook <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> AI Engineer</div>
     <h2>Back in<br><em>Delhi.</em></h2>
     <p>If you’re hiring an AI engineer or working on a problem like these, I’d love to hear from you.</p>
-    <a class="primary" href="mailto:munawwar9022@gmail.com">Email me <b><svg aria-hidden="true" class="etch"><use href="#letter"/></svg></b></a>
+    <a class="primary" data-email href="mailto:munawwar9022@gmail.com">Email me <b><svg aria-hidden="true" class="etch"><use href="#letter"/></svg></b></a>
     <button class="repo" data-stop="0">Fly again ↻</button>
   </section>
   <section id="detail" hidden aria-live="polite" aria-atomic="true">
@@ -249,8 +249,10 @@
     // A slow download shouldn't swallow the first tap on Play tour.
     let pending
     const remember = event => {
-      const button = event.target.closest('main button')
-      if (button && body.classList.contains('starting')) pending = button
+      const control = event.target.closest('main button, main [data-email]')
+      if (!control || !body.classList.contains('starting')) return
+      if (control.matches('[data-email]')) event.preventDefault()
+      pending = control
     }
     document.addEventListener('click', remember)
     document.addEventListener('DOMContentLoaded', () => {
@@ -283,7 +285,7 @@
       </div>
       <div class="links" data-overview="contact">
         <a class="primary" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
-        <a href="mailto:munawwar9022@gmail.com" aria-label="Email Munawwar Malook">Email ↗</a>
+        <a data-email href="mailto:munawwar9022@gmail.com" aria-label="Email Munawwar Malook">Email ↗</a>
         <a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
@@ -313,7 +315,24 @@
     <article><button disabled data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>IIT Madras</button><small>B.S. in Data Science and Applications · 2025</small></article>
     <h3 class="ending">Contact</h3>
     <article><button disabled data-stop="10"><svg aria-hidden="true" class="etch"><use href="#arch"/></svg>Back in Delhi</button></article>
-    <a class="primary" href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a>
+    <a class="primary" data-email href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a>
+  </div>
+</dialog>
+
+<dialog id="contact-sheet" aria-labelledby="contact-title">
+  <div class="letter">
+    <div class="sheetbar">
+      <div class="micro"><svg class="etch" aria-hidden="true"><use href="#letter"/></svg>Contact</div>
+      <button type="button" id="dismiss-contact">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <h2 id="contact-title">Email <em>Munawwar</em></h2>
+    <div class="address">
+      <span id="email-address">munawwar9022@gmail.com</span>
+      <button type="button" id="copy-email" aria-label="Copy email address">Copy</button>
+    </div>
+    <div id="copy-status" role="status"></div>
+    <a class="primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=munawwar9022%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail <b aria-hidden="true">↗</b></a>
+    <a class="mail-app" href="mailto:munawwar9022@gmail.com">Use my email app ↗</a>
   </div>
 </dialog>
 

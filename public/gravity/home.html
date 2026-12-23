@@ -66,7 +66,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MiA1NiIgZmlsbD0ibm9uZSIgYXJpYS1oaWRkZW49InRydWUiPgogIDxwYXRoIGZpbGw9IiMwODdjN2MiIGQ9Ik02IDE1IDM5IDMgNTUgMzIgMjQgNDJaIi8+CiAgPHBhdGggZmlsbD0iI2FkMWQ1NyIgZD0iTTM5IDMgMjQgNDIgNiAxNVoiLz4KICA8cGF0aCBmaWxsPSIjZjJmNmVlIiBkPSJNNiAxNVEyNCA3IDM0IDE2TDI0IDQyWiIvPgogIDxnIHN0cm9rZT0iIzEwMmQ0MyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNiAxNSAzOSAzIDU1IDMyIDI0IDQyWk0zOSAzIDI0IDQyTTYgMTVRMzYgNCA1NSAzMiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxwYXRoIGQ9Ik0yNCA0MlExOSA1NCA5IDQ3QzIgNDEgMTMgMzcgMTYgNDZxMyA5IDE1IDdNNDAgMjhsNyAzTTIyIDIwbDMtNiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8L2c+CiAgPHBhdGggZD0iTTE5IDM3IDI0IDQyIDMwIDQwIDI4IDQ4IDIyIDQ0IDE1IDQ0WiIgZmlsbD0iI2I0MjE1NiIvPgo8L3N2Zz4K">
-<link rel="preload" href="/gravity/assets/homecoming-bf234988a4b0a9c5.js" as="script" fetchpriority="high">
+<link rel="preload" href="/gravity/assets/homecoming-b4aaa58c2028c02d.js" as="script" fetchpriority="high">
 <link rel="preload" href="/gravity/assets/tight-77fefe8ca19b9f69.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/assets/fraunces-e558f39453a9c611.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/assets/italic-ed2efc3595c8a2a1.woff2" as="font" type="font/woff2" crossorigin>
@@ -2250,6 +2250,41 @@ footer.opening { justify-content: center }
   #index.directory { width: 100% }
 }
 
+/* One contact sheet for the tour, its ending and Quick View. */
+body:has(#contact-sheet[open]) { overflow: hidden }
+#contact-sheet {
+  --paper: #f9f8f0;
+  width: min(420px, 94vw);
+  max-width: 100%;
+  background: var(--paper);
+  box-shadow: 0 24px 90px #06162752;
+}
+#contact-sheet::backdrop { background: #031c2db0 }
+.letter { padding: 0 clamp(16px,5vw,26px) 12px }
+.letter .sheetbar { margin-bottom: 20px; border-bottom: 1px solid #102d4030 }
+.letter .micro { font-size: 12px }
+#dismiss-contact { gap: 8px; font-size: 14px }
+#dismiss-contact span { font-size: 24px }
+#contact-title { font-size: clamp(30px,8.3vw,39px); margin: 0 0 8px }
+#contact-title em { margin-left: .06em }
+.address { display: flex; align-items: center; justify-content: space-between; gap: 6px }
+#email-address { user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; font-size: clamp(14px,4vw,17px) }
+#copy-email { min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 620; min-width: 44px }
+#copy-status { min-height: 1.5em; color: #385464; font-size: 13px }
+.letter a { width: 100%; justify-content: center; min-height: 46px; font-size: 15px; display: flex; align-items: center }
+.letter .primary { margin-top: 6px }
+.mail-app, #dismiss-contact { font-weight: 560 }
+:is(.mail-app,#dismiss-contact):hover { color: var(--accent) }
+@media (max-width: 950px) {
+  .tools .contact { display: flex !important; justify-content: center; min-width: 44px }
+  .contact span { display: none }
+  nav { margin-right: clamp(10px,4vw,20px) }
+}
+@media (max-width: 500px) {
+  #contact-sheet { width: 100%; margin: auto auto 0; border-radius: 18px 18px 0 0 }
+  .letter { padding-bottom: calc(10px + env(safe-area-inset-bottom)) }
+}
+
 /* The profile and links stay in place as the renderer replaces the still. */
 .starting:not(.paused) #index,
 .starting #spots,
@@ -2375,7 +2410,7 @@ footer.opening { justify-content: center }
       <button data-stop="8"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Publications</button>
       <button data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>Education</button>
     </nav>
-    <div class="tools"><button id="overview" aria-controls="index" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Quick View</button><a class="contact" href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg>Contact</a></div>
+    <div class="tools"><button id="overview" aria-controls="index" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Quick View</button><a class="contact" aria-label="Contact" data-email href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg><span>Contact</span></a></div>
   </header>
   <section id="intro">
     <h1>Munawwar <br><em>Malook</em><svg aria-hidden="true" class="post" viewBox="0 0 148 112">
@@ -2475,7 +2510,7 @@ footer.opening { justify-content: center }
     <div class="micro">Munawwar Malook <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> AI Engineer</div>
     <h2>Back in<br><em>Delhi.</em></h2>
     <p>If you’re hiring an AI engineer or working on a problem like these, I’d love to hear from you.</p>
-    <a class="primary" href="mailto:munawwar9022@gmail.com">Email me <b><svg aria-hidden="true" class="etch"><use href="#letter"/></svg></b></a>
+    <a class="primary" data-email href="mailto:munawwar9022@gmail.com">Email me <b><svg aria-hidden="true" class="etch"><use href="#letter"/></svg></b></a>
     <button class="repo" data-stop="0">Fly again ↻</button>
   </section>
   <section id="detail" hidden aria-live="polite" aria-atomic="true">
@@ -2539,8 +2574,10 @@ footer.opening { justify-content: center }
     // A slow download shouldn't swallow the first tap on Play tour.
     let pending
     const remember = event => {
-      const button = event.target.closest('main button')
-      if (button && body.classList.contains('starting')) pending = button
+      const control = event.target.closest('main button, main [data-email]')
+      if (!control || !body.classList.contains('starting')) return
+      if (control.matches('[data-email]')) event.preventDefault()
+      pending = control
     }
     document.addEventListener('click', remember)
     document.addEventListener('DOMContentLoaded', () => {
@@ -2573,7 +2610,7 @@ footer.opening { justify-content: center }
       </div>
       <div class="links" data-overview="contact">
         <a class="primary" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
-        <a href="mailto:munawwar9022@gmail.com" aria-label="Email Munawwar Malook">Email ↗</a>
+        <a data-email href="mailto:munawwar9022@gmail.com" aria-label="Email Munawwar Malook">Email ↗</a>
         <a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
@@ -2603,11 +2640,28 @@ footer.opening { justify-content: center }
     <article><button disabled data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>IIT Madras</button><small>B.S. in Data Science and Applications · 2025</small></article>
     <h3 class="ending">Contact</h3>
     <article><button disabled data-stop="10"><svg aria-hidden="true" class="etch"><use href="#arch"/></svg>Back in Delhi</button></article>
-    <a class="primary" href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a>
+    <a class="primary" data-email href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a>
   </div>
 </dialog>
 
-<script src="/gravity/assets/homecoming-bf234988a4b0a9c5.js"></script>
+<dialog id="contact-sheet" aria-labelledby="contact-title">
+  <div class="letter">
+    <div class="sheetbar">
+      <div class="micro"><svg class="etch" aria-hidden="true"><use href="#letter"/></svg>Contact</div>
+      <button type="button" id="dismiss-contact">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <h2 id="contact-title">Email <em>Munawwar</em></h2>
+    <div class="address">
+      <span id="email-address">munawwar9022@gmail.com</span>
+      <button type="button" id="copy-email" aria-label="Copy email address">Copy</button>
+    </div>
+    <div id="copy-status" role="status"></div>
+    <a class="primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=munawwar9022%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail <b aria-hidden="true">↗</b></a>
+    <a class="mail-app" href="mailto:munawwar9022@gmail.com">Use my email app ↗</a>
+  </div>
+</dialog>
+
+<script src="/gravity/assets/homecoming-b4aaa58c2028c02d.js"></script>
 </body>
 </html>
 
