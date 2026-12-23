@@ -572,12 +572,18 @@ function run() {
           ? cruise((elapsed - 0.67) / (durations[leg] - 0.67))
           : ease(0.67, durations[leg], elapsed)
       position = mix(route[leg], route[leg + 1], k)
-      if (k === 1 && leg < durations.length - 1) {
-        leg++
-        flightStart = now
+      if (k === 1) {
+        if (leg < durations.length - 1) {
+          leg++
+          flightStart = now
+        } else {
+          flightStart = null
+          // The last positional change can be smaller than the redraw threshold.
+          dirty = true
+          announce(labels.at(-1))
+        }
       }
       sync()
-      if (position >= 1) flightStart = null
     } else if (travel) {
       travel.start += Math.max(0, delta - 85)
       const k = clamp((now - travel.start) / travel.duration)
