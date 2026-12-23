@@ -6,12 +6,12 @@ The homepage at `/` serves the same file as `/gravity/index.html` through a Next
 
 Start at India Gate and drag the island or tap its turn control. Scroll to Uncia and pick **Explore Pulse**. Compare the delivery clause with the two possible start dates. **On signing** holds the handoff and explains why. **On approval** lets you launch the rocket toward Jan Elaaj.
 
-Recall a conversation, patch the cable at Qapp.ai, and check the meter at UrjaLens. Watch the hospital in the water as you scroll to Claimline. All five examples use fictional inputs and run locally. No employer documents, patient records or model credentials are needed.
+Recall a conversation, patch the cable at Qapp.ai, and check the meter at UrjaLens. Watch the hospital in the water as you scroll to Claimline. Use the SOAP typewriter to catch an unsupported detail, then ask the research assistant to test a citation. The book opens to two publications and the IIT Madras finale. All seven examples use fictional inputs and run locally. No employer documents, patient records or model credentials are needed.
 
 - Arrow keys and Page Up or Page Down move between stops. Home and End go to the first and last scenes. Escape dismisses an example.
 - The waveform freezes scene motion. The play button controls automatic scrolling. The initial motion setting follows the device preference.
 - **Overview** gives visitors the text, résumé, project repositories, research and contact links in one place. The page also starts with this view when JavaScript or WebGL is unavailable.
-- Direct links use `#gate`, `#uncia`, `#pulse`, `#jan-elaaj`, `#qapp`, `#urjalens` and `#claimline`.
+- Direct links use `#gate`, `#uncia`, `#pulse`, `#jan-elaaj`, `#qapp`, `#urjalens`, `#claimline`, `#soap`, `#assistant`, `#research` and `#education`.
 
 ## Design and usability review
 
@@ -20,12 +20,12 @@ A color or a monogram alone cannot establish how a site was made. The studies be
 | Risk | What happened here | What changed |
 | --- | --- | --- |
 | [Similar visual defaults across generated sites](https://arxiv.org/abs/2603.13036) | The M and dot, sunset palette and controls had little connection to the city. The miniature worlds already carried a recognizable identity. | Kept those worlds. A hand-drawn kite, Delhi postmark, chapter engravings, Fraunces titles, blue-green sky and carmine ink now carry the city into the interface. |
-| [Controls that promise more than they implement](https://arxiv.org/abs/2607.22928) | The scenes invited exploration but gave visitors little to do. A demo could also close immediately when opened near a transition. | Added interactive models with visible outcomes. Opening a demo anchors its chapter. Rechecked UrjaLens at 78.5% scroll. |
+| [Controls that promise more than they implement](https://arxiv.org/abs/2607.22928) | The scenes invited exploration but gave visitors little to do. A demo could also close immediately when opened near a transition. | Added interactive models with visible outcomes. Opening a demo anchors its chapter. UrjaLens can open before its model pin appears. |
 | [Contrast, labeling and keyboard failures](https://arxiv.org/abs/2611.29822) | Faded text, a light hover label on Qapp.ai and the moon behind Claimline’s GitHub link made reading difficult. Small screens also needed direct chapter access. | Kept visible text opaque, changed hover colors, shaded the affected link, labeled model controls and added a mobile chapter selector and keyboard stops. |
 | [Drag-only interactions](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) and [continuous motion](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | The cable and island needed tap alternatives. Pausing the tour left the models moving. | Both gestures have buttons. Scene motion can be frozen separately. |
 | Finding evidence of the work | Reading the portfolio required traveling through the presentation. | Experience comes first. Each chapter describes the contribution in first person. Overview links directly to the résumé, public code and publications. |
 
-## Performance check
+## Performance check before the four additional chapters
 
 The renderer creates the first scene immediately and prepares neighbors during idle time. It skips hidden scene transforms, moves particles in a vertex shader and reuses shadow maps between updates. Sustained slow frames reduce the 3D render scale during motion. The text layer keeps its resolution.
 

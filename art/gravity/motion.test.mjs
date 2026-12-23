@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { motion, stops, reading as beats, names, nearest, releaseStop, labels } from './motion.js'
+import { sections, motion, stops, reading as beats, names, nearest, releaseStop, labels } from './motion.js'
 
-const sections = ['intro', 'uncia', 'jan', 'qapp', 'power', 'clinic']
 test('every navigation target settles on the corresponding chapter', () => {
   assert.equal(labels.length, stops.length)
   assert.equal(names.length, stops.length)
@@ -58,12 +57,12 @@ test('reading targets round trip through URLs and keyboard navigation', () => {
   }
 })
 test('Qapp feeds the meter without a second gate, with room to read at each end', () => {
-  assert.equal(motion(0.55).qapp, 1)
-  assert.ok(motion(0.639).flight > 0.99)
-  assert.equal(motion(0.72).power, 1)
-  for (let i = 550; i < 1000; i++) assert.equal(motion(i / 1000).opening, 1)
-  assert.ok(motion(0.82).split > 0.99)
-  assert.ok(motion(0.88).time > 0.25)
+  assert.equal(motion(0.55 * stops[5]).qapp, 1)
+  assert.ok(motion(0.639 * stops[5]).flight > 0.99)
+  assert.equal(motion(0.72 * stops[5]).power, 1)
+  for (let i = 330; i < 1000; i++) assert.equal(motion(i / 1000).opening, 1)
+  assert.ok(motion(0.82 * stops[5]).split > 0.99)
+  assert.ok(motion(0.88 * stops[5]).time > 0.25)
 })
 
 test('bookmarks to the previous homepage open the first role or project', () => {

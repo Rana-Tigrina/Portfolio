@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { mix, stops } from './motion.js'
+import { mix, stops, sections, labels } from './motion.js'
 
 const floors = ['sales', 'pulse', 'live']
 const demos = {
@@ -79,7 +79,7 @@ const demos = {
     'Check the rate',
     'I keep the arithmetic in Python. An AI model can explain the tariff, while the same inputs always produce the same charge.',
     'Fictional example · energy charge',
-    '100 units  ×  ₹6 per unit  /  Billed ₹660',
+    '4,200 kVAh × ₹7.75  /  Billed ₹33,300',
     'Recalculate',
     'audit',
   ],
@@ -87,9 +87,9 @@ const demos = {
     4,
     'UrjaLens · Sample result',
     'A mismatch',
-    'The billed line is ₹60 above the calculation. UrjaLens pairs each finding with the rule used to calculate it so the reviewer can check the source.',
-    'Sample rule · ₹6 per unit',
-    '100 × ₹6 = ₹600  /  Billed ₹660  /  Flag ₹60',
+    'The billed line is ₹750 above the calculation. UrjaLens pairs each finding with the rule used to calculate it so the reviewer can check the source.',
+    'Sample rate · ₹7.75 per kVAh',
+    'Expected ₹32,550  /  Billed ₹33,300  /  Flag ₹750',
     'Try again',
     'bill',
   ],
@@ -113,6 +113,46 @@ const demos = {
     'Try again',
     'claim',
   ],
+  dictate: [
+    6,
+    'SOAP Notes · Fictional session',
+    'Read the transcript',
+    '“I woke up twice last night. I’ll keep a sleep diary until we meet again.”',
+    'First draft',
+    'Woke twice each night this week. Plans to keep a sleep diary.',
+    'Verify the draft',
+    'verify',
+  ],
+  verify: [
+    6,
+    'SOAP Notes · Transcript check',
+    'One night',
+    'The transcript mentions last night only. The check catches the extra six nights and leaves unspoken details blank.',
+    'SOAP draft · For review',
+    'Subjective — Woke twice last night. Objective and assessment — Not stated. Plan — Keep a sleep diary.',
+    'Replay',
+    'dictate',
+  ],
+  search: [
+    7,
+    'Research assistant · Example',
+    'Check the claim',
+    'The draft says a tutoring app improved long-term recall. The source reports a higher score on a quiz taken the same day.',
+    'Critic · 1 source',
+    'Does the timing of the test support the claim?',
+    'Check evidence',
+    'revise',
+  ],
+  revise: [
+    7,
+    'Research assistant · Example',
+    'Search again',
+    'The critic flags the gap. The planner asks for studies with delayed tests before the writer can make a claim about long-term memory.',
+    'Supported finding',
+    'Scores improved on the same-day quiz. Long-term recall remains unknown.',
+    'Replay',
+    'search',
+  ],
 }
 
 export function interactions({ jump, launch, stop, announce, invalidate, reduced }) {
@@ -125,7 +165,7 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
   const canvas = $('#view'),
     spots = $('#spots')
   const pins = Object.fromEntries([...spots.children].map((el) => [el.dataset.pin, el]))
-  const outcomes = ['recall', 'audit', 'check', 'wired']
+  const outcomes = ['recall', 'audit', 'check', 'wired', 'verify', 'revise']
   let origin,
     chapter = -1,
     mode = '',
@@ -158,7 +198,7 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
       b.style.transform = 'translate3d(' + X + 'px,' + Y + 'px,0) translate(-50%,-50%)'
     },
     update(s, dt) {
-      const current = [s.intro, s.uncia, s.jan, s.qapp, s.power, s.clinic].findIndex((f) => f > 0.85)
+      const current = sections.findIndex((id) => s[id] > 0.85)
       if (current !== chapter) {
         chapter = current
         if (mode) close(false)
@@ -182,7 +222,10 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
     close,
   }
   function syncPins() {
-    const show = [['gate'], floors, ['memory'], ['jack', 'socket'], ['bill'], ['claim']][chapter] || []
+    const show =
+      [['gate'], floors, ['memory'], ['jack', 'socket'], ['bill'], ['claim'], ['dictate'], ['search']][
+        chapter
+      ] || []
     for (const [name, b] of Object.entries(pins)) {
       b.hidden = !show.includes(name) || (!!mode && !['jack', 'wired'].includes(mode))
     }
@@ -219,14 +262,7 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
       jump(stops[id])
     }
     mode = state.mode = name
-    leave.lastElementChild.textContent = [
-      '',
-      'All of Uncia',
-      'Jan Elaaj',
-      'Qapp.ai',
-      'UrjaLens',
-      'Claimline',
-    ][id]
+    leave.lastElementChild.textContent = id === 1 ? 'All of Uncia' : labels[id]
     $('#detail .micro').textContent = caption
     $('#detail h2').textContent = title
     $('#detail p').textContent = body
@@ -235,10 +271,11 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
     signing.hidden = name !== 'pulse'
     state.blocked = false
     action.textContent = cta + '  ' + (name === 'wired' ? '↶' : '→')
-    source.hidden = id < 4
-    if (id >= 4) source.href = $(id === 4 ? '#power a' : '#clinic a').href
+    const repo = $('#' + sections[id] + ' a.repo')
+    source.hidden = !repo
+    if (repo) source.href = repo.href
     document.body.classList.add('inspecting')
-    panel.classList.toggle('dark', id === 3 || id === 5)
+    panel.classList.toggle('dark', id === 3 || id >= 5)
     panel.hidden = false
     syncPins()
     ;(name === 'pulse' ? signing : action).focus({ preventScroll: true })
@@ -326,7 +363,7 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
       const size = Math.abs(pins.live.y - pins.sales.y) / 2
       if (Math.abs(y - pins[key].y) < size * 0.67 && Math.abs(x - pins[key].x) < size * 1.25) return key
     }
-    for (const k of ['memory', 'bill', 'claim']) {
+    for (const k of ['memory', 'bill', 'claim', 'dictate', 'search']) {
       if (
         !pins[k].hidden &&
         Math.hypot(x - pins[k].x, y - pins[k].y) < Math.min(innerWidth * 0.23, innerHeight * 0.19)

@@ -8,6 +8,7 @@ import { riverBreak } from './water.js'
 import { pulse } from './pulse.js'
 import { sessions } from './sessions.js'
 import { patchbay } from './patchbay.js'
+import { folio } from './folio.js'
 import fragmentShader from './sky.glsl'
 
 function currents(root) {
@@ -148,6 +149,7 @@ export function world(renderer) {
   const synth = stage(scene, patchbay, (s) => s.u > 0.388 && s.position < 0.67)
   const electric = stage(bank, meter, (s) => s.p > 0.182)
   const hospital = stage(bank, clinic, (s) => s.river > 0.01)
+  const library = stage(scene, folio, (s) => s.departure > 0)
   const debris = matter(scene)
   const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 60))
   function buildNext() {
@@ -205,6 +207,8 @@ export function world(renderer) {
     'nightfall',
     'focus',
     'atGate',
+    'afterRiver',
+    'campus',
     'portrait',
     'settle',
     'pulse',
@@ -232,7 +236,8 @@ export function world(renderer) {
     if (play) play.camera = cam
     const aspect = w / h,
       mobile = aspect < 0.9
-    const { u, p, side, ripple, time, river, split, flight } = s
+    const { u, p, ripple, time, river, split, flight } = s
+    const side = s.side * (1 - s.dawn)
     const initial = 1 - ease(0.01, 0.066, u),
       arrive = ease(0.292, 0.438, p)
     const project = arrive * (1 - ease(0.533, 0.602, p)) + ease(0.869, 0.974, p)
@@ -244,7 +249,7 @@ export function world(renderer) {
       ease(0.414, 0.46, u) -
       ease(0.495, 0.54, u)
     const layout = initial + project + work
-    const roll = PI * time
+    const roll = PI * time * (1 - s.departure)
     const dive = ease(0.189, 0.284, p) * (1 - ease(0.292, 0.442, p))
     const magnify = Math.max(dive, s.dive)
     // Pin the lens to the spindle during both macro dives. Only the river
@@ -252,18 +257,14 @@ export function world(renderer) {
     // Reserve vertical space for project text on short phones and portrait tablets.
     const shortPhone = ease(725, 560, h)
     const fitGate = mobile ? Math.max(1.44, 1 / aspect) : Math.max(1, 1.346 / aspect)
-    const fitBank = mobile
-      ? Math.max(1.71 + 0.13 * shortPhone, 0.936 / aspect)
-      : Math.max(1, 1.437 / aspect)
+    const fitBank = mobile ? Math.max(1.71 + 0.13 * shortPhone, 0.936 / aspect) : Math.max(1, 1.437 / aspect)
     const fit = mix(fitGate, fitBank, river)
     const start = mix(26.92 * fitGate, 11.14 * Math.max(1, 0.6 / aspect), ease(0.013, 0.188, p))
     const normal = mix(start, 22.3 * fit, arrive)
     const projectZ =
       mix(normal, mix(6.92, 3.688, river) * Math.max(1, 0.61 / aspect), magnify) + ripple * 3.62
     const tight = mobile ? 0 : ease(1.48, 0.91, aspect)
-    const fitWork = mobile
-      ? Math.max(1.65 + 0.17 * shortPhone, 0.904 / aspect)
-      : Math.max(1, 1.365 / aspect)
+    const fitWork = mobile ? Math.max(1.65 + 0.17 * shortPhone, 0.904 / aspect) : Math.max(1, 1.365 / aspect)
     const workZ = 22.7 + 0.8 * s.pulse - s.macro * (4.2 - 1.52 * tight) - 9.8 * s.surge
     const entryZ = mix(
       26.92 * fitGate,
@@ -288,23 +289,25 @@ export function world(renderer) {
       ? (0.352 + shortPhone * 0.086) * initial +
         (0.366 + 0.061 * shortPhone) * project +
         (0.316 + 0.085 * shortPhone) * work
-      : -0.065 * initial + 0.268 * project + 0.024 * work
+      : -0.065 * initial + (0.268 - 0.268 * s.departure) * project + 0.024 * work
     cam.projectionMatrix.elements[8] = -offsetX
     cam.projectionMatrix.elements[9] = offsetY
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
     cam.updateMatrixWorld()
-    bank.visible = p > 0.182
-    bank.rotation.z = roll
+    bank.visible = p > 0.182 && s.departure < 1
+    bank.scale.setScalar(1 - s.departure)
+    bank.rotation.z = PI * time + 0.35 * s.departure
     const entrance = ease(0.173, 0.292, p)
     const align = (1 - river) * ease(0.182, 0.38, p) + split
-    bank.position.set(0, -hub * align, -6.77 * (1 - entrance))
-    electric(s, t, mouse.x, mouse.y, kick, play)
+    bank.position.set(-7 * s.departure, -hub * align, -6.77 * (1 - entrance) - 6 * s.departure)
+    if (bank.visible) electric(s, t, mouse.x, mouse.y, kick, play)
     landmark(s, t, mouse, play)
     satellites(s, t)
     city(s, t, mouse, play)
     memory(s, t, mouse, play)
     synth(s, t, mouse, play)
-    hospital(s, t, mouse.x, mouse.y, play)
+    if (bank.visible) hospital(s, t, mouse.x, mouse.y, play)
+    library(s, t, mouse, play)
     key.color.copy(day).lerp(blue, side + 0.48 * s.memory + 0.29 * s.patch)
     rim.color.copy(mist).lerp(purple, side + 0.61 * s.memory + s.patch)
     skyLight.intensity = 1.49 - 0.38 * side
@@ -317,9 +320,9 @@ export function world(renderer) {
     // Keep cached shadows in the resting scenes. Refresh them when objects move.
     renderer.shadowMap.autoUpdate = false
     renderer.shadowMap.needsUpdate =
-      lastPosition !== s.position || play?.active || t - lastShadow > 0.09 || lastShadow < 0
+      lastPosition !== s.progress || play?.active || t - lastShadow > 0.09 || lastShadow < 0
     if (renderer.shadowMap.needsUpdate) lastShadow = t
-    lastPosition = s.position
+    lastPosition = s.progress
     matrices()
     renderer.setRenderTarget(rt)
     renderer.clear()
@@ -334,18 +337,20 @@ export function world(renderer) {
       aspect,
       clockT: t,
       roll,
-      river: ease(0.333, 0.418, p) * (1 - split),
+      river: ease(0.333, 0.418, p) * (1 - split) * (1 - s.departure),
       flight,
       blast: flight,
       nightfall: side,
       focus: s.split,
-      atGate: initial + work,
+      afterRiver: s.departure,
+      campus: s.campus,
+      atGate: initial + work + s.departure,
       pulse: s.pulse,
       memory: s.memory,
       patchLight: s.patch,
       surge: s.surge,
       portrait: +mobile,
-      settle: project,
+      settle: project * (1 - s.departure),
     }
     for (const name in params) uniforms[name].value = params[name]
     renderer.render(bg, eye)

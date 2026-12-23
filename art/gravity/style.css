@@ -843,8 +843,6 @@ dialog::backdrop {
 }
 .directory .sheet > :is(h2, p, .links),
 .directory article p,
-.directory h3:nth-last-of-type(-n + 2),
-.directory article:has(strong),
 .directory article:has(a:first-child) {
   display: none;
 }
@@ -1591,4 +1589,59 @@ header.dark .mark:hover {
   body:not(.still) #play:not([hidden]) {
     display: grid;
   }
+}
+
+/* Ten chapters, with a compact chapter directory on smaller screens. */
+body:not(.flat) { height: 1767vh; height: 1767svh; }
+nav { gap: clamp(12px, 1.32vw, 26px); }
+nav [data-stop] { font-size: clamp(13px, 1.01vw, 19px); white-space: nowrap; }
+nav [data-stop='4']:after { left: -0.68vw !important; }
+#intro p, main section:not(#detail) p { max-width: 24em; width: 95%; }
+main p strong { font-weight: 680; }
+#soap h2, #research h2, #education h2 { font-size: min(6.8vw, 12vh); }
+#assistant h2 { font-size: min(7.4vw, 10.6vh); line-height: .94; }
+.paper {
+  display: block;
+  position: relative;
+  width: 94%;
+  max-width: 24em;
+  font-size: clamp(16px, 1.53vw, 25px);
+  border-top: 1px solid #102d4055;
+  padding: .88em 2em .88em 0;
+}
+.paper small { display:block; color:var(--accent); font-weight:600; margin-bottom:.3em; }
+.paper b { position:absolute; right:0; top:38%; }
+.paper:hover { color:var(--accent); }
+.outro { margin-top: 1em; }
+
+.directory article :is(small,a) { display:none; }
+#education a.primary { vertical-align: baseline; }
+@media(max-width:1599px) {
+  nav [data-stop]:not([aria-current]) .etch { display:none; }
+}
+@media(max-width:1190px) {
+  nav [data-stop] { display:none; }
+  #chapters { display:flex; align-items:center; gap:7px; }
+  nav { margin-left:auto; margin-right:22px; }
+}
+@media(max-aspect-ratio:9/10) {
+  #soap h2, #assistant h2, #research h2, #education h2 {font-size:min(12.4vw,6.7vh);}
+  #assistant h2 { font-size:min(9.15vw,5.1vh); line-height:1.15; }
+  #assistant h2 br {display:none;}
+  #intro p, main section:not(#detail) p {width:100%; max-width:32em;}
+  .paper {font-size:clamp(14px,3.85vw,20px); width:100%; padding-block:.6em;}
+  .outro {margin-top:.55em;}
+  #intro h1 { font-size:min(12.5vw,6.3vh); }
+  @media (max-height:740px) {
+    main section:not(#detail), #intro {top:57px;}
+    main section:not(#detail) p {line-height:1.26;}
+    #intro h1 {font-size:9.2vw;}
+  }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  #assistant h2,#research h2 {font-size:8.9vh;}
+  #assistant h2 br {display:none;}
+  .paper {font-size:13px;padding-block:.4em;}
+  .role p, main section:not(#detail) p {font-size:clamp(12px,3.4vh,15px);}
+  section {top:50%;}
 }

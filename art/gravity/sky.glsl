@@ -1,6 +1,7 @@
 varying vec2 v;
 uniform sampler2D city;
 uniform float aspect,clockT,roll,river,flight,blast,nightfall,focus,atGate,portrait,settle;
+uniform float afterRiver,campus;
 uniform float pulse,memory,patchLight,surge;
 uniform vec2 origin;
 float hash(vec2 p){
@@ -65,8 +66,18 @@ vec3 sky(vec2 q,float dark){
     night+=vec3(.24,.34,.23)*exp(-158.*abs(radius-.349));
     col=mix(col,night,patchLight);
   }
+  if(afterRiver>0.) {
+    vec3 morning=mix(vec3(.96,.64,.42),vec3(.32,.66,.76),campus);
+    vec3 peach=mix(vec3(1.,.92,.71),morning,smoothstep(-.18,.49,y+.17*haze));
+    peach+=vec3(.14,.08,.06)*smoothstep(.46,.76,haze);
+    peach=mix(peach,vec3(1.,1.,.89),1.-smoothstep(.285,.288,length(q-vec2(.07,.087))));
+    vec3 blue=mix(vec3(.02,.07,.18),vec3(.035,.45,.5),exp(-3.3*length(q)));
+    blue+=vec3(.17,.14,.29)*smoothstep(.35,.85,haze+.09*sin(y*15.+n));
+    blue+=vec3(.3,.33,.2)*exp(-222.*abs(length(q)-.35));
+    col=mix(col,mix(peach,blue,nightfall),afterRiver);
+  }
   float sparkle=hash(floor(q*224.));
-  col+=smoothstep(.995,1.,sparkle)*(.71+.27*sin(clockT*2.14+sparkle*15452.))*(dark+patchLight);
+  col+=smoothstep(.995,1.,sparkle)*(.71+.27*sin(clockT*2.14+sparkle*15452.))*(max(dark,afterRiver*nightfall)+patchLight);
   return col;
 }
 void main(){
@@ -118,6 +129,7 @@ void main(){
   float mask=max(shade*max(atGate,settle),tight*atGate*(1.-smoothstep(.38,.554,v.x)));
   vec3 paper=vec3(.938,.959,.933);
   vec3 ink=vec3(.04,.09,.161);
+  paper=mix(paper,vec3(1.,.96,.857),afterRiver*(1.-campus));
   paper=mix(paper,vec3(.842,.946,.922),memory);
   paper=mix(paper,vec3(.035,.101,.161),patchLight);
   color=mix(color,mix(paper,ink,nightfall),mask*.99);

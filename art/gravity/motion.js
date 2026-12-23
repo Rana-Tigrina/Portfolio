@@ -7,10 +7,44 @@ export function ease(a, b, x) {
 export function random(seed) {
   return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
 }
-export const names = ['gate', 'uncia', 'jan-elaaj', 'qapp', 'urjalens', 'claimline']
-export const labels = ['India Gate', 'Uncia', 'Jan Elaaj', 'Qapp.ai', 'UrjaLens', 'Claimline']
-export const stops = [0, 0.15, 0.4, 0.55, 0.72, 1]
-export const releaseStop = 0.23
+export const names = [
+  'gate',
+  'uncia',
+  'jan-elaaj',
+  'qapp',
+  'urjalens',
+  'claimline',
+  'soap',
+  'assistant',
+  'research',
+  'education',
+]
+export const labels = [
+  'India Gate',
+  'Uncia',
+  'Jan Elaaj',
+  'Qapp.ai',
+  'UrjaLens',
+  'Claimline',
+  'SOAP Notes',
+  'Assistant',
+  'Research',
+  'IIT Madras',
+]
+export const sections = [
+  'intro',
+  'uncia',
+  'jan',
+  'qapp',
+  'power',
+  'clinic',
+  'soap',
+  'assistant',
+  'research',
+  'education',
+]
+export const stops = [0, 0.09, 0.24, 0.33, 0.432, 0.6, 0.7, 0.8, 0.9, 1]
+export const releaseStop = 0.138
 export const reading = [...stops.slice(0, 2), releaseStop, ...stops.slice(2)]
 export const nearest = (p, points = reading) =>
   points.reduce((best, x) => (Math.abs(p - x) < Math.abs(p - best) ? x : best))
@@ -23,7 +57,7 @@ export function fromSlug(name) {
 }
 export function nextStop(position, forward) {
   const current = nearest(position)
-  const tolerance = Math.abs(position - current) < 0.045 ? current : position
+  const tolerance = Math.abs(position - current) < 0.025 ? current : position
   if (forward) return reading.find((p) => p > tolerance) ?? 1
   for (let i = reading.length - 1; i >= 0; i--) if (reading[i] < tolerance) return reading[i]
   return 0
@@ -62,7 +96,9 @@ function score(position) {
     [b, y] = keys[i]
   return mix(x, y, clamp((position - a) / (b - a)))
 }
-export function motion(position) {
+export function motion(progress) {
+  // Keep the original six sculptures on their own clock.
+  const position = clamp(progress / stops[5])
   const u = score(position)
   // Follow the agent jack straight through to the meter's copper coils.
   const p =
@@ -90,8 +126,21 @@ export function motion(position) {
   const dive = step(0.54, 0.634) * (1 - step(0.638, 0.738))
   const ripple = Math.sin(Math.PI * time)
   const power = step(0.386, 0.433) * (1 - step(0.521, 0.562))
-  const clinic = step(0.873, 0.954)
+  const fade = (a, b) => ease(a, b, progress)
+  const clinic = step(0.873, 0.954) * (1 - fade(0.62, 0.645))
+  const soap = fade(0.656, 0.677) * (1 - fade(0.723, 0.744))
+  const assistant = fade(0.756, 0.777) * (1 - fade(0.823, 0.844))
+  const research = fade(0.856, 0.877) * (1 - fade(0.923, 0.944))
+  const education = fade(0.956, 0.977)
   return {
+    progress,
+    departure: fade(0.62, 0.676),
+    dawn: fade(0.824, 0.874),
+    campus: fade(0.924, 0.98),
+    soap,
+    assistant,
+    research,
+    education,
     position,
     u,
     uncia,
@@ -120,7 +169,7 @@ export function motion(position) {
     river: step(0.294, 0.42),
     split: step(0.537, 0.63) * (1 - step(0.654, 0.73)),
     flight: ease(0.594, 0.638, position) * (1 - step(0.273, 0.41)),
-    center: 1 - (intro + uncia + jan + qapp + power + clinic),
+    center: 1 - (intro + uncia + jan + qapp + power + clinic + soap + assistant + research + education),
     release: step(0.693, 0.787) * (1 - step(0.8, 0.96)),
   }
 }

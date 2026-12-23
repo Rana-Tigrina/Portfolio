@@ -2,6 +2,7 @@
 import * as T from 'three'
 import {
   motion,
+  sections as sectionIds,
   stops,
   reading,
   labels,
@@ -31,26 +32,17 @@ const still = $('#still')
 const index = $('#index'),
   header = $('header'),
   footer = $('footer')
-const sections = ['intro', 'uncia', 'jan', 'qapp', 'power', 'clinic'].map((key) => $('#' + key))
+const sections = sectionIds.map((key) => $('#' + key))
 const briefs = [...document.querySelectorAll('.briefs p')]
 const pointer = new T.Vector2(),
   mouse = new T.Vector2()
-const cues = [
-  'Next · Uncia',
-  'Next · Pulse',
-  'Next · Jan Elaaj',
-  'Next · Qapp.ai',
-  'Next · UrjaLens',
-  'Turn the river',
-  'Get in touch',
-]
 const write = (el, value) => {
   if (el.textContent !== value) el.textContent = value
 }
 const announce = (msg) => write($('#announcement'), msg)
-const cueIndex = (p) => reading.indexOf(nextStop(p, true)) - 1
+const atEnd = (p) => p >= 0.975
 function ui(s) {
-  const p = s.position
+  const p = s.progress
   sections.forEach((el, i) => {
     const f = s[el.id]
     const hidden = f < 0.22
@@ -61,11 +53,14 @@ function ui(s) {
   })
   briefs[0].hidden = s.brief >= 0.5
   briefs[1].hidden = s.brief < 0.5
-  const dark = s.patch > 0.59 || (s.p > 0.111 && s.p < 0.368) || s.p > 0.566
+  const dark = s.patch > 0.59 || (s.p > 0.111 && s.p < 0.368) || (s.p > 0.566 && s.dawn < 0.5)
   header.classList.toggle('dark', dark)
   header.classList.toggle('crossing', s.center > 0.3)
   footer.classList.toggle('crossing', s.center > 0.3)
-  footer.classList.toggle('dark', (s.p >= 0.095 || s.patch >= 0.59) && s.p < 0.816)
+  footer.classList.toggle(
+    'dark',
+    ((s.p >= 0.095 || s.patch >= 0.59) && s.p < 0.816) || (s.departure > 0.4 && s.dawn < 0.5),
+  )
   const wide = innerWidth / innerHeight >= 0.9
   cue.style.color =
     wide && s.power > 0.35 ? 'var(--ink)' : wide && s.clinic > 0.35 ? 'var(--paper)' : 'inherit'
@@ -76,26 +71,19 @@ function ui(s) {
       else e.removeAttribute('aria-current')
     }
   }
-  const currentLabel = labels[current]
+  const currentLabel = nearest(p) === releaseStop ? 'Pulse' : labels[current]
   if ($('#chapters span').textContent !== currentLabel) {
     write($('#chapters span'), currentLabel)
     $('#chapters').setAttribute('aria-label', currentLabel + ' · Chapters')
   }
-  write(
-    $('#hint'),
-    p > 0.94
-      ? cues[6]
-      : p > 0.765
-        ? 'Next · Claimline'
-        : p < 0.016
-          ? 'Scroll to explore'
-          : cues[cueIndex(p)],
-  )
-  cue.classList.toggle('contacting', p > 0.94)
+  const next = nextStop(p, true)
+  const hint = next === releaseStop ? 'Pulse' : labels[chapterOf(next)]
+  write($('#hint'), atEnd(p) ? 'Get in touch' : p < 0.01 ? 'Scroll to explore' : 'Next · ' + hint)
+  cue.classList.toggle('contacting', atEnd(p))
   const percent = Math.round(p * 100)
   rail.style.setProperty('--progress', 100 * p + '%')
   if (slider.valueAsNumber !== Math.round(1000 * p)) slider.value = Math.round(1000 * p)
-  const value = labels[current] + ' · ' + percent + '%'
+  const value = currentLabel + ' · ' + percent + '%'
   if (slider.getAttribute('aria-valuetext') !== value) slider.setAttribute('aria-valuetext', value)
   write(output, String(percent).padStart(2, '0') + '%')
 }
@@ -173,14 +161,14 @@ function run() {
   function go(to, animate = false) {
     stop()
     controls3D.close(false)
-    if (!animate || muted.matches || Math.abs(position - to) > 0.31) jump(to, true)
+    if (!animate || muted.matches || Math.abs(position - to) > 0.19) jump(to, true)
     else {
       manual = false
       travel = {
         from: position,
         to,
         start: performance.now(),
-        duration: Math.min(1670, 470 + Math.abs(position - to) * 5300),
+        duration: Math.min(1670, 470 + Math.abs(position - to) * 8750),
       }
     }
   }
@@ -276,7 +264,7 @@ function run() {
       if (!el.closest('header')) $('.mark').focus({ preventScroll: true })
     }),
   )
-  cue.onclick = () => (position > 0.94 ? openIndex() : go(nextStop(position, true), true))
+  cue.onclick = () => (atEnd(position) ? $('#education a').click() : go(nextStop(position, true), true))
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey || paused) return
     if (e.target === slider && !muted.matches) return
@@ -328,7 +316,7 @@ function run() {
     jump(target)
     // Keep bookmarks to the former homepage useful when visitors return.
     const section = name === 'depth' ? 'skills' : name
-    if (['research', 'education', 'skills', 'contact', 'resume', 'overview'].includes(section)) {
+    if (['skills', 'contact', 'resume', 'overview'].includes(section)) {
       openIndex()
       const heading = index.querySelector(`[data-overview="${section}"]`)
       if (heading) index.scrollTop = heading.offsetTop - index.querySelector('.sheetbar').offsetHeight - 12
@@ -361,8 +349,8 @@ function run() {
     const delta = Math.max(0, now - last),
       dt = Math.min(delta / 1000, 0.08)
     if (playing) {
-      const read = ease(0.055, 0.022, Math.abs(position - nearest(position)))
-      position = clamp(position + dt * mix(0.062, 0.018, read))
+      const read = ease(0.033, 0.013, Math.abs(position - nearest(position)))
+      position = clamp(position + dt * mix(0.037, 0.009, read))
       sync()
       if (position >= 1) stop()
     } else if (travel) {
@@ -381,9 +369,7 @@ function run() {
     }
     const change = old < 0 || Math.abs(old - position) > 0.000001
     const busy =
-      change ||
-      dirty ||
-      (!muted.matches && (controls3D.active || mouse.distanceToSquared(pointer) > 0.00008))
+      change || dirty || (!muted.matches && (controls3D.active || mouse.distanceToSquared(pointer) > 0.00008))
     if (!busy && (muted.matches || delta < 31)) {
       requestAnimationFrame(frame)
       return
@@ -396,7 +382,7 @@ function run() {
     }
     wasBusy = !!busy
     const velocity = Math.abs(position - previous) / Math.max(0.008, dt)
-    kick = muted.matches || old < 0 ? 0 : mix(kick, clamp((velocity - 0.085) * 1.65), 1 - Math.exp(-8 * dt))
+    kick = muted.matches || old < 0 ? 0 : mix(kick, clamp((velocity - 0.051) * 2.75), 1 - Math.exp(-8 * dt))
     if (!muted.matches) clock += dt
     mouse.lerp(pointer, 1 - Math.exp(-7.4 * dt))
     const s = motion(position)

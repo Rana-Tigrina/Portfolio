@@ -31,7 +31,7 @@ test('the initial HTML has a usable overview even if the renderer never runs', (
   assert.ok(resume)
   assert.equal(readFileSync(new URL(resume, page)).subarray(0, 5).toString(), '%PDF-')
   const repositories = [...overview.matchAll(/href="(https:\/\/github.com\/[^/"]+\/[^"]+)"/g)]
-  assert.equal(repositories.length, 2)
+  assert.equal(repositories.length, 3)
   for (const [, url] of repositories) assert.equal(html.split(url).length - 1, 2)
 })
 
@@ -65,4 +65,25 @@ test('the solid foreground and background pairs meet the normal text contrast th
     const [dark, light] = [a, b].map(luminance).sort((x, y) => x - y)
     assert.ok((light + 0.05) / (dark + 0.05) >= 4.5, a + ' and ' + b)
   }
+})
+
+test('recruiters can find the results and both publication links in either viewing mode', () => {
+  const tour = html.split('<main>')[1].split('</main>')[0]
+  for (const area of [tour, overview]) {
+    for (const fact of [
+      '65%',
+      '91%',
+      '90%',
+      '₹750',
+      '956 of 1,000',
+      'Zoho, Teams and SharePoint',
+      'IIT Madras',
+    ]) {
+      assert.ok(area.includes(fact), fact)
+    }
+    assert.match(area, /https:\/\/ieeexplore\.ieee\.org\/document\/11735829/)
+    assert.match(area, /https:\/\/doi\.org\/10\.1201\/9781003731689-3/)
+  }
+  const intro = tour.match(/<section id="intro">([\s\S]*?)<\/section>/)[1]
+  assert.doesNotMatch(intro, /Uncia/)
 })
