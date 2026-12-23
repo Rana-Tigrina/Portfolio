@@ -73,16 +73,18 @@ test('recruiters can find the results and both publication links in either viewi
   const tour = html.split('<main>')[1].split('</main>')[0]
   for (const area of [tour, overview]) {
     for (const fact of [
-      '65%',
-      '91%',
-      '90%',
       '₹750',
       '956 of 1,000',
+      'flat-$15 benchmark',
+      '493',
+      'BioClinicalBERT extracted symptoms',
       'Zoho, Teams and SharePoint',
       'IIT Madras',
     ]) {
       assert.ok(area.replace(/<[^>]*>/g, '').includes(fact), fact)
     }
+    assert.doesNotMatch(area, /(?:65|90|91)%/)
+    assert.match(area, /Gemma.*(?:clinical|SOAP) notes|SOAP notes with Gemma/)
     assert.match(area, /https:\/\/ieeexplore\.ieee\.org\/document\/11735829/)
     assert.match(area, /https:\/\/doi\.org\/10\.1201\/9781003731689-3/)
   }
@@ -101,6 +103,14 @@ test('recruiters can find the results and both publication links in either viewi
   assert.ok(tour.includes('<div id="track" hidden>'))
   assert.ok(!tour.includes('<output'))
   assert.doesNotMatch(tour, /id="play"/)
+})
+
+test('the social preview points to a published JPEG', () => {
+  const image = html.match(/property="og:image" content="https:\/\/munawwar-malook\.vercel\.app\/gravity\/([^"]+)"/)?.[1]
+  assert.ok(image)
+  const bytes = readFileSync(new URL(image, page))
+  assert.deepEqual([...bytes.subarray(0, 3)], [255, 216, 255])
+  assert.match(html, /property="og:image:alt" content="[^"]+"/)
 })
 
 test('the production shell keeps the offline content and loads the same engine', () => {
@@ -171,7 +181,7 @@ test('the opening names the role, gives the tour length and keeps motion control
 test('each Quick View highlight has a matching entry on the same sheet', () => {
   const highlights = [...overview.matchAll(/data-jump="([^"]+)"><strong>([^<]+)<\/strong>/g)]
   assert.deepEqual(highlights.map(([, id, value]) => [id, value]), [
-    ['symptoms', '91%'], ['notes', '65%'], ['research', '2'], ['roles', '3'],
+    ['bill', '₹750'], ['claims', '956'], ['research', '2'], ['roles', '3'],
   ])
   for (const [, id] of highlights) assert.equal(overview.split('data-overview="' + id + '"').length, 2)
 })

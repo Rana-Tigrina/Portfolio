@@ -92,6 +92,19 @@ footer.opening { justify-content: center }
   #intro .repo, #intro .primary { font-size: 13px; margin-top: 9px }
   #intro .primary { padding-inline: 12px }
   #intro .repo { margin-left: 9px }
+  main :is(section, #intro, #detail) {
+    top: max(56px, calc(env(safe-area-inset-top) + 48px));
+    bottom: max(66px, calc(env(safe-area-inset-bottom) + 52px));
+    transform: none;
+    overflow-y: auto;
+    align-content: safe center;
+    pointer-events: auto;
+    padding: 0 8px 8px 4px;
+    scrollbar-width: thin;
+  }
+  .inspecting #detail { overscroll-behavior: contain }
+  main section::-webkit-scrollbar { display: block; width: 6px }
+  main section :is(button, a) { scroll-margin-block: 6px }
 }
 
 /* Quick View and the chapter directory share one accessible, printable sheet. */

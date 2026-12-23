@@ -337,7 +337,10 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
     panel.classList.toggle('dark', id === 3 || id >= 5)
     panel.hidden = false
     syncPins()
-    ;(name === 'pulse' ? signing : action).focus({ preventScroll: true })
+    panel.scrollTop = 0
+    const compact = matchMedia('(orientation: landscape) and (max-height: 540px)').matches
+    const firstControl = compact ? leave : name === 'pulse' ? signing : action
+    firstControl.focus({ preventScroll: true })
     invalidate()
   }
   leave.onclick = () => close()

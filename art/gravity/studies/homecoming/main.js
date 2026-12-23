@@ -26,7 +26,15 @@ const cue = $('#cue'),
   slider = $('#track input'),
   rail = $('#track')
 const preference = matchMedia('(prefers-reduced-motion: reduce)')
-const muted = { matches: preference.matches }
+const motionKey = 'portfolio-reduce-motion'
+let motionOverride = null
+try {
+  const stored = localStorage.getItem(motionKey)
+  if (stored === 'true' || stored === 'false') motionOverride = stored === 'true'
+} catch {
+  // Motion controls still work for this visit when storage is unavailable.
+}
+const muted = { matches: motionOverride ?? preference.matches }
 const still = $('#still')
 const main = $('main')
 const chapterLinks = [...document.querySelectorAll('#index [data-stop]')]
@@ -36,6 +44,8 @@ const index = $('#index'),
   header = $('header'),
   footer = $('footer')
 const sections = sectionIds.map((key) => $('#' + key))
+const headings = sections.map((section) => section.querySelector('h1, h2'))
+for (const heading of headings) heading.tabIndex = -1
 const briefs = [...document.querySelectorAll('.briefs p')]
 $('.ticks').style.background =
   'linear-gradient(90deg,' +
@@ -161,7 +171,8 @@ function run() {
     travel = null,
     manual = false,
     touching = false,
-    settleTimer
+    settleTimer,
+    focusChapter = null
   let quality = 1,
     count = 0,
     slow = 0,
@@ -208,9 +219,11 @@ function run() {
     if (flightStart !== null || manual) dirty = true
     flightStart = heldAt = null
     travel = null
+    focusChapter = null
     clearTimeout(settleTimer)
   }
   function save(to, push = false) {
+    if (contact.open && location.hash.toLowerCase() === '#contact') return
     const hash = '#' + slug(to)
     if (location.hash !== hash) history[push ? 'pushState' : 'replaceState'](null, '', hash)
   }
@@ -396,20 +409,27 @@ function run() {
     if (document.activeElement !== slider) finishSeek()
   })
   document.querySelectorAll('[data-stop]').forEach((el) =>
-    el.addEventListener('click', () => {
-      if (index.open) {
+    el.addEventListener('click', (event) => {
+      const fromIndex = index.open
+      if (fromIndex) {
         index.close()
         resume()
       }
-      if (el.closest('#intro') && flightStart !== null) go(stops[1], true)
+      if (el.closest('#intro') && flightStart !== null) {
+        go(stops[1], true)
+        focusChapter = 1
+      }
       else if (el.closest('#intro, #delhi') && !muted.matches) {
         jump(0, true)
         leg = 0
         flightStart = performance.now()
         turnHint.classList.add('turned')
         manual = false
-      } else go(stops[el.dataset.stop], el.closest('section') !== null)
-      if (!el.closest('header')) $('.mark').focus({ preventScroll: true })
+      } else {
+        const destination = Number(el.dataset.stop)
+        go(stops[destination], el.closest('section') !== null)
+        if (fromIndex || event.detail === 0) focusChapter = destination
+      }
     }),
   )
   cue.onclick = () => {
@@ -442,10 +462,14 @@ function run() {
     const first = e.key === 'Home',
       end = e.key === 'End'
     const forward = ['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)
+    const panel = e.target.closest('main section')
+    if (panel && panel.scrollHeight > panel.clientHeight &&
+        ['Home', 'End', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(e.key)) return
     if (first || end || forward || ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
       e.preventDefault()
-      go(first ? 0 : end ? 1 : nextStop(position, forward))
-      if (!e.target.closest('header,footer')) $('.mark').focus({ preventScroll: true })
+      const destination = first ? 0 : end ? 1 : nextStop(position, forward)
+      go(destination)
+      if (!e.target.closest('header,footer')) focusChapter = chapterOf(destination)
     } else if (e.key === ' ' && !e.target.closest('#cue, #intro button')) stop()
   })
   addEventListener('pointermove', (e) => {
@@ -467,8 +491,14 @@ function run() {
     jump(nearest(position))
     announce(reduced ? 'Motion frozen. Scroll or use arrow keys to change chapters.' : 'Scene motion on')
   }
-  still.onclick = () => setMotion(!muted.matches)
-  preference.addEventListener('change', () => setMotion(preference.matches))
+  still.onclick = () => {
+    motionOverride = !muted.matches
+    try { localStorage.setItem(motionKey, String(motionOverride)) } catch {}
+    setMotion(motionOverride)
+  }
+  preference.addEventListener('change', () => {
+    if (motionOverride === null) setMotion(preference.matches)
+  })
   syncMotion()
   function chapter() {
     const name = location.hash.slice(1).toLowerCase()
@@ -476,15 +506,18 @@ function run() {
     if (contact.open) contact.close()
     if (index.open) index.close()
     controls3D.close(false)
+    if (name === 'contact' && contact.showModal) contact.showModal()
     jump(target)
     // Keep bookmarks to the former homepage useful when visitors return.
     const section = name === 'depth' ? 'skills' : name
-    if (section === 'contact' && contact.showModal) contact.showModal()
-    else if (['skills', 'contact', 'resume', 'overview'].includes(section)) {
+    if (!contact.open && ['skills', 'contact', 'resume', 'overview'].includes(section)) {
       openIndex()
       showEntry(section)
     }
   }
+  contact.addEventListener('close', () => {
+    if (!contact.open && location.hash.toLowerCase() === '#contact') save(position)
+  })
   addEventListener('hashchange', chapter)
   chapter()
   let saved = slug(position)
@@ -588,6 +621,10 @@ function run() {
       const showTrack = guided || manual
       if (rail.hidden === showTrack) rail.hidden = !showTrack
       ui(s, guided, heldAt !== null, manual)
+    }
+    if (focusChapter !== null && !travel && !sections[focusChapter].hidden) {
+      headings[focusChapter].focus({ preventScroll: true })
+      focusChapter = null
     }
     if (!travel || Math.abs(travel.to - position) < 0.0005) {
       const name = slug(position)
