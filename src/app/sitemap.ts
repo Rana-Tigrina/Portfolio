@@ -1,12 +1,12 @@
+import { baseUrl } from "./site-url";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-rana-bbdf.vercel.app";
   const lastModified = new Date();
 
   return [
     {
-      url: baseUrl,
+      url: baseUrl + "/",
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,

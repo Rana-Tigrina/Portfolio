@@ -17,6 +17,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Keep existing bookmarks and shared chapter links on the same production home.
+  async redirects() {
+    return ["portfolio-rana-bbdf.vercel.app", "portfolio-xi-one-20.vercel.app"].map((host) => ({
+      source: "/",
+      has: [{ type: "host" as const, value: host.replaceAll(".", "[.]") }],
+      destination: "https://munawwar-malook.vercel.app/",
+      permanent: true,
+    }));
+  },
   // Keep the home URL and chapter hashes intact. The offline edition remains
   // at /gravity/index.html, with its relative PDF link.
   async rewrites() {

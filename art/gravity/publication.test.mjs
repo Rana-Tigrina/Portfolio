@@ -110,3 +110,21 @@ test('the production shell keeps the offline content and loads the same engine',
   }
   assert.ok(Buffer.byteLength(site) < Buffer.byteLength(offline) / 10)
 })
+
+test('the live and offline pages identify the same person and indexable production URL', () => {
+  const url = 'https://munawwar-malook.vercel.app/'
+  for (const file of ['home.html', 'index.html']) {
+    const site = readFileSync(new URL(file, page), 'utf8').split('</head>')[0]
+    assert.equal(site.match(/<link rel="canonical" href="([^"]+)"/)?.[1], url)
+    assert.equal(site.match(/<meta property="og:url" content="([^"]+)"/)?.[1], url)
+    assert.match(site, /<title>Munawwar Malook .*AI Engineer/)
+    assert.doesNotMatch(site, /noindex/i)
+    const graph = JSON.parse(site.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph']
+    const profile = graph.find(node => node['@type'] === 'ProfilePage')
+    const person = graph.find(node => node['@type'] === 'Person')
+    assert.equal(profile.url, url)
+    assert.equal(profile.mainEntity['@id'], person['@id'])
+    assert.equal(person.name, 'Munawwar Malook')
+    for (const link of person.sameAs) assert.ok(overview.includes('href="' + link + '"'))
+  }
+})

@@ -1,3 +1,4 @@
+import { baseUrl } from "./site-url";
 import type { Metadata, Viewport } from "next";
 import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
@@ -22,9 +23,6 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-mono",
   display: "swap",
 });
-
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-rana-bbdf.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#161614",
