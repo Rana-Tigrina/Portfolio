@@ -23,8 +23,7 @@ const $ = (s) => document.querySelector(s)
 const controls = [...document.querySelectorAll('nav [data-stop]')]
 const cue = $('#cue'),
   slider = $('#track input'),
-  rail = $('#track'),
-  output = $('output')
+  rail = $('#track')
 const preference = matchMedia('(prefers-reduced-motion: reduce)')
 const muted = { matches: preference.matches }
 const still = $('#still')
@@ -119,7 +118,6 @@ function ui(s, guided, held) {
   if (slider.valueAsNumber !== Math.round(1000 * p)) slider.value = Math.round(1000 * p)
   const value = currentLabel + ' · ' + percent + '%'
   if (slider.getAttribute('aria-valuetext') !== value) slider.setAttribute('aria-valuetext', value)
-  write(output, String(percent).padStart(2, '0') + '%')
 }
 function fallback() {
   document.body.classList.add('flat')
@@ -198,7 +196,7 @@ function run() {
     heldAt = null,
     leg = 0
   function stop() {
-    if (flightStart !== null) dirty = true
+    if (flightStart !== null || manual) dirty = true
     flightStart = heldAt = null
     travel = null
     clearTimeout(settleTimer)
@@ -326,6 +324,9 @@ function run() {
       },
       { passive: true },
     )
+  // Starting a seek cancels playback. Keep the rail under the pointer
+  // until release, or until keyboard focus leaves the range.
+  slider.addEventListener('pointerdown', () => { manual = true })
   slider.addEventListener('input', () => {
     stop()
     controls3D.close(false)
@@ -334,9 +335,17 @@ function run() {
     if (muted.matches) position = nearest(position)
     sync()
   })
-  slider.addEventListener('change', () => {
+  function finishSeek() {
+    if (!manual) return
     manual = false
+    dirty = true
     settle()
+  }
+  addEventListener('pointerup', finishSeek)
+  addEventListener('pointercancel', finishSeek)
+  slider.addEventListener('blur', finishSeek)
+  slider.addEventListener('change', () => {
+    if (document.activeElement !== slider) finishSeek()
   })
   document.querySelectorAll('[data-stop]').forEach((el) =>
     el.addEventListener('click', () => {
@@ -525,7 +534,12 @@ function run() {
     const s = motion(position)
     controls3D.update(s, dt)
     draw(s, innerWidth, innerHeight, clock, mouse, kick, controls3D, quality)
-    if (change || dirty) ui(s, flightStart !== null, heldAt !== null)
+    if (change || dirty) {
+      const guided = flightStart !== null
+      const showTrack = guided || manual
+      if (rail.hidden === showTrack) rail.hidden = !showTrack
+      ui(s, guided, heldAt !== null)
+    }
     if (!travel || Math.abs(travel.to - position) < 0.0005) {
       const name = slug(position)
       if (saved !== name || old < 0) save(position)

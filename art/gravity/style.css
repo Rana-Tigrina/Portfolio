@@ -1923,3 +1923,13 @@ footer.river.hospital::before,
     height: 34px;
   }
 }
+
+/* Reclaim the space for the scrubber when browsing without the tour. */
+.timeline:has(> #track[hidden]) {
+  width: auto;
+}
+@media (max-width: 600px) {
+  footer:has(#track[hidden]) {
+    bottom: calc(env(safe-area-inset-bottom) + 14px);
+  }
+}

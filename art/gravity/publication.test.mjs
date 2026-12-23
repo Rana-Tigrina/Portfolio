@@ -98,6 +98,8 @@ test('recruiters can find the results and both publication links in either viewi
   assert.equal((tour.match(/Play tour <b>/g) || []).length, 1)
   assert.ok(tour.includes('id="cue"'))
   assert.ok(tour.includes('class="pause-icon"'))
+  assert.ok(tour.includes('<div id="track" hidden>'))
+  assert.ok(!tour.includes('<output'))
   assert.doesNotMatch(tour, /id="play"/)
 })
 
