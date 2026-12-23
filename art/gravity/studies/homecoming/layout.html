@@ -67,7 +67,9 @@
 </script>
 <link rel="icon" href="data:image/svg+xml;base64,KITEDATA">
 <style>@font-face{font-family:Tight;src:url(data:font/woff2;base64,FONTDATA) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:Fraunces;src:url(data:font/woff2;base64,DISPLAYFACE) format('woff2');font-display:swap}
-@font-face{font-family:Fraunces;font-style:italic;src:url(data:font/woff2;base64,DISPLAYITALIC) format('woff2');font-display:swap}/*STYLE*/</style>
+@font-face{font-family:Fraunces;font-style:italic;src:url(data:font/woff2;base64,DISPLAYITALIC) format('woff2');font-display:swap}/*STYLE*/
+/*FIRST_FRAME*/
+</style>
 </head>
 <body class="flat">
 <!--ENGRAVINGS-->
@@ -235,6 +237,37 @@
   <div id="message" role="status">Building Delhi…</div>
 
 </main>
+<script data-startup>
+  // Switch views before the open dialog is parsed. Without scripting,
+  // the open overview remains the document's default, readable state.
+  (() => {
+    const body = document.body
+    const chapter = location.hash.toLowerCase()
+    const landing = !chapter || chapter === '#gate' || chapter === '#delhi'
+    body.classList.replace('flat', 'starting')
+    if (landing) body.dataset.landing = chapter === '#delhi' ? 'delhi' : 'gate'
+    if (chapter === '#delhi') document.getElementById('delhi').inert = false
+
+    // A slow download shouldn't swallow the first tap on Take flight.
+    let pending
+    const remember = event => {
+      const button = event.target.closest('main button')
+      if (button && body.classList.contains('starting')) pending = button
+    }
+    document.addEventListener('click', remember)
+    document.addEventListener('DOMContentLoaded', () => {
+      document.removeEventListener('click', remember)
+      if (!body.classList.contains('starting')) return
+      const fallback = document.getElementById('index')
+      body.classList.remove('starting')
+      delete body.dataset.landing
+      // The bundle closes the overview before initializing WebGL.
+      // If it never ran, restore the same fallback as a script-free visit.
+      if (fallback.open && !body.classList.contains('paused')) body.classList.add('flat')
+      else if (pending && !body.classList.contains('flat')) pending.click()
+    }, { once: true })
+  })()
+</script>
 <dialog aria-label="Portfolio overview" id="index" open>
   <div class="sheet">
     <div class="sheetbar"><div class="micro">Portfolio <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Delhi, India</div><button disabled id="close">Close &nbsp; ×</button></div>

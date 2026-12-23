@@ -22,6 +22,9 @@ const template = read('layout.html')
   )
   .replace('<!--ENGRAVINGS-->', () => read('../../engravings.html'))
 const bundle = result.outputFiles[0].text.replace(/[ \t]+$/gm, '')
+const startup = read('startup.css')
+const poster = (size) => fs.readFileSync('gate-' + size + '.webp')
+const preview = (url) => startup.replace(/GATE_(wide|tall)/g, (_, size) => url(size))
 const html =
   template
     .replace('DISPLAYFACE', () =>
@@ -32,6 +35,7 @@ const html =
     )
     .replace('FONTDATA', () => face)
     .replace('/*STYLE*/', () => read('../../style.css'))
+    .replace('/*FIRST_FRAME*/', () => preview(size => 'data:image/webp;base64,' + poster(size).toString('base64')))
     .replace('/*BUNDLE*/', () => bundle) +
   '\n<!--\n' +
   [
@@ -70,6 +74,7 @@ export function publish() {
       .replace('<style>', hints.join('\n') + '\n<style>')
       .replace(/data:font\/woff2;base64,(FONTDATA|DISPLAYFACE|DISPLAYITALIC)/g, (_, id) => fonts[id])
       .replace('/*STYLE*/', () => read('../../style.css'))
+      .replace('/*FIRST_FRAME*/', () => preview(size => asset('gate-' + size, 'webp', poster(size))))
       .replace('<script>/*BUNDLE*/</script>', '<script src="' + code + '"></script>') +
     html.slice(html.lastIndexOf('\n<!--\n'))
   fs.writeFileSync(site + '/home.html', live)

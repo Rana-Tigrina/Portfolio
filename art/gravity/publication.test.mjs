@@ -128,3 +128,20 @@ test('the live and offline pages identify the same person and indexable producti
     for (const link of person.sameAs) assert.ok(overview.includes('href="' + link + '"'))
   }
 })
+
+test('the first frame is selected before Overview can paint, with both camera views available', () => {
+  const live = readFileSync(new URL('home.html', page), 'utf8')
+  for (const text of [live, html]) {
+    const startup = text.indexOf('<script data-startup>')
+    assert.ok(startup > text.indexOf('</main>') && startup < text.indexOf('<dialog'))
+    assert.ok(text.includes(".starting:not(.paused) #index"))
+    assert.ok(text.includes("body.classList.replace('flat', 'starting')"))
+    assert.ok(!/GATE_(wide|tall)|\/\*FIRST_FRAME\*\//.test(text))
+  }
+  for (const size of ['wide', 'tall']) {
+    const path = live.match(new RegExp('assets/gate-' + size + '-[0-9a-f]{16}[.]webp'))?.[0]
+    assert.ok(path)
+    const bytes = readFileSync(new URL(path, page))
+    assert.ok(html.includes('data:image/webp;base64,' + bytes.toString('base64')))
+  }
+})

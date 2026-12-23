@@ -1,0 +1,49 @@
+/* The profile and links stay in place as the renderer replaces the still. */
+.starting:not(.paused) #index,
+.starting #spots,
+.starting footer,
+.starting #view,
+.starting[data-landing] #message,
+.starting[data-landing='delhi'] #intro {
+  display: none !important;
+}
+.starting[data-landing] main {
+  background: linear-gradient(124deg, #eff5ee 26%, #b8dee4 76%, #e4eeee);
+}
+.starting[data-landing] main::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  /* Match the camera anchor and fitGate in world.js. Fade the edges into
+     the sky where a tablet or ultrawide viewport extends past the still. */
+  left: 70.2%;
+  top: 46.75%;
+  transform: translate(-70.2%, -46.75%);
+  width: min(177.778vh, 132.08vw);
+  aspect-ratio: 16 / 9;
+  background: url('GATE_wide') center / cover;
+  mask-image: linear-gradient(transparent, black 8% 92%, transparent);
+}
+@media (min-aspect-ratio: 16/9) {
+  .starting[data-landing] main::before {
+    mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .starting[data-landing] main {
+    background: linear-gradient(#eff5ee 30%, #cbe5ed 70%, #e1f0ed);
+  }
+  .starting[data-landing] main::before {
+    left: 50%;
+    top: calc(67.6% + clamp(0px, (725px - 100vh) * 0.16, 24px));
+    transform: translate(-50%, -67.6%);
+    width: min(100vw, 69.445vh);
+    aspect-ratio: 400 / 864;
+    background-image: url('GATE_tall');
+  }
+}
+@media (min-aspect-ratio: 25/36) and (max-aspect-ratio: 9/10) {
+  .starting[data-landing] main::before {
+    mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+  }
+}
