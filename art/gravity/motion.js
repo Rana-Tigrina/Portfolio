@@ -26,7 +26,7 @@ export const labels = [
   'Qapp.ai',
   'UrjaLens',
   'Claimline',
-  'SOAP Notes',
+  'AI Scribe',
   'Assistant',
   'Research',
   'IIT Madras',
@@ -172,4 +172,11 @@ export function motion(progress) {
     center: 1 - (intro + uncia + jan + qapp + power + clinic + soap + assistant + research + education),
     release: step(0.693, 0.787) * (1 - step(0.8, 0.96)),
   }
+}
+
+// Nearest reading stop only for the gaps between chapters. Keep the
+// visitor's exact position throughout the readable parts of the tour.
+export function settleTarget(position) {
+  const scene = motion(position)
+  return sections.some((key) => scene[key] >= 0.22) ? position : nearest(position)
 }

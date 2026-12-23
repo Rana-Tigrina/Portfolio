@@ -75,23 +75,33 @@ const demos = {
   ],
   bill: [
     4,
-    'UrjaLens · Sample bill',
-    'Check the rate',
-    'I keep the arithmetic in Python. An AI model can explain the tariff, while the same inputs always produce the same charge.',
-    'Fictional example · energy charge',
-    '4,200 kVAh × ₹7.75  /  Billed ₹33,300',
+    'UrjaLens · Synthetic bill',
+    'Audit a charge',
+    'For 4,200 kVAh at ₹7.75 per kVAh, which bill matches the tariff?',
+    'Selected amount',
+    '',
     'Recalculate',
     'audit',
   ],
   audit: [
     4,
-    'UrjaLens · Sample result',
-    'A mismatch',
-    'The billed line is ₹750 above the calculation. UrjaLens pairs each finding with the rule used to calculate it so the reviewer can check the source.',
-    'Sample rate · ₹7.75 per kVAh',
-    'Expected ₹32,550  /  Billed ₹33,300  /  Flag ₹750',
-    'Try again',
+    'UrjaLens · Synthetic bill',
+    'Tariff check',
+    'The tariff sets the rate. Python handles the arithmetic, and the retrieval pipeline finds the rule for a reviewer to verify.',
+    '4,200 kVAh × ₹7.75 = ₹32,550',
+    '',
+    'Change amount',
     'bill',
+  ],
+  results: [
+    5,
+    'Claimline · Public Texas data',
+    'Pricing coverage',
+    'I tested a flat $15 rule on public billing data. Coverage counts lines with a price estimate. Payment matches are measured separately.',
+    '',
+    '',
+    'Try a claim',
+    'claim',
   ],
   claim: [
     5,
@@ -115,7 +125,7 @@ const demos = {
   ],
   dictate: [
     6,
-    'SOAP Notes · Fictional session',
+    'AI Scribe · Fictional session',
     'Read the transcript',
     '“I woke up twice last night. I’ll keep a sleep diary until we meet again.”',
     'First draft',
@@ -125,7 +135,7 @@ const demos = {
   ],
   verify: [
     6,
-    'SOAP Notes · Transcript check',
+    'AI Scribe · Transcript check',
     'One night',
     'The transcript mentions last night only. The check catches the extra six nights and leaves unspoken details blank.',
     'SOAP draft · For review',
@@ -162,6 +172,42 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
     leave = $('#leave'),
     source = $('#source')
   const signing = $('#signing')
+  // Published replay, not a live estimate. Source linked from both views.
+  const runs = {
+    jan: { priced: 460, held: 40, matched: 216 },
+    jul: { priced: 496, held: 4, matched: 277 },
+  }
+  const periods = [...document.querySelectorAll('[data-period]')]
+  function results(period) {
+    for (const b of periods) b.setAttribute('aria-pressed', String(b.dataset.period === period))
+    const selected = period === 'all' ? Object.values(runs) : [runs[period]]
+    const sum = (field) => selected.reduce((total, row) => total + row[field], 0)
+    const priced = sum('priced'),
+      held = sum('held')
+    const percent = ((100 * priced) / (priced + held)).toFixed(1) + '%'
+    $('.coverage').style.setProperty('--priced', percent)
+    $('.counts').textContent =
+      priced +
+      ' priced (' +
+      percent +
+      ') · ' +
+      held +
+      ' held for review. Payments matched ' +
+      sum('matched') +
+      ' of ' +
+      priced +
+      ' estimates.'
+  }
+  for (const b of periods) b.onclick = () => results(b.dataset.period)
+  let amount = 33300
+  const amounts = [...document.querySelectorAll('[data-amount]')]
+  const money = (n) => '₹' + n.toLocaleString('en-IN')
+  function selectAmount(n) {
+    amount = n
+    for (const b of amounts) b.setAttribute('aria-pressed', String(+b.dataset.amount === amount))
+    $('#detail .sample span').textContent = money(n)
+  }
+  for (const b of amounts) b.onclick = () => selectAmount(+b.dataset.amount)
   const canvas = $('#view'),
     spots = $('#spots')
   const pins = Object.fromEntries([...spots.children].map((el) => [el.dataset.pin, el]))
@@ -273,7 +319,20 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
     action.textContent = cta + '  ' + (name === 'wired' ? '↶' : '→')
     const repo = $('#' + sections[id] + ' a.repo')
     source.hidden = !repo
-    if (repo) source.href = repo.href
+    $('#evidence').hidden = name !== 'results'
+    $('#amounts').hidden = name !== 'bill'
+    source.textContent = name === 'results' ? 'Report ↗' : 'GitHub ↗'
+    if (name === 'results') {
+      results('all')
+      source.href = $('#index a[href*="/agent_validation/"]').href
+    } else if (repo) source.href = repo.href
+    if (name === 'bill') selectAmount(amount)
+    if (name === 'audit') {
+      const excess = amount - 4200 * 7.75
+      $('#detail h2').textContent = excess ? money(excess) + ' above tariff' : 'Exact match'
+      $('#detail .sample span').textContent =
+        'Billed ' + money(amount) + (excess ? ' · Flag for review' : ' · No difference')
+    }
     document.body.classList.add('inspecting')
     panel.classList.toggle('dark', id === 3 || id >= 5)
     panel.hidden = false

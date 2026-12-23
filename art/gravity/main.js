@@ -4,7 +4,7 @@ import {
   motion,
   sections as sectionIds,
   stops,
-  reading,
+  settleTarget,
   labels,
   releaseStop,
   nearest,
@@ -21,9 +21,8 @@ import { interactions } from './interactions.js'
 
 const $ = (s) => document.querySelector(s)
 const controls = [...document.querySelectorAll('nav [data-stop]')]
-const play = $('#play'),
-  cue = $('#cue'),
-  slider = $('input'),
+const cue = $('#cue'),
+  slider = $('#track input'),
   rail = $('#track'),
   output = $('output')
 const preference = matchMedia('(prefers-reduced-motion: reduce)')
@@ -62,14 +61,13 @@ function ui(s) {
     ((s.p >= 0.095 || s.patch >= 0.59) && s.p < 0.816) || (s.departure > 0.4 && s.dawn < 0.5),
   )
   const wide = innerWidth / innerHeight >= 0.9
-  cue.style.color =
-    wide && s.power > 0.35 ? 'var(--ink)' : wide && s.clinic > 0.35 ? 'var(--paper)' : 'inherit'
+  footer.classList.toggle('river', wide && (s.power > 0.3 || s.clinic > 0.3))
+  footer.classList.toggle('hospital', wide && s.clinic > 0.3)
   const current = chapterOf(p)
-  for (const [i, e] of controls.entries()) {
-    if (e.hasAttribute('aria-current') !== (current === i)) {
-      if (current === i) e.setAttribute('aria-current', 'step')
-      else e.removeAttribute('aria-current')
-    }
+  const active = controls.filter((el) => Number(el.dataset.stop) <= current).at(-1)
+  for (const el of controls) {
+    if (el === active) el.setAttribute('aria-current', 'step')
+    else el.removeAttribute('aria-current')
   }
   const currentLabel = nearest(p) === releaseStop ? 'Pulse' : labels[current]
   if ($('#chapters span').textContent !== currentLabel) {
@@ -119,7 +117,8 @@ function run() {
     kick = 0,
     travel = null,
     manual = false,
-    playing = false
+    touching = false,
+    settleTimer
   let quality = 1,
     count = 0,
     slow = 0,
@@ -138,11 +137,7 @@ function run() {
   const sync = () => scrollTo({ top: position * length, behavior: 'instant' })
   function stop() {
     travel = null
-    if (!playing) return
-    play.setAttribute('aria-label', 'Play tour')
-    play.title = 'Play tour'
-    play.classList.remove('running')
-    playing = false
+    clearTimeout(settleTimer)
   }
   function save(to, push = false) {
     const hash = '#' + slug(to)
@@ -156,7 +151,7 @@ function run() {
     kick = 0
     sync()
     save(to, push)
-    announce(to === releaseStop ? 'Pulse release' : labels[chapterOf(to)])
+    announce(to === releaseStop ? 'Pulse workflow' : labels[chapterOf(to)])
   }
   function go(to, animate = false) {
     stop()
@@ -212,39 +207,39 @@ function run() {
     size()
     sync()
   })
-  // Keyboard activation and assistive technology can trigger clicks without
-  // an earlier pointer event. Pause a running tour for every interaction.
-  document.addEventListener(
-    'click',
-    (e) => {
-      if (!e.target.closest('#play')) stop()
-    },
-    true,
-  )
+  // Keep free scrolling during a gesture. Only complete a transition if
+  // the visitor stops where there is no readable chapter.
+  function settle() {
+    clearTimeout(settleTimer)
+    if (travel || paused || manual || muted.matches || touching) return
+    settleTimer = setTimeout(() => {
+      const at = clamp(scrollY / length)
+      const to = settleTarget(at)
+      if (to !== at && !travel && !paused && !manual && !touching && !muted.matches)
+        travel = { from: position, to, start: performance.now(), duration: 390 }
+    }, 440)
+  }
+  addEventListener('scroll', settle, { passive: true })
   for (const name of ['wheel', 'touchstart', 'pointerdown'])
     addEventListener(
       name,
       (e) => {
         if (paused) return
-        if (name === 'wheel' || !e.target.closest('#play')) stop()
+        stop()
+        if (name === 'touchstart') touching = true
         if (name === 'wheel' || !e.target.closest('#track')) manual = false
       },
       { passive: true },
     )
-  play.addEventListener('click', () => {
-    if (playing) {
-      stop()
-      return
-    }
-    controls3D.close(false)
-    travel = null
-    manual = false
-    playing = true
-    if (position > 0.998) position = 0
-    play.title = 'Pause tour'
-    play.setAttribute('aria-label', 'Pause tour')
-    play.classList.add('running')
-  })
+  for (const name of ['touchend', 'touchcancel'])
+    addEventListener(
+      name,
+      (e) => {
+        touching = e.touches.length > 0
+        settle()
+      },
+      { passive: true },
+    )
   slider.addEventListener('input', () => {
     stop()
     controls3D.close(false)
@@ -253,7 +248,10 @@ function run() {
     if (muted.matches) position = nearest(position)
     sync()
   })
-  slider.addEventListener('change', () => (manual = false))
+  slider.addEventListener('change', () => {
+    manual = false
+    settle()
+  })
   document.querySelectorAll('[data-stop]').forEach((el) =>
     el.addEventListener('click', () => {
       if (index.open) {
@@ -294,7 +292,7 @@ function run() {
   function syncMotion() {
     still.setAttribute('aria-pressed', String(muted.matches))
     still.title = muted.matches ? 'Resume scene motion' : 'Freeze scene motion'
-    play.hidden = muted.matches
+    write(still, muted.matches ? 'Motion off' : 'Motion on')
     document.body.classList.toggle('still', muted.matches)
   }
   function setMotion(reduced) {
@@ -348,18 +346,13 @@ function run() {
     }
     const delta = Math.max(0, now - last),
       dt = Math.min(delta / 1000, 0.08)
-    if (playing) {
-      const read = ease(0.033, 0.013, Math.abs(position - nearest(position)))
-      position = clamp(position + dt * mix(0.037, 0.009, read))
-      sync()
-      if (position >= 1) stop()
-    } else if (travel) {
+    if (travel) {
       const k = clamp((now - travel.start) / travel.duration)
       position = mix(travel.from, travel.to, ease(0, 1, k))
       sync()
       if (k >= 1) {
         travel = null
-        announce(position === releaseStop ? 'Pulse release' : labels[chapterOf(position)])
+        announce(position === releaseStop ? 'Pulse workflow' : labels[chapterOf(position)])
       }
     } else {
       const goal = clamp(scrollY / length)

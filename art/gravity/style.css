@@ -113,16 +113,6 @@ nav button[aria-current]:before {
 nav button:hover {
   color: var(--accent);
 }
-nav button[data-stop='4']::after {
-  content: '';
-  position: absolute;
-  width: 1px;
-  height: 1.2em;
-  top: calc(50% - 0.6em);
-  left: calc(clamp(19px, 2.3vw, 42px) * -0.5);
-  background: currentColor;
-  opacity: 0.36;
-}
 section {
   position: absolute;
   left: var(--pad);
@@ -252,8 +242,7 @@ p {
 }
 .primary:hover,
 :is(#clinic, #qapp, .dark) .primary:hover,
-#cue:hover .circle,
-#play:hover {
+#cue:hover .circle {
   background: var(--accent);
   color: white;
   border-color: var(--accent);
@@ -265,8 +254,7 @@ p {
   gap: 14px;
   font-size: clamp(14px, 1.115vw, 19px);
 }
-.circle,
-#play {
+.circle {
   display: grid;
   border: 1px solid currentColor;
   place-items: center;
@@ -287,23 +275,9 @@ p {
   gap: 15px;
   width: clamp(270px, 28vw, 425px);
 }
-#play {
-  width: 36px;
-  height: 36px;
-}
-#play svg {
-  width: 47%;
-}
-footer.end #play:not(:hover) {
-  background: #fff2d5c4;
-}
 input:focus-visible {
   outline-offset: 0;
   border-radius: 15px;
-}
-#play:not(.running) svg path + path,
-#play.running svg path:first-child {
-  display: none;
 }
 output {
   min-width: 4ch;
@@ -442,8 +416,7 @@ noscript {
     font-size: 13px;
     gap: 9px;
   }
-  .circle,
-  #play {
+  .circle {
     width: 34px;
     height: 34px;
   }
@@ -490,8 +463,7 @@ noscript {
     line-height: 1.26;
     width: 96%;
   }
-  .circle,
-  #play {
+  .circle {
     width: 31px;
     height: 31px;
   }
@@ -519,9 +491,6 @@ noscript {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
-  }
-  #play {
-    display: none;
   }
 }
 [hidden],
@@ -820,7 +789,7 @@ dialog::backdrop {
   flex: 0 0 100%;
   font-size: 16px;
 }
-.sheet article :first-child {
+.sheet article > :first-child {
   font-size: 18px;
   font-weight: 620;
 }
@@ -889,8 +858,7 @@ dialog::backdrop {
     width: 52%;
     gap: 7px;
   }
-  .circle,
-  #play {
+  .circle {
     width: 38px;
     height: 38px;
   }
@@ -979,8 +947,7 @@ dialog::backdrop {
       font-size: 12px;
       gap: 6px;
     }
-    .circle,
-    #play {
+    .circle {
       width: 32px;
       height: 32px;
     }
@@ -1097,9 +1064,6 @@ nav [data-stop] {
   font-size: clamp(14px, 1.11vw, 20px);
   letter-spacing: 0.003em;
   font-weight: 540;
-}
-nav [data-stop='4']:after {
-  left: calc(clamp(19px, 1.84vw, 36px) * -0.5) !important;
 }
 nav button[aria-current]:before {
   left: 2em;
@@ -1270,8 +1234,11 @@ p,
   z-index: 1;
 }
 @media (max-width: 1110px) {
-  nav [data-stop]:not([aria-current]) .etch {
+  nav [data-stop] .etch {
     display: none;
+  }
+  nav button[aria-current]:before {
+    left: 0;
   }
 }
 @media (max-width: 950px) {
@@ -1429,36 +1396,22 @@ p,
   transition: none !important;
 }
 #still {
-  width: 38px;
-  height: 42px;
-  display: grid;
-  place-items: center;
+  min-height: 42px;
+  font-size: clamp(12px, 1vw, 16px);
+  white-space: nowrap;
+  font-weight: 550;
 }
-#still .etch {
-  width: 24px;
-  height: 24px;
+#still:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-#still[aria-pressed='false'] .slash {
-  display: none;
-}
-#still:hover,
 #still[aria-pressed='true'] {
   color: var(--accent);
 }
-#still[aria-pressed='true'] .slash {
-  stroke-width: 2.8;
-}
-#play:hover,
 #cue:hover .circle {
   background: var(--ink);
   color: var(--paper);
   border-color: currentColor;
-}
-#play svg {
-  transform: translateX(1px);
-}
-#play.running svg {
-  transform: none;
 }
 #track input:focus-visible {
   outline-offset: -1px;
@@ -1522,10 +1475,7 @@ header.dark .mark:hover {
   footer.dark:not(.crossing)::before {
     background: linear-gradient(transparent, #102539ed 44%);
   }
-  #still .etch {
-    width: 22px;
-    height: 22px;
-  }
+
   #track {
     position: absolute;
     top: 100%;
@@ -1552,13 +1502,7 @@ header.dark .mark:hover {
   #track:before {
     height: 2px;
   }
-  .timeline #play {
-    width: 36px;
-    height: 36px;
-  }
-  .timeline #still {
-    width: 36px;
-  }
+
   .circle {
     width: 36px;
     height: 36px;
@@ -1585,21 +1529,36 @@ header.dark .mark:hover {
     gap: 4px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  body:not(.still) #play:not([hidden]) {
-    display: grid;
-  }
-}
 
 /* Ten chapters, with a compact chapter directory on smaller screens. */
-body:not(.flat) { height: 1767vh; height: 1767svh; }
-nav { gap: clamp(12px, 1.32vw, 26px); }
-nav [data-stop] { font-size: clamp(13px, 1.01vw, 19px); white-space: nowrap; }
-nav [data-stop='4']:after { left: -0.68vw !important; }
-#intro p, main section:not(#detail) p { max-width: 24em; width: 95%; }
-main p strong { font-weight: 680; }
-#soap h2, #research h2, #education h2 { font-size: min(6.8vw, 12vh); }
-#assistant h2 { font-size: min(7.4vw, 10.6vh); line-height: .94; }
+body:not(.flat) {
+  height: 1767vh;
+  height: 1767svh;
+}
+nav {
+  gap: clamp(15px, 2.15vw, 38px);
+}
+nav [data-stop] {
+  font-size: clamp(14px, 1.11vw, 19px);
+  white-space: nowrap;
+}
+#intro p,
+main section:not(#detail) p {
+  max-width: 24em;
+  width: 95%;
+}
+main p strong {
+  font-weight: 680;
+}
+#soap h2,
+#research h2,
+#education h2 {
+  font-size: min(6.8vw, 12vh);
+}
+#assistant h2 {
+  font-size: min(7.4vw, 10.6vh);
+  line-height: 0.94;
+}
 .paper {
   display: block;
   position: relative;
@@ -1607,41 +1566,277 @@ main p strong { font-weight: 680; }
   max-width: 24em;
   font-size: clamp(16px, 1.53vw, 25px);
   border-top: 1px solid #102d4055;
-  padding: .88em 2em .88em 0;
+  padding: 0.88em 2em 0.88em 0;
 }
-.paper small { display:block; color:var(--accent); font-weight:600; margin-bottom:.3em; }
-.paper b { position:absolute; right:0; top:38%; }
-.paper:hover { color:var(--accent); }
-.outro { margin-top: 1em; }
+.paper small {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.3em;
+}
+.paper b {
+  position: absolute;
+  right: 0;
+  top: 38%;
+}
+.paper:hover {
+  color: var(--accent);
+}
+.outro {
+  margin-top: 1em;
+}
 
-.directory article :is(small,a) { display:none; }
-#education a.primary { vertical-align: baseline; }
-@media(max-width:1599px) {
-  nav [data-stop]:not([aria-current]) .etch { display:none; }
+.directory article :is(small, a) {
+  display: none;
 }
-@media(max-width:1190px) {
-  nav [data-stop] { display:none; }
-  #chapters { display:flex; align-items:center; gap:7px; }
-  nav { margin-left:auto; margin-right:22px; }
+#education a.primary {
+  vertical-align: baseline;
 }
-@media(max-aspect-ratio:9/10) {
-  #soap h2, #assistant h2, #research h2, #education h2 {font-size:min(12.4vw,6.7vh);}
-  #assistant h2 { font-size:min(9.15vw,5.1vh); line-height:1.15; }
-  #assistant h2 br {display:none;}
-  #intro p, main section:not(#detail) p {width:100%; max-width:32em;}
-  .paper {font-size:clamp(14px,3.85vw,20px); width:100%; padding-block:.6em;}
-  .outro {margin-top:.55em;}
-  #intro h1 { font-size:min(12.5vw,6.3vh); }
-  @media (max-height:740px) {
-    main section:not(#detail), #intro {top:57px;}
-    main section:not(#detail) p {line-height:1.26;}
-    #intro h1 {font-size:9.2vw;}
+
+@media (max-width: 950px) {
+  nav [data-stop] {
+    display: none;
+  }
+  #chapters {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  nav {
+    margin-left: auto;
+    margin-right: 22px;
   }
 }
-@media(max-height:540px) and (orientation:landscape) {
-  #assistant h2,#research h2 {font-size:8.9vh;}
-  #assistant h2 br {display:none;}
-  .paper {font-size:13px;padding-block:.4em;}
-  .role p, main section:not(#detail) p {font-size:clamp(12px,3.4vh,15px);}
-  section {top:50%;}
+@media (max-aspect-ratio: 9/10) {
+  #soap h2,
+  #assistant h2,
+  #research h2,
+  #education h2 {
+    font-size: min(12.4vw, 6.7vh);
+  }
+  #assistant h2 {
+    font-size: min(9.15vw, 5.1vh);
+    line-height: 1.15;
+  }
+  #assistant h2 br {
+    display: none;
+  }
+  #intro p,
+  main section:not(#detail) p {
+    width: 100%;
+    max-width: 32em;
+  }
+  .paper {
+    font-size: clamp(14px, 3.85vw, 20px);
+    width: 100%;
+    padding-block: 0.6em;
+  }
+  .outro {
+    margin-top: 0.55em;
+  }
+  #intro h1 {
+    font-size: min(12.5vw, 6.3vh);
+  }
+  @media (max-height: 740px) {
+    main section:not(#detail),
+    #intro {
+      top: 57px;
+    }
+    main section:not(#detail) p {
+      line-height: 1.26;
+    }
+    #intro h1 {
+      font-size: 9.2vw;
+    }
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #assistant h2,
+  #research h2 {
+    font-size: 8.9vh;
+  }
+  #assistant h2 br {
+    display: none;
+  }
+  .paper {
+    font-size: 13px;
+    padding-block: 0.4em;
+  }
+  .role p,
+  main section:not(#detail) p {
+    font-size: clamp(12px, 3.4vh, 15px);
+  }
+  section {
+    top: 50%;
+  }
+}
+
+.tech {
+  margin-top: 1.2em;
+  font-size: clamp(13px, 1.08vw, 19px);
+  font-weight: 620;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+.sheet [data-overview='skills'] {
+  margin-top: 0.9em;
+  font-size: 15px;
+}
+.sheet article p a {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sheet article p strong {
+  font-weight: 660;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 1em;
+}
+.choices button {
+  font-size: clamp(13px, 1.12vw, 18px);
+  padding: 0 0.85em;
+  min-height: 40px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-weight: 540;
+}
+.choices button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dark .choices button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.coverage {
+  height: 7px;
+  margin: 0.95em 0 0.5em;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--priced), #ffbb79 var(--priced));
+}
+.counts {
+  font-size: clamp(14px, 1.21vw, 20px);
+  font-variant-numeric: tabular-nums;
+}
+#detail:has(#evidence:not([hidden])) .sample {
+  display: none;
+}
+#detail:has(#evidence:not([hidden])) h2 {
+  font-size: min(4.45vw, 8.5vh);
+}
+#detail:has(#evidence:not([hidden])) #leave {
+  margin-bottom: 1vh;
+}
+#detail:has(#evidence:not([hidden])) .primary {
+  margin-top: 2.1vh;
+}
+@media (max-aspect-ratio: 9/10) {
+  .tech {
+    margin-top: 0.75em;
+    font-size: clamp(12px, 3.31vw, 16px);
+  }
+  .choices {
+    margin-top: 9px;
+    gap: 6px;
+  }
+  .choices button {
+    min-height: 35px;
+    font-size: 13px;
+  }
+  #detail:has(#evidence:not([hidden])) h2 {
+    font-size: min(9.5vw, 5.4vh);
+  }
+  .coverage {
+    margin: 0.75em 0 0.4em;
+  }
+  #intro .repo {
+    margin-left: 9px;
+  }
+  @media (max-height: 740px) {
+    .tech {
+      margin-top: 6px;
+    }
+    .choices button {
+      font-size: 12px;
+      min-height: 32px;
+    }
+    #detail:has(#evidence:not([hidden])) .primary {
+      margin-top: 8px;
+    }
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .tech {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .choices {
+    margin-top: 6px;
+  }
+  .choices button {
+    min-height: 29px;
+    font-size: 12px;
+  }
+  .coverage {
+    margin: 0.5em 0 0.3em;
+  }
+  #detail:has(#evidence:not([hidden])) h2 {
+    font-size: 7vh;
+  }
+  #detail:has(#evidence:not([hidden])) .primary {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 359px) {
+  #intro .primary {
+    padding-inline: 11px;
+    gap: 7px;
+  }
+  #intro .repo {
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  #intro .primary b {
+    display: none;
+  }
+  .choices button {
+    padding: 0 0.6em;
+  }
+}
+/* The river reverses the sky and water colors behind the footer. */
+footer.river::before,
+.inspecting footer.river::before {
+  content: '';
+  position: absolute;
+  inset: -4vh calc(-1 * var(--pad)) -6vh;
+  z-index: -1;
+  transform: none;
+  pointer-events: none;
+  background: linear-gradient(transparent, #102539e8 38%);
+}
+footer.river.hospital::before,
+.inspecting footer.river.hospital::before {
+  background: linear-gradient(transparent, #f0f6f1ed 38%);
+}
+@media (max-aspect-ratio: 9/10) {
+  #detail:not(.dark) .repo {
+    background: #f0f6f1ed;
+    border-radius: 3px;
+    padding: 0 6px;
+  }
+  @media (max-height: 700px) {
+    #clinic .tech {
+      display: table;
+      background: #112336ed;
+      box-shadow: 0 0 0 3px #112336ed;
+    }
+    #jan h2,
+    #qapp h2 {
+      font-size: 6.15vh;
+    }
+  }
 }

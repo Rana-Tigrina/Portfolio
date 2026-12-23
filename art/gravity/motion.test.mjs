@@ -40,7 +40,7 @@ test('scrubbing in either direction is continuous and keeps one role in focus', 
   assert.ok(reading.uncia > 2 * Math.max(reading.jan, reading.qapp))
 })
 
-import { fromSlug, slug, chapterOf, nextStop } from './motion.js'
+import { settleTarget, fromSlug, slug, chapterOf, nextStop } from './motion.js'
 test('reading targets round trip through URLs and keyboard navigation', () => {
   assert.equal(fromSlug('unknown'), undefined)
   assert.equal(slug(releaseStop), 'pulse')
@@ -69,4 +69,16 @@ test('bookmarks to the previous homepage open the first role or project', () => 
   assert.equal(slug(fromSlug('experience')), 'uncia')
   assert.equal(slug(fromSlug('work')), 'urjalens')
   assert.equal(slug(fromSlug('projects')), 'urjalens')
+})
+
+test('scrolling stops on readable text without snapping away from a readable section', () => {
+  for (let n = 0; n <= 1000; n++) {
+    const at = n / 1000
+    const scene = motion(at)
+    const target = settleTarget(at)
+    const settled = motion(target)
+    assert.ok(sections.some((id) => settled[id] >= 0.22))
+    if (sections.some((id) => scene[id] >= 0.22)) assert.equal(target, at)
+  }
+  assert.equal(settleTarget(0.65), stops[6])
 })

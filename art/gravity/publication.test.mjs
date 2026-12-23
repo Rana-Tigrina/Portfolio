@@ -7,15 +7,17 @@ const page = new URL('../../public/gravity/index.html', import.meta.url)
 const html = readFileSync(page, 'utf8').split('<script>')[0]
 const overview = html.match(/<dialog\b[^>]*>[\s\S]*?<\/dialog>/)?.[0] || ''
 
-test('every chapter has a route from both the navigation and the overview', () => {
+test('navigation groups chapters and the overview links every individual chapter', () => {
   const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || ''
-  for (const area of [nav, overview]) {
+  const routesFor = (area) => {
     const routes = [...area.matchAll(/data-stop="(\d+)"/g)].map((m) => Number(m[1]))
-    assert.deepEqual(
-      routes,
-      stops.map((_, index) => index),
-    )
+    return routes
   }
+  assert.deepEqual(routesFor(nav), [0, 1, 4, 8, 9])
+  assert.deepEqual(
+    routesFor(overview),
+    stops.map((_, i) => i),
+  )
   assert.match(html, /<input [^>]*type="range"[^>]*aria-label="[^"]+"/)
   for (const pin of html.matchAll(/<button data-pin="[^"]+"[^>]*>/g)) {
     assert.match(pin[0], /aria-label="[^"]+"/)
@@ -30,9 +32,9 @@ test('the initial HTML has a usable overview even if the renderer never runs', (
   const resume = overview.match(/href="([^"]+\.pdf)" download/)?.[1]
   assert.ok(resume)
   assert.equal(readFileSync(new URL(resume, page)).subarray(0, 5).toString(), '%PDF-')
-  const repositories = [...overview.matchAll(/href="(https:\/\/github.com\/[^/"]+\/[^"]+)"/g)]
+  const repositories = [...overview.matchAll(/href="(https:\/\/github.com\/[^/"]+\/[^/"]+)"/g)]
   assert.equal(repositories.length, 3)
-  for (const [, url] of repositories) assert.equal(html.split(url).length - 1, 2)
+  for (const [, url] of repositories) assert.equal(html.split(`href="${url}"`).length - 1, 2)
 })
 
 test('chapter artwork resolves locally without runtime font or image requests', () => {
@@ -79,11 +81,16 @@ test('recruiters can find the results and both publication links in either viewi
       'Zoho, Teams and SharePoint',
       'IIT Madras',
     ]) {
-      assert.ok(area.includes(fact), fact)
+      assert.ok(area.replace(/<[^>]*>/g, '').includes(fact), fact)
     }
     assert.match(area, /https:\/\/ieeexplore\.ieee\.org\/document\/11735829/)
     assert.match(area, /https:\/\/doi\.org\/10\.1201\/9781003731689-3/)
   }
   const intro = tour.match(/<section id="intro">([\s\S]*?)<\/section>/)[1]
-  assert.doesNotMatch(intro, /Uncia/)
+  assert.doesNotMatch(intro, /Uncia|65%/)
+  assert.match(intro, /multi-agent systems.*RAG pipelines.*Python and LangGraph/)
+  assert.match(intro, /href="Munawwar-Malook.pdf" download/)
+  assert.match(intro, /href="https:\/\/github.com\/Rana-Tigrina"/)
+  assert.match(overview, /agent_validation\/README.md/)
+  assert.doesNotMatch(tour, /id="play"/)
 })
