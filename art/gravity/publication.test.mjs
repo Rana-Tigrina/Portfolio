@@ -92,6 +92,12 @@ test('recruiters can find the results and both publication links in either viewi
   assert.match(intro, /href="Munawwar-Malook.pdf" download/)
   assert.match(intro, /href="https:\/\/github.com\/Rana-Tigrina"/)
   assert.match(overview, /agent_validation\/README.md/)
+  // One primary action starts the tour. The existing footer button then
+  // becomes its pause/resume control, with no duplicate permanent player.
+  assert.match(intro, /<button [^>]*data-stop="1">Play tour /)
+  assert.equal((tour.match(/Play tour <b>/g) || []).length, 1)
+  assert.ok(tour.includes('id="cue"'))
+  assert.ok(tour.includes('class="pause-icon"'))
   assert.doesNotMatch(tour, /id="play"/)
 })
 

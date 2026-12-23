@@ -66,7 +66,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MiA1NiIgZmlsbD0ibm9uZSIgYXJpYS1oaWRkZW49InRydWUiPgogIDxwYXRoIGZpbGw9IiMwODdjN2MiIGQ9Ik02IDE1IDM5IDMgNTUgMzIgMjQgNDJaIi8+CiAgPHBhdGggZmlsbD0iI2FkMWQ1NyIgZD0iTTM5IDMgMjQgNDIgNiAxNVoiLz4KICA8cGF0aCBmaWxsPSIjZjJmNmVlIiBkPSJNNiAxNVEyNCA3IDM0IDE2TDI0IDQyWiIvPgogIDxnIHN0cm9rZT0iIzEwMmQ0MyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNiAxNSAzOSAzIDU1IDMyIDI0IDQyWk0zOSAzIDI0IDQyTTYgMTVRMzYgNCA1NSAzMiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxwYXRoIGQ9Ik0yNCA0MlExOSA1NCA5IDQ3QzIgNDEgMTMgMzcgMTYgNDZxMyA5IDE1IDdNNDAgMjhsNyAzTTIyIDIwbDMtNiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8L2c+CiAgPHBhdGggZD0iTTE5IDM3IDI0IDQyIDMwIDQwIDI4IDQ4IDIyIDQ0IDE1IDQ0WiIgZmlsbD0iI2I0MjE1NiIvPgo8L3N2Zz4K">
-<link rel="preload" href="/gravity/assets/homecoming-6943be54d626b1b0.js" as="script" fetchpriority="high">
+<link rel="preload" href="/gravity/assets/homecoming-67e1d9a3bf39bc74.js" as="script" fetchpriority="high">
 <link rel="preload" href="/gravity/assets/tight-77fefe8ca19b9f69.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/assets/fraunces-e558f39453a9c611.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/assets/italic-ed2efc3595c8a2a1.woff2" as="font" type="font/woff2" crossorigin>
@@ -1607,6 +1607,7 @@ header.dark .mark:hover {
 body:not(.flat) {
   height: 1994vh;
   height: 1994svh;
+  height: calc(var(--scroll-span, 1894svh) + 100dvh);
 }
 nav {
   gap: clamp(15px, 2.15vw, 38px);
@@ -1914,6 +1915,88 @@ footer.river.hospital::before,
   }
 }
 
+/* Keep one tour control in view. The intro ticket starts the flight, then
+   the footer switches between pause and resume until the visitor scrolls. */
+#intro .step-icon,
+#intro .skip .play-icon,
+.still #intro .play-icon,
+#cue .play-icon,
+#cue .pause-icon,
+#cue.guiding .step-icon {
+  display: none;
+}
+#intro .skip .step-icon,
+.still #intro .step-icon,
+#cue.guiding.held .play-icon,
+#cue.guiding:not(.held) .pause-icon {
+  display: inline;
+}
+#cue.guiding .circle svg {
+  transform: none;
+}
+#cue.guiding .circle {
+  color: var(--paper);
+  background: var(--ink);
+}
+#intro .primary b {
+  line-height: 0;
+}
+
+/* In-app browsers can change height repeatedly during one swipe. Keep the
+   title, stamp and navigation in the same arrangement across those changes. */
+@media (max-aspect-ratio: 9/10) and (max-width: 600px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  main {
+    --header-y: max(env(safe-area-inset-top), clamp(5px, 5svh - 23px, 20px));
+  }
+  header {
+    top: var(--header-y);
+  }
+  main section:not(#detail),
+  #intro {
+    top: calc(var(--header-y) + clamp(54px, 7.2svh, 64px));
+    width: calc(100% - 2 * var(--pad));
+  }
+  #intro h1 {
+    font-size: min(12.5vw, 6.3svh);
+    margin-block: 0.22em;
+  }
+  #intro h1 br {
+    display: block;
+  }
+  #intro h1 em {
+    margin-left: 0;
+  }
+  #intro .post {
+    display: inline-block;
+  }
+  main section:not(#detail) p {
+    line-height: clamp(1.26em, 2.6svh, 1.42em);
+  }
+  #power .repo {
+    background: #f0f6f1ed;
+    border-radius: 3px;
+    box-shadow: 0 0 0 4px #f0f6f1ed;
+    min-height: 30px;
+  }
+  footer {
+    bottom: calc(env(safe-area-inset-bottom) + clamp(33px, 4.5svh, 42px));
+  }
+  #cue, #still {
+    min-height: 44px;
+  }
+  #cue {
+    white-space: nowrap;
+    gap: 7px;
+  }
+  #track {
+    height: 34px;
+  }
+}
+
 /* The profile and links stay in place as the renderer replaces the still. */
 .starting:not(.paused) #index,
 .starting #spots,
@@ -2061,7 +2144,7 @@ footer.river.hospital::before,
     <use href="#flower" x="10" y="51" width="9" height="9"/>
   </g></svg></h1>
     <p>I build <strong>multi-agent systems</strong> and <strong>RAG pipelines</strong> with Python and LangGraph. My work spans clinical NLP, U.S. healthcare claims and enterprise automation.</p>
-    <button class="primary" data-stop="1">Take flight <b><svg aria-hidden="true" class="etch"><use href="#next"/></svg></b></button>
+    <button class="primary" data-stop="1">Play tour <b><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><use class="step-icon" href="#next"/></svg></b></button>
     <a class="repo" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
     <a class="repo" href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a>
   </section>
@@ -2071,7 +2154,7 @@ footer.river.hospital::before,
     <h3>AI Developer</h3>
     <div class="briefs">
       <p>I’m building <strong>Pulse</strong>, Uncia’s internal AI platform. It connects Zoho, Teams and SharePoint to automate customer onboarding and the handoff from sales to the go-live team.</p>
-      <p>I built contract extraction with clause-level citations. Pulse calculates project costs and lets teams ask an AI chatbot about commitments in meetings and messages.</p>
+      <p hidden>I built contract extraction with clause-level citations. Pulse calculates project costs and lets teams ask an AI chatbot about commitments in meetings and messages.</p>
     </div>
     <button class="primary" data-demo="sales">Explore Pulse <b><svg aria-hidden="true" class="etch"><use href="#train"/></svg></b></button>
   </section>
@@ -2181,7 +2264,7 @@ footer.river.hospital::before,
   </div>
   <div id="announcement" role="status" class="sr-only"></div>
   <footer>
-    <button id="cue"><span class="circle"><svg aria-hidden="true" class="etch"><use href="#next"/></svg></span><span id="hint">Scroll to explore</span></button>
+    <button id="cue"><span class="circle"><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><use class="step-icon" href="#next"/><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><path class="pause-icon" d="M8 5V19M16 5V19" stroke-width="4"/></svg></span><span id="hint">Scroll to explore</span></button>
     <div class="timeline" role="group" aria-label="Scene controls">
       <button id="still" aria-label="Reduce motion" aria-pressed="false">Motion on</button>
       <div id="track"><span class="ticks" aria-hidden="true"></span><input type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub through the 3D portfolio"></div>
@@ -2202,7 +2285,7 @@ footer.river.hospital::before,
     if (landing) body.dataset.landing = chapter === '#delhi' ? 'delhi' : 'gate'
     if (chapter === '#delhi') document.getElementById('delhi').inert = false
 
-    // A slow download shouldn't swallow the first tap on Take flight.
+    // A slow download shouldn't swallow the first tap on Play tour.
     let pending
     const remember = event => {
       const button = event.target.closest('main button')
@@ -2250,7 +2333,7 @@ footer.river.hospital::before,
   </div>
 </dialog>
 
-<script src="/gravity/assets/homecoming-6943be54d626b1b0.js"></script>
+<script src="/gravity/assets/homecoming-67e1d9a3bf39bc74.js"></script>
 </body>
 </html>
 

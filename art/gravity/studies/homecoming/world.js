@@ -290,10 +290,12 @@ export function world(renderer) {
     cam.updateProjectionMatrix()
     const offsetX =
       (mobile ? 0 : 0.404) * layout * (1 - s.flightArc) + tight * work * (0.026 + 0.058 * s.macro)
+    // Reserve another line above the meter when the audit description wraps.
+    const projectClearance = 0.11 * (s.power + s.clinic) + 0.075 * ease(360, 320, w) * s.power
     const normalY = mobile
       ? (0.352 + shortPhone * 0.086) * initial +
-        (0.366 + 0.061 * shortPhone) * project +
-        (0.316 + 0.085 * shortPhone) * work
+        (0.366 + shortPhone * (0.061 + projectClearance)) * project +
+        (0.316 + 0.115 * shortPhone) * work
       : -0.065 * initial + (0.268 - 0.268 * s.departure) * project + 0.024 * work
     const offsetY = mix(normalY, mobile ? 0.352 + shortPhone * 0.086 : -0.065, land) * (1 - s.flightArc)
     cam.projectionMatrix.elements[8] = -offsetX
@@ -319,10 +321,12 @@ export function world(renderer) {
     skyLight.intensity = 1.49 - 0.38 * side
     key.intensity = 2.33 - 0.45 * side
     lamp.intensity = 18 * flight + 13 * split + kick * 6.7 + 12 * s.surge
-    const cap =
-      Math.min(renderer.getPixelRatio(), Math.sqrt((compact ? 1050000 : 1680000) / (w * h))) * quality
-    debris(s, t, kick, h * cap)
-    rt.setSize(Math.round(w * cap), Math.round(h * cap))
+    // The canvas backing size stays stable during a browser toolbar animation.
+    // The projection above still uses the live viewport, so shapes stay round.
+    const { width, height } = renderer.domElement
+    const cap = Math.min(1, Math.sqrt((compact ? 1050000 : 1680000) / (width * height))) * quality
+    debris(s, t, kick, height * cap)
+    rt.setSize(Math.round(width * cap), Math.round(height * cap))
     // Keep cached shadows in the resting scenes. Refresh them when objects move.
     renderer.shadowMap.autoUpdate = false
     renderer.shadowMap.needsUpdate =

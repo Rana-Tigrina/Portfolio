@@ -80,8 +80,11 @@ vec3 sky(vec2 q,float dark){
     blue+=vec3(.3,.33,.2)*exp(-222.*abs(length(q)-.35));
     col=mix(col,mix(peach,blue,nightfall),afterRiver);
   }
-  float sparkle=hash(floor(q*224.));
-  col+=smoothstep(.995,1.,sparkle)*(.71+.27*sin(clockT*2.14+sparkle*15452.))*(max(dark,afterRiver*nightfall)+patchLight);
+  float stars=max(dark,afterRiver*nightfall)+patchLight;
+  if(stars>0.){
+    float sparkle=hash(floor(q*224.));
+    col+=smoothstep(.995,1.,sparkle)*(.71+.27*sin(clockT*2.14+sparkle*15452.))*stars;
+  }
   return col;
 }
 void main(){
@@ -93,33 +96,45 @@ void main(){
   float y=q.y;
   float ay=abs(y);
   float dark=step(y,0.)*river;
-  vec3 color=sky(mix(q,-q,dark),dark);
+  vec3 color;
   float dist=length(p);
-  float swell=sin((dist-1.24*blast)*53.)*exp(-15.*abs(dist-.72*blast))*blast*(1.-blast);
+  float swell=0.;
+  if(blast>0. && blast<1.)
+    swell=sin((dist-1.24*blast)*53.)*exp(-15.*abs(dist-.72*blast))*blast*(1.-blast);
   vec4 model;
   if(river<=.001){
     model=texture2D(city,v+p*.092*swell/asp);
+    // Opaque sculpture pixels completely cover the procedural sky.
+    color=model.a>=1. ? vec3(0.) : sky(mix(q,-q,dark),dark);
     color=paint(model,color);
   }else{
-  float ocean=noise(q*vec2(16.,191.)+clockT*vec2(.25,-.4));
-  float ripple=(ocean-.5)+.46*(noise(q*vec2(42.,430.)-clockT*.63)-.5);
-  float below=1.-smoothstep(-.028,.006,p.y);
-  float fade=1.-smoothstep(.21,.68,sin(roll));
-  float pane=(1.-smoothstep(.014,.125,ay))*river;
-  float wet=river*max(below*fade,.30*pane);
-  vec2 off=fwd*vec2(.0065,.009)*ripple*wet;
-  vec2 uv=v+(off+p*.092*swell)/asp;
-  model=texture2D(city,uv);
-  color=paint(model,color);
+    float below=1.-smoothstep(-.028,.006,p.y);
+    float fade=1.-smoothstep(.21,.68,sin(roll));
+    float pane=(1.-smoothstep(.014,.125,ay))*river;
+    float wet=river*max(below*fade,.30*pane);
+    float ripple=0.;
+    if(wet>0. || pane>0.){
+      float ocean=noise(q*vec2(16.,191.)+clockT*vec2(.25,-.4));
+      ripple=(ocean-.5)+.46*(noise(q*vec2(42.,430.)-clockT*.63)-.5);
+    }
+    vec2 off=fwd*vec2(.0065,.009)*ripple*wet;
+    vec2 uv=v+(off+p*.092*swell)/asp;
+    model=texture2D(city,uv);
+    color=model.a>=1. ? vec3(0.) : sky(mix(q,-q,dark),dark);
+    color=paint(model,color);
 
-    vec2 mirror=vec2(q.x+.018*ripple,-y+.027*ripple);
-    vec4 ref=texture2D(city,origin+fwd*mirror/asp);
-    vec3 surf=mix(vec3(.13,.136,.36),vec3(.465,.765,.79),smoothstep(-.073,.073,y));
+    // The reflection fades to zero beyond the waterline. Avoid a second
+    // texture read and gamma conversion for the rest of the screen.
+    if(ay<.083){
+      vec2 mirror=vec2(q.x+.018*ripple,-y+.027*ripple);
+      vec4 ref=texture2D(city,origin+fwd*mirror/asp);
+      vec3 surf=mix(vec3(.13,.136,.36),vec3(.465,.765,.79),smoothstep(-.073,.073,y));
+      vec3 water=paint(ref,surf)+ripple*.19;
+      color=mix(color,water,.49*pane*(1.-smoothstep(.005,.083,ay)));
+    }
     vec3 gleam=mix(vec3(.8,.96,.92),vec3(.46,.92,1.),nightfall);
     float axis=exp(-6.*abs(q.x+.047*ripple));
-    vec3 water=paint(ref,surf)+ripple*.19;
     float foam=smoothstep(.31,.63,ripple);
-    color=mix(color,water,.49*pane*(1.-smoothstep(.005,.083,ay)));
     color+=gleam*river*(.49*foam*(.13+.87*axis)*(pane+.36*wet)+.77*exp(-ay*247.)+.19*axis*pane);
     color=mix(color,mix(vec3(.047,.146,.244),vec3(.12,.285,.372),nightfall),.13*wet);
   }

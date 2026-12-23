@@ -58,7 +58,7 @@ const write = (el, value) => {
 }
 const announce = (msg) => write($('#announcement'), msg)
 const atEnd = (p) => p >= 0.983
-function ui(s, guided) {
+function ui(s, guided, held) {
   const p = s.tour
   sections.forEach((el, i) => {
     const f = s[el.id]
@@ -71,8 +71,10 @@ function ui(s, guided) {
     el.style.rotate = 'y ' + (1 - f) * (p > stops[i] ? -21 : 21) + 'deg'
     el.style.translate = '0 ' + (1 - f) * (p > stops[i] ? -20 : 20) + 'px'
   })
-  briefs[0].hidden = s.brief >= 0.5
-  briefs[1].hidden = s.brief < 0.5
+  if (briefs[0].hidden !== (s.brief >= 0.5)) {
+    briefs[0].hidden = s.brief >= 0.5
+    briefs[1].hidden = s.brief < 0.5
+  }
   const dark = s.patch > 0.59 || (s.p > 0.111 && s.p < 0.368) || (s.p > 0.566 && s.dawn < 0.5)
   header.classList.toggle('dark', dark)
   header.classList.toggle('crossing', s.center > 0.3)
@@ -100,9 +102,18 @@ function ui(s, guided) {
   const hint = next === releaseStop ? 'Pulse' : labels[chapterOf(next)]
   write(
     $('#hint'),
-    atEnd(p) ? 'Get in touch' : guided ? 'Next scene' : p < 0.01 ? 'Scroll to explore' : 'Next · ' + hint,
+    guided ? (held ? 'Resume tour' : 'Pause tour')
+      : atEnd(p) ? 'Get in touch' : p < 0.01 ? 'Scroll to explore' : 'Next · ' + hint,
   )
-  cue.classList.toggle('contacting', atEnd(p))
+  if (!sections[0].hidden) {
+    const intro = $('#intro button')
+    intro.classList.toggle('skip', guided)
+    const label = muted.matches ? 'Explore my work ' : guided ? 'Skip intro ' : 'Play tour '
+    if (intro.firstChild.nodeValue !== label) intro.firstChild.nodeValue = label
+  }
+  cue.classList.toggle('guiding', guided)
+  cue.classList.toggle('held', held)
+  cue.classList.toggle('contacting', !guided && atEnd(p))
   const percent = Math.round(p * 100)
   rail.style.setProperty('--progress', 100 * p + '%')
   if (slider.valueAsNumber !== Math.round(1000 * p)) slider.value = Math.round(1000 * p)
@@ -147,11 +158,12 @@ function run() {
   let quality = 1,
     count = 0,
     slow = 0,
-    fastWindows = 0,
+    fastFrames = 0,
     dirty = true,
     paused = false
   history.scrollRestoration = 'manual'
-  let viewportW, viewportH, ratio
+  const touchScreen = matchMedia('(pointer: coarse)').matches
+  let viewportW, viewportH, ratio, resizeTimer
   function size() {
     const w = innerWidth,
       h = innerHeight
@@ -163,6 +175,9 @@ function run() {
     ratio = scale
     renderer.setSize(w, h, false)
     length = Math.max(1, document.documentElement.scrollHeight - h)
+    // Keep one swipe worth the same distance while Android's browser bars
+    // slide away. Let the visible height change without stretching the tour.
+    if (touchScreen) document.body.style.setProperty('--scroll-span', length + 'px')
     old = -1
   }
   const sync = () => {
@@ -180,10 +195,11 @@ function run() {
     return (k - 0.1) / 0.8
   }
   let flightStart = null,
+    heldAt = null,
     leg = 0
   function stop() {
     if (flightStart !== null) dirty = true
-    flightStart = null
+    flightStart = heldAt = null
     travel = null
     clearTimeout(settleTimer)
   }
@@ -256,7 +272,15 @@ function run() {
   // scroll. Never counter-scroll a native gesture. Preserve the scene on rotation.
   let resizing = false
   addEventListener('resize', () => {
-    resizing = true
+    dirty = true
+    clearTimeout(resizeTimer)
+    if (touchScreen && innerWidth === viewportW) {
+      // Update projection and touch pins now, allocate the new GPU buffers
+      // just once after the toolbar settles.
+      resizeTimer = setTimeout(() => {
+        resizing = true
+      }, 180)
+    } else resizing = true
   })
   // Keep free scrolling during a gesture. Only complete a transition if
   // the visitor stops where there is no readable chapter.
@@ -281,12 +305,18 @@ function run() {
       name,
       (e) => {
         if (paused) return
+        // The controls decide whether to pause, resume or skip on click.
+        if (flightStart !== null && name !== 'wheel' && e.target.closest('#cue, #intro button')) return
         stop()
         if (name === 'touchstart') touching = true
         if (name === 'wheel' || !e.target.closest('#track')) manual = false
       },
       { passive: true },
     )
+  // A pointer cancellation on the tour controls means the tap became a pan.
+  addEventListener('pointercancel', (e) => {
+    if (flightStart !== null && e.target.closest('#cue, #intro button')) stop()
+  }, { passive: true })
   for (const name of ['touchend', 'touchcancel'])
     addEventListener(
       name,
@@ -314,7 +344,8 @@ function run() {
         index.close()
         resume()
       }
-      if (el.closest('#intro, #delhi') && !muted.matches) {
+      if (el.closest('#intro') && flightStart !== null) go(stops[1], true)
+      else if (el.closest('#intro, #delhi') && !muted.matches) {
         jump(0, true)
         leg = 0
         flightStart = performance.now()
@@ -323,7 +354,21 @@ function run() {
       if (!el.closest('header')) $('.mark').focus({ preventScroll: true })
     }),
   )
-  cue.onclick = () => (atEnd(position) ? $('#delhi a').click() : go(nextStop(position, true), true))
+  cue.onclick = () => {
+    if (flightStart === null) {
+      if (atEnd(position)) $('#delhi a').click()
+      else go(nextStop(position, true), true)
+      return
+    }
+    const now = performance.now()
+    if (heldAt === null) heldAt = now
+    else {
+      flightStart += now - heldAt
+      heldAt = null
+    }
+    dirty = true
+    announce(heldAt === null ? 'Tour resumed' : 'Tour paused')
+  }
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey || paused) return
     if (e.target === slider && !muted.matches) return
@@ -343,7 +388,7 @@ function run() {
       e.preventDefault()
       go(first ? 0 : end ? 1 : nextStop(position, forward))
       if (!e.target.closest('header,footer')) $('.mark').focus({ preventScroll: true })
-    } else if (e.key === ' ') stop()
+    } else if (e.key === ' ' && !e.target.closest('#cue, #intro button')) stop()
   })
   addEventListener('pointermove', (e) => {
     if (!muted.matches && e.pointerType === 'mouse' && !paused)
@@ -352,7 +397,6 @@ function run() {
   document.documentElement.addEventListener('pointerleave', () => pointer.set(0, 0))
   function syncMotion() {
     $('#delhi button').textContent = muted.matches ? 'Back to start' : 'Fly again ↻'
-    $('#intro button').firstChild.nodeValue = muted.matches ? 'Explore my work ' : 'Take flight '
     still.setAttribute('aria-pressed', String(muted.matches))
     still.title = muted.matches ? 'Resume scene motion' : 'Freeze scene motion'
     write(still, muted.matches ? 'Motion off' : 'Motion on')
@@ -391,16 +435,20 @@ function run() {
   function adapt(delta) {
     if (delta < 5 || delta > 150) return
     if (delta > 26) slow++
-    if (++count < 36) return
-    fastWindows = slow < 2 ? fastWindows + 1 : 0
-    if (slow > 9) quality = Math.max(0.72, quality - 0.14)
-    else if (fastWindows >= 5) {
+    // Act on sustained missed frames sooner during a phone swipe. Keep the
+    // same quality bounds and recovery window for both input types.
+    const windowSize = touchScreen ? 18 : 36
+    if (++count < windowSize) return
+    fastFrames = slow < 2 ? fastFrames + windowSize : 0
+    if (slow > windowSize / 4) quality = Math.max(0.72, quality - 0.14)
+    else if (fastFrames >= 180) {
       quality = Math.min(1, quality + 0.07)
-      fastWindows = 0
+      fastFrames = 0
     }
     count = slow = 0
   }
-  let wasBusy = false
+  let wasBusy = false,
+    lastBusy = 0
   function frame(now) {
     if (document.hidden || paused) {
       if (document.hidden) stop()
@@ -412,6 +460,7 @@ function run() {
       resizing = false
       const rotating = innerWidth !== viewportW
       const reading = clamp(scrollY / length)
+      if (rotating && touchScreen) document.body.style.removeProperty('--scroll-span')
       size()
       if (rotating || travel || flightStart !== null || manual) sync()
       else if (
@@ -423,7 +472,7 @@ function run() {
     }
     const delta = Math.max(0, now - last),
       dt = Math.min(delta / 1000, 0.08)
-    if (flightStart !== null) {
+    if (flightStart !== null && heldAt === null) {
       // Cap the step when shaders first compile or a frame stalls.
       flightStart += Math.max(0, delta - 85)
       const elapsed = Math.max(0, now - flightStart) / 1000
@@ -447,7 +496,7 @@ function run() {
         travel = null
         announce(position === releaseStop ? 'Pulse workflow' : labels[chapterOf(position)])
       }
-    } else {
+    } else if (heldAt === null) {
       const goal = clamp(scrollY / length)
       if (muted.matches) position = nearest(goal)
       else if (manual || Math.abs(goal - position) < 0.0001) position = goal
@@ -460,11 +509,13 @@ function run() {
       requestAnimationFrame(frame)
       return
     }
-    if (wasBusy && busy) adapt(delta)
-    if ((!busy || muted.matches) && quality < 1) {
+    if (wasBusy && busy && !muted.matches) adapt(delta)
+    if (busy) lastBusy = now
+    // Short gaps between touch events are part of one scroll gesture.
+    if ((muted.matches || (!touching && now - lastBusy > 240)) && quality < 1) {
       // Drop back to full detail when the camera stops.
       quality = 1
-      count = slow = fastWindows = 0
+      count = slow = fastFrames = 0
     }
     wasBusy = !!busy
     const velocity = Math.abs(position - previous) / Math.max(0.008, dt)
@@ -474,7 +525,7 @@ function run() {
     const s = motion(position)
     controls3D.update(s, dt)
     draw(s, innerWidth, innerHeight, clock, mouse, kick, controls3D, quality)
-    if (change || dirty) ui(s, flightStart !== null)
+    if (change || dirty) ui(s, flightStart !== null, heldAt !== null)
     if (!travel || Math.abs(travel.to - position) < 0.0005) {
       const name = slug(position)
       if (saved !== name || old < 0) save(position)

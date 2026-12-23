@@ -1534,6 +1534,7 @@ header.dark .mark:hover {
 body:not(.flat) {
   height: 1994vh;
   height: 1994svh;
+  height: calc(var(--scroll-span, 1894svh) + 100dvh);
 }
 nav {
   gap: clamp(15px, 2.15vw, 38px);
@@ -1838,5 +1839,87 @@ footer.river.hospital::before,
     #qapp h2 {
       font-size: 6.15vh;
     }
+  }
+}
+
+/* Keep one tour control in view. The intro ticket starts the flight, then
+   the footer switches between pause and resume until the visitor scrolls. */
+#intro .step-icon,
+#intro .skip .play-icon,
+.still #intro .play-icon,
+#cue .play-icon,
+#cue .pause-icon,
+#cue.guiding .step-icon {
+  display: none;
+}
+#intro .skip .step-icon,
+.still #intro .step-icon,
+#cue.guiding.held .play-icon,
+#cue.guiding:not(.held) .pause-icon {
+  display: inline;
+}
+#cue.guiding .circle svg {
+  transform: none;
+}
+#cue.guiding .circle {
+  color: var(--paper);
+  background: var(--ink);
+}
+#intro .primary b {
+  line-height: 0;
+}
+
+/* In-app browsers can change height repeatedly during one swipe. Keep the
+   title, stamp and navigation in the same arrangement across those changes. */
+@media (max-aspect-ratio: 9/10) and (max-width: 600px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  main {
+    --header-y: max(env(safe-area-inset-top), clamp(5px, 5svh - 23px, 20px));
+  }
+  header {
+    top: var(--header-y);
+  }
+  main section:not(#detail),
+  #intro {
+    top: calc(var(--header-y) + clamp(54px, 7.2svh, 64px));
+    width: calc(100% - 2 * var(--pad));
+  }
+  #intro h1 {
+    font-size: min(12.5vw, 6.3svh);
+    margin-block: 0.22em;
+  }
+  #intro h1 br {
+    display: block;
+  }
+  #intro h1 em {
+    margin-left: 0;
+  }
+  #intro .post {
+    display: inline-block;
+  }
+  main section:not(#detail) p {
+    line-height: clamp(1.26em, 2.6svh, 1.42em);
+  }
+  #power .repo {
+    background: #f0f6f1ed;
+    border-radius: 3px;
+    box-shadow: 0 0 0 4px #f0f6f1ed;
+    min-height: 30px;
+  }
+  footer {
+    bottom: calc(env(safe-area-inset-bottom) + clamp(33px, 4.5svh, 42px));
+  }
+  #cue, #still {
+    min-height: 44px;
+  }
+  #cue {
+    white-space: nowrap;
+    gap: 7px;
+  }
+  #track {
+    height: 34px;
   }
 }
