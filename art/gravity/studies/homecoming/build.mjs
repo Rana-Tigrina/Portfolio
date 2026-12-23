@@ -23,6 +23,7 @@ const template = read('layout.html')
   .replace('<!--ENGRAVINGS-->', () => read('../../engravings.html'))
 const bundle = result.outputFiles[0].text.replace(/[ \t]+$/gm, '')
 const startup = read('startup.css')
+const styles = () => read('../../style.css') + '\n' + read('interface.css')
 const poster = (size) => fs.readFileSync('gate-' + size + '.webp')
 const preview = (url) => startup.replace(/GATE_(wide|tall)/g, (_, size) => url(size))
 const html =
@@ -34,7 +35,7 @@ const html =
       fs.readFileSync('../../type/fraunces-latin-400-italic.woff2').toString('base64'),
     )
     .replace('FONTDATA', () => face)
-    .replace('/*STYLE*/', () => read('../../style.css'))
+    .replace('/*STYLE*/', styles)
     .replace('/*FIRST_FRAME*/', () => preview(size => 'data:image/webp;base64,' + poster(size).toString('base64')))
     .replace('/*BUNDLE*/', () => bundle) +
   '\n<!--\n' +
@@ -73,7 +74,7 @@ export function publish() {
     template
       .replace('<style>', hints.join('\n') + '\n<style>')
       .replace(/data:font\/woff2;base64,(FONTDATA|DISPLAYFACE|DISPLAYITALIC)/g, (_, id) => fonts[id])
-      .replace('/*STYLE*/', () => read('../../style.css'))
+      .replace('/*STYLE*/', styles)
       .replace('/*FIRST_FRAME*/', () => preview(size => asset('gate-' + size, 'webp', poster(size))))
       .replace('<script>/*BUNDLE*/</script>', '<script src="' + code + '"></script>') +
     html.slice(html.lastIndexOf('\n<!--\n'))

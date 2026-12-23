@@ -27,6 +27,9 @@ const cue = $('#cue'),
 const preference = matchMedia('(prefers-reduced-motion: reduce)')
 const muted = { matches: preference.matches }
 const still = $('#still')
+const main = $('main')
+const chapterLinks = [...document.querySelectorAll('#index [data-stop]')]
+const turnHint = $('[data-pin="gate"]')
 const index = $('#index'),
   header = $('header'),
   footer = $('footer')
@@ -57,7 +60,7 @@ const write = (el, value) => {
 }
 const announce = (msg) => write($('#announcement'), msg)
 const atEnd = (p) => p >= 0.983
-function ui(s, guided, held) {
+function ui(s, guided, held, seeking) {
   const p = s.tour
   sections.forEach((el, i) => {
     const f = s[el.id]
@@ -75,6 +78,9 @@ function ui(s, guided, held) {
     briefs[1].hidden = s.brief < 0.5
   }
   const dark = s.patch > 0.59 || (s.p > 0.111 && s.p < 0.368) || (s.p > 0.566 && s.dawn < 0.5)
+  // Use the same chapter weights as the camera so reversing a swipe
+  // brings the interface back at exactly the same point in the scene.
+  main.classList.toggle('transit', !muted.matches && !held && !seeking && s.center > 0.60)
   header.classList.toggle('dark', dark)
   header.classList.toggle('crossing', s.center > 0.3)
   footer.classList.toggle('crossing', s.center > 0.3)
@@ -93,20 +99,20 @@ function ui(s, guided, held) {
     else if (el !== active && el.hasAttribute('aria-current')) el.removeAttribute('aria-current')
   }
   const currentLabel = nearest(p) === releaseStop ? 'Pulse' : labels[current]
-  if ($('#chapters span').textContent !== currentLabel) {
-    write($('#chapters span'), currentLabel)
-    $('#chapters').setAttribute('aria-label', currentLabel + ' · Chapters')
-  }
+  const opening = !guided && p < 0.01
+  cue.classList.toggle('opening', opening)
+  footer.classList.toggle('opening', opening)
   const next = nextStop(p, true)
   const hint = next === releaseStop ? 'Pulse' : labels[chapterOf(next)]
   write(
     $('#hint'),
     guided ? (held ? 'Resume tour' : 'Pause tour')
-      : atEnd(p) ? 'Get in touch' : p < 0.01 ? 'Scroll to explore' : 'Next · ' + hint,
+      : atEnd(p) ? 'Get in touch' : opening ? 'Explore Uncia Technologies' : 'Next · ' + hint,
   )
   if (!sections[0].hidden) {
     const intro = $('#intro button')
     intro.classList.toggle('skip', guided)
+    intro.classList.toggle('quiet', held)
     const label = muted.matches ? 'Explore my work ' : guided ? 'Skip intro ' : 'Play tour '
     if (intro.firstChild.nodeValue !== label) intro.firstChild.nodeValue = label
   }
@@ -125,6 +131,7 @@ function fallback() {
   document.body.classList.remove('paused')
   if (!index.open) index.show()
   index.classList.remove('directory')
+  write($('#sheet-title span'), 'Quick View')
   index.scrollTop = 0
   for (const e of index.querySelectorAll('button')) e.disabled = true
 }
@@ -245,6 +252,12 @@ function run() {
     paused = true
     document.body.classList.add('paused')
     index.classList.toggle('directory', chapters)
+    write($('#sheet-title span'), chapters ? 'Chapters' : 'Quick View')
+    const current = chapterOf(position)
+    for (const el of chapterLinks) {
+      if (Number(el.dataset.stop) === current) el.setAttribute('aria-current', 'step')
+      else el.removeAttribute('aria-current')
+    }
     index.showModal()
     index.scrollTop = 0
     $('#close').focus({ preventScroll: true })
@@ -262,6 +275,19 @@ function run() {
   index.addEventListener('click', (e) => {
     if (e.target === index) index.close()
   })
+  function showEntry(key, focus = false) {
+    const entry = index.querySelector(`[data-overview="${key}"]`)
+    if (!entry) return
+    const top = entry.offsetTop - index.querySelector('.sheetbar').offsetHeight - 12
+    if (focus) {
+      entry.tabIndex = -1
+      entry.focus({ preventScroll: true })
+    }
+    index.scrollTo({ top, behavior: focus && !muted.matches ? 'smooth' : 'instant' })
+  }
+  for (const link of index.querySelectorAll('[data-jump]')) {
+    link.onclick = () => showEntry(link.dataset.jump, true)
+  }
   $('#overview').onclick = () => openIndex()
   $('#chapters').onclick = () => openIndex(true)
 
@@ -298,22 +324,42 @@ function run() {
     }, 440)
   }
   addEventListener('scroll', settle, { passive: true })
+  // Reveal controls on intent, without making a moving finger interrupt
+  // every fade. A tap during a guided crossing reveals Pause, a swipe exits.
+  let hideTimer
+  function reveal() {
+    if (!main.classList.contains('transit')) return
+    main.classList.add('awake')
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => main.classList.remove('awake'), 1500)
+  }
+  addEventListener('keydown', reveal)
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) reveal()
+  })
   for (const name of ['wheel', 'touchstart', 'pointerdown'])
     addEventListener(
       name,
       (e) => {
         if (paused) return
-        // The controls decide whether to pause, resume or skip on click.
-        if (flightStart !== null && name !== 'wheel' && e.target.closest('#cue, #intro button')) return
+        if (name === 'pointerdown') reveal()
+        if (flightStart !== null && name !== 'wheel') {
+          if (main.classList.contains('transit') && e.target.id === 'view') return
+          // The controls decide whether to pause, resume or skip on click.
+          if (e.target.closest('#cue, #intro button')) return
+        }
         stop()
         if (name === 'touchstart') touching = true
         if (name === 'wheel' || !e.target.closest('#track')) manual = false
       },
       { passive: true },
     )
-  // A pointer cancellation on the tour controls means the tap became a pan.
+  // A pointer cancellation means the tap became a native pan.
   addEventListener('pointercancel', (e) => {
-    if (flightStart !== null && e.target.closest('#cue, #intro button')) stop()
+    if (flightStart !== null && e.target.closest('#cue, #intro button, #view')) {
+      stop()
+      touching = e.pointerType === 'touch'
+    }
   }, { passive: true })
   for (const name of ['touchend', 'touchcancel'])
     addEventListener(
@@ -358,6 +404,7 @@ function run() {
         jump(0, true)
         leg = 0
         flightStart = performance.now()
+        turnHint.classList.add('turned')
         manual = false
       } else go(stops[el.dataset.stop], el.closest('section') !== null)
       if (!el.closest('header')) $('.mark').focus({ preventScroll: true })
@@ -408,7 +455,6 @@ function run() {
     $('#delhi button').textContent = muted.matches ? 'Back to start' : 'Fly again ↻'
     still.setAttribute('aria-pressed', String(muted.matches))
     still.title = muted.matches ? 'Resume scene motion' : 'Freeze scene motion'
-    write(still, muted.matches ? 'Motion off' : 'Motion on')
     document.body.classList.toggle('still', muted.matches)
   }
   function setMotion(reduced) {
@@ -432,8 +478,7 @@ function run() {
     const section = name === 'depth' ? 'skills' : name
     if (['skills', 'contact', 'resume', 'overview'].includes(section)) {
       openIndex()
-      const heading = index.querySelector(`[data-overview="${section}"]`)
-      if (heading) index.scrollTop = heading.offsetTop - index.querySelector('.sheetbar').offsetHeight - 12
+      showEntry(section)
     }
   }
   addEventListener('hashchange', chapter)
@@ -538,7 +583,7 @@ function run() {
       const guided = flightStart !== null
       const showTrack = guided || manual
       if (rail.hidden === showTrack) rail.hidden = !showTrack
-      ui(s, guided, heldAt !== null)
+      ui(s, guided, heldAt !== null, manual)
     }
     if (!travel || Math.abs(travel.to - position) < 0.0005) {
       const name = slug(position)

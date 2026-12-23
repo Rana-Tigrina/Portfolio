@@ -78,24 +78,23 @@
   <header>
     <button class="mark" data-stop="0" aria-label="Munawwar Malook, return to India Gate"><!--KITE--></button>
     <nav aria-label="Chapters">
-      <button aria-label="India Gate · Chapters" id="chapters" aria-haspopup="dialog"><span>India Gate</span><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path d="M5 8l7 7 7-7"/></svg></button>
+      <button id="chapters" aria-haspopup="dialog" aria-controls="index"><span>Chapters</span><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path d="M5 8l7 7 7-7"/></svg></button>
       <button data-stop="0" aria-current="step"><svg aria-hidden="true" class="etch"><use href="#arch"/></svg>Home</button>
       <button data-stop="1"><svg aria-hidden="true" class="etch"><use href="#train"/></svg>Experience</button>
       <button data-stop="4"><svg aria-hidden="true" class="etch"><use href="#dial"/></svg>Projects</button>
       <button data-stop="8"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Publications</button>
       <button data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>Education</button>
     </nav>
-    <div class="tools"><button id="overview" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Overview</button><a class="contact" href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg>Contact</a></div>
+    <div class="tools"><button id="overview" aria-controls="index" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Quick View</button><a class="contact" href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg>Contact</a></div>
   </header>
   <section id="intro">
-    <div class="micro">AI engineer <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Delhi, India</div>
     <h1>Munawwar <br><em>Malook</em><svg aria-hidden="true" class="post" viewBox="0 0 148 112">
   <defs>
     <path id="postal-north" d="M17 56a39 39 0 0 1 78 0"/>
     <path id="postal-south" d="M10 56a46 46 0 0 0 92 0"/>
     <path id="cancel" d="M84 53c17-12 22 6 40-2l19-6"/>
   </defs>
-  <g fill="none" stroke="currentColor">
+  <g id="seal"><g fill="none" stroke="currentColor">
     <circle cx="56" cy="56" r="52" stroke-width="1.8"/><circle cx="56" cy="56" r="49" stroke-dasharray="1.5 2.5" stroke-width="1.7"/>
     <circle cx="56" cy="56" r="34" stroke-width="1.5"/>
     <use href="#arch" x="28" y="29" width="56" height="56" stroke-width="1.4"/>
@@ -105,9 +104,10 @@
     <text><textPath href="#postal-north" startOffset="50%">NEW DELHI</textPath></text>
     <text><textPath href="#postal-south" startOffset="50%">INDIA</textPath></text>
     <use href="#flower" x="10" y="51" width="9" height="9"/>
-  </g></svg></h1>
-    <p>I build <strong>multi-agent systems</strong> and <strong>RAG pipelines</strong> with Python and LangGraph. My work spans clinical NLP, U.S. healthcare claims and enterprise automation.</p>
-    <button class="primary" data-stop="1">Play tour <b><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><use class="step-icon" href="#next"/></svg></b></button>
+  </g></g></svg></h1>
+    <div class="identity"><strong>AI Engineer</strong><svg aria-hidden="true" class="etch"><use href="#flower"/></svg>IIT Madras</div>
+    <p>I build <strong>multi-agent systems</strong> and <strong>RAG pipelines</strong> with Python and LangGraph for clinical NLP, U.S. healthcare claims and enterprise automation.</p>
+    <button class="primary" data-stop="1">Play tour <span class="runtime">· 45s</span><b><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><use class="step-icon" href="#next"/></svg></b></button>
     <a class="repo" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
     <a class="repo" href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a>
   </section>
@@ -226,10 +226,9 @@
     <button data-pin="search" aria-label="Check the source"><span>+</span></button>
   </div>
   <div id="announcement" role="status" class="sr-only"></div>
-  <footer>
-    <button id="cue"><span class="circle"><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><use class="step-icon" href="#next"/><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><path class="pause-icon" d="M8 5V19M16 5V19" stroke-width="4"/></svg></span><span id="hint">Scroll to explore</span></button>
+  <footer class="opening">
+    <button id="cue" class="opening"><span class="circle"><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><use class="step-icon" href="#next"/><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><path class="pause-icon" d="M8 5V19M16 5V19" stroke-width="4"/></svg></span><span id="hint">Scroll to explore</span></button>
     <div class="timeline" role="group" aria-label="Scene controls">
-      <button id="still" aria-label="Reduce motion" aria-pressed="false">Motion on</button>
       <div id="track" hidden><span class="ticks" aria-hidden="true"></span><input type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub through the 3D portfolio"></div>
     </div>
   </footer>
@@ -267,22 +266,44 @@
     }, { once: true })
   })()
 </script>
-<dialog aria-label="Portfolio overview" id="index" open>
+<dialog aria-labelledby="sheet-title" id="index" open>
   <div class="sheet">
-    <div class="sheetbar"><div class="micro">Portfolio <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Delhi, India</div><button disabled id="close">Close &nbsp; ×</button></div>
-    <h2>Munawwar <em>Malook</em></h2>
-    <p>AI engineer in Delhi and IIT Madras graduate. I build LLM applications for healthcare and enterprise automation, from clinical chatbots to multi-agent claims review.</p>
-    <p data-overview="skills"><strong>Core skills</strong> · Python, FastAPI, LangGraph, retrieval-augmented generation (RAG), clinical NLP, vector search and Docker</p>
-    <div class="links"><a class="primary" href="Munawwar-Malook.pdf" download>Résumé ↓</a><a href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a><a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a></div>
-    <button disabled data-stop="0" class="return">Explore in 3D · India Gate ↗</button>
-    <h3>Experience</h3>
+    <div class="sheetbar">
+      <div class="micro" id="sheet-title"><svg aria-hidden="true" class="etch"><use href="#book"/></svg><span>Quick View</span></div>
+      <button disabled id="close">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <button disabled id="still" aria-pressed="false">Reduce motion <span aria-hidden="true"></span></button>
+    <div class="profile">
+      <div class="profile-title">
+        <div>
+          <h2>Munawwar <em>Malook</em></h2>
+          <p>AI Engineer · IIT Madras · Delhi, India</p>
+        </div>
+        <svg class="post" aria-hidden="true" viewBox="0 0 148 112"><use href="#seal"/></svg>
+      </div>
+      <div class="links" data-overview="contact">
+        <a class="primary" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
+        <a href="mailto:munawwar9022@gmail.com" aria-label="Email Munawwar Malook">Email ↗</a>
+        <a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="results" role="group" aria-label="Career highlights">
+        <button disabled data-jump="symptoms"><strong>91%</strong>Symptom identification accuracy</button>
+        <button disabled data-jump="notes"><strong>65%</strong>Less time on therapy notes</button>
+        <button disabled data-jump="research"><strong>2</strong>Research publications</button>
+        <button disabled data-jump="roles"><strong>3</strong>AI engineering roles</button>
+      </div>
+      <p data-overview="skills"><strong>Core skills</strong> Python, FastAPI, LangGraph, retrieval-augmented generation (RAG), clinical NLP, vector search and Docker</p>
+    </div>
+    <button disabled data-stop="0" class="return"><svg class="etch" aria-hidden="true"><use href="#arch"/></svg>India Gate</button>
+    <h3 data-overview="roles">Experience</h3>
     <article><button disabled data-stop="1"><svg aria-hidden="true" class="etch"><use href="#train"/></svg>Uncia Technologies</button><small>AI Developer · Nov 2026 – Present</small><p>I’m building Pulse, an internal AI platform connecting Zoho, Teams and SharePoint. I built contract extraction with source citations for human review. Pulse automates onboarding, cost sheet calculations and sales handoffs. Its chatbot helps the go-live team check commitments across meetings and messages.</p></article>
-    <article><button disabled data-stop="2"><svg aria-hidden="true" class="etch"><use href="#mic"/></svg>Jan Elaaj</button><small>AI Engineer · Dec 2024 – Jul 2025</small><p>I built a mental health chatbot for diagnostic support. BioClinicalBERT achieved <strong>91% accuracy</strong> on symptom identification. I used Pinecone for cross-session retrieval so Gemini could ask targeted follow-up questions.</p></article>
+    <article data-overview="symptoms"><button disabled data-stop="2"><svg aria-hidden="true" class="etch"><use href="#mic"/></svg>Jan Elaaj</button><small>AI Engineer · Dec 2024 – Jul 2025</small><p>I built a mental health chatbot for diagnostic support. BioClinicalBERT achieved <strong>91% accuracy</strong> on symptom identification. I used Pinecone for cross-session retrieval so Gemini could ask targeted follow-up questions.</p></article>
     <article><button disabled data-stop="3"><svg aria-hidden="true" class="etch"><use href="#cable"/></svg>Qapp.ai</button><small>AI Engineer Intern · Jun – Sep 2024</small><p>I built a low-code LLM orchestration platform for AI agents and RAG workflows, reducing development time by an estimated <strong>90%</strong>. I also built video interview APIs and a deployment console for Llama and Mistral.</p></article>
     <h3>Selected projects</h3>
     <article><button disabled data-stop="4"><svg aria-hidden="true" class="etch"><use href="#dial"/></svg>UrjaLens</button><a href="https://github.com/Rana-Tigrina/UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs" target="_blank" rel="noopener">GitHub ↗</a><p>I built an industrial bill auditor for Delhi MSMEs. Docling OCR extracts readings, Python recalculates 4 charges and a LangGraph RAG pipeline retrieves tariff rules from ChromaDB. It flagged a <strong>₹750 discrepancy</strong> on a synthetic bill.</p></article>
     <article><button disabled data-stop="5"><svg aria-hidden="true" class="etch"><use href="#file"/></svg>Claimline</button><a href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor" target="_blank" rel="noopener">GitHub ↗</a><p>I orchestrated 5 LangGraph agents to check draft U.S. medical claims against payer contracts. A simplified $15 rule priced <strong>956 of 1,000</strong> public Texas billing lines and held 44 for review. <a href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor/blob/master/data/agent_validation/README.md" target="_blank" rel="noopener">Evaluation report ↗</a></p></article>
-    <article><button disabled data-stop="6"><svg aria-hidden="true" class="etch"><use href="#notes"/></svg>AI Scribe</button><a href="https://github.com/Rana-Tigrina/AI-Therpy-Notes-Maker" target="_blank" rel="noopener">GitHub ↗</a><p>I built a Flask application that transcribes therapy sessions with CrisperWhisper or Gemini and generates SOAP notes with Gemma. Transcript verification precedes clinician review. Documentation time fell by <strong>65%</strong>.</p></article>
+    <article data-overview="notes"><button disabled data-stop="6"><svg aria-hidden="true" class="etch"><use href="#notes"/></svg>AI Scribe</button><a href="https://github.com/Rana-Tigrina/AI-Therpy-Notes-Maker" target="_blank" rel="noopener">GitHub ↗</a><p>I built a Flask application that transcribes therapy sessions with CrisperWhisper or Gemini and generates SOAP notes with Gemma. Transcript verification precedes clinician review. Documentation time fell by <strong>65%</strong>.</p></article>
     <article><button disabled data-stop="7"><svg aria-hidden="true" class="etch"><use href="#scope"/></svg>Research Assistant</button><small>LangGraph · MCP</small><p>I built a four-agent LangGraph workflow with Model Context Protocol (MCP) tools for search and retrieval. A critic checks each citation against the source and routes unsupported claims back to the planner for a new search.</p></article>
     <h3 data-overview="research">Research</h3>
     <article><button disabled data-stop="8"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Published work</button><small>2 publications</small></article>
@@ -290,8 +311,9 @@
     <article><a href="https://doi.org/10.1201/9781003731689-3" target="_blank" rel="noopener">Beyond Words: Multimodal Approach to Teletherapy Using Eye Gaze and Facial Expressions ↗</a><small>CRC Press · Book chapter</small></article>
     <h3 data-overview="education">Education</h3>
     <article><button disabled data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>IIT Madras</button><small>B.S. in Data Science and Applications · 2025</small></article>
+    <h3 class="ending">Contact</h3>
     <article><button disabled data-stop="10"><svg aria-hidden="true" class="etch"><use href="#arch"/></svg>Back in Delhi</button></article>
-    <a class="primary" href="mailto:munawwar9022@gmail.com">Contact me ↗</a>
+    <a class="primary" href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a>
   </div>
 </dialog>
 

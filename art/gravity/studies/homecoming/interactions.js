@@ -352,6 +352,7 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
   for (const e of document.querySelectorAll('[data-demo]')) e.onclick = () => show(e.dataset.demo, e)
   function activate(key, el) {
     if (key === 'gate') {
+      pins.gate.classList.add('turned')
       turn += Math.PI / 2
       invalidate()
       return
@@ -385,8 +386,10 @@ export function interactions({ jump, launch, stop, announce, invalidate, reduced
       dy = e.clientY - drag.y
     if (Math.hypot(dx, dy) < 4 && !suppressClick) return
     suppressClick = true
-    if (drag.kind === 'gate') turn = drag.turn + (dx * 7) / innerWidth
-    else {
+    if (drag.kind === 'gate') {
+      if (Math.abs(dx) > 6) pins.gate.classList.add('turned')
+      turn = drag.turn + (dx * 7) / innerWidth
+    } else {
       state.dragging = { x: (e.clientX / innerWidth) * 2 - 1, y: 1 - (e.clientY / innerHeight) * 2 }
       pins.socket.classList.toggle('target', nearSocket(e))
     }

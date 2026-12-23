@@ -66,7 +66,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MiA1NiIgZmlsbD0ibm9uZSIgYXJpYS1oaWRkZW49InRydWUiPgogIDxwYXRoIGZpbGw9IiMwODdjN2MiIGQ9Ik02IDE1IDM5IDMgNTUgMzIgMjQgNDJaIi8+CiAgPHBhdGggZmlsbD0iI2FkMWQ1NyIgZD0iTTM5IDMgMjQgNDIgNiAxNVoiLz4KICA8cGF0aCBmaWxsPSIjZjJmNmVlIiBkPSJNNiAxNVEyNCA3IDM0IDE2TDI0IDQyWiIvPgogIDxnIHN0cm9rZT0iIzEwMmQ0MyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNiAxNSAzOSAzIDU1IDMyIDI0IDQyWk0zOSAzIDI0IDQyTTYgMTVRMzYgNCA1NSAzMiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxwYXRoIGQ9Ik0yNCA0MlExOSA1NCA5IDQ3QzIgNDEgMTMgMzcgMTYgNDZxMyA5IDE1IDdNNDAgMjhsNyAzTTIyIDIwbDMtNiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8L2c+CiAgPHBhdGggZD0iTTE5IDM3IDI0IDQyIDMwIDQwIDI4IDQ4IDIyIDQ0IDE1IDQ0WiIgZmlsbD0iI2I0MjE1NiIvPgo8L3N2Zz4K">
-<link rel="preload" href="/gravity/assets/homecoming-9d09a3cbee6e2150.js" as="script" fetchpriority="high">
+<link rel="preload" href="/gravity/assets/homecoming-bf234988a4b0a9c5.js" as="script" fetchpriority="high">
 <link rel="preload" href="/gravity/assets/tight-77fefe8ca19b9f69.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/assets/fraunces-e558f39453a9c611.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/assets/italic-ed2efc3595c8a2a1.woff2" as="font" type="font/woff2" crossorigin>
@@ -2007,6 +2007,249 @@ footer.river.hospital::before,
   }
 }
 
+/* Keep focus and touch scrolling on the page, never inside the fixed
+   scene. Its header and footer gradients extend past the viewport. */
+main { overflow: clip }
+
+/* India Gate and the tour controls */
+#chapters {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#chapters svg { width: 16px; height: 16px }
+@media (min-width: 951px) {
+  nav { gap: clamp(15px, 1.65vw, 34px) }
+  nav [data-stop="0"] { display: none }
+  #chapters { border-right: 1px solid #75848e75; padding-right: 1.5vw }
+}
+@media (min-width: 951px) and (max-width: 1200px) {
+  nav [data-stop] .etch { display: none }
+  nav button[aria-current]:before { left: 0 }
+}
+#intro h1 { margin-top: 0; margin-bottom: .16em }
+.identity {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-size: clamp(19px, min(1.95vw,3.4vh),32px);
+  letter-spacing: -.025em;
+  margin-bottom: .6em;
+}
+.identity strong { font-weight: 660 }
+.identity svg { color: var(--accent); width: .8em; height: .8em }
+#intro .primary { white-space: nowrap; vertical-align: middle }
+#intro .repo { vertical-align: middle; margin-top: clamp(21px,3.84vh,43px) }
+.runtime { margin-left: -.65em; opacity: .87; font-weight: 470 }
+.still .runtime, .skip .runtime { display: none }
+#intro .skip {
+  background: transparent;
+  color: var(--ink);
+  mask: none;
+  border: 1px solid #102d4055;
+}
+#intro .skip b { border-color: #102d4055 }
+#intro .quiet { display: none }
+#intro .quiet + .repo { margin-left: 0 }
+#spots [data-pin="gate"] { transition: opacity .45s ease }
+#spots [data-pin="gate"].turned:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+footer.opening { justify-content: center }
+#cue.opening { min-width: 44px; justify-content: center }
+#cue.opening #hint { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+#cue.opening .circle { border-color: #102d4055; background: #f0f6f182 }
+#cue.opening:hover .circle { color: var(--accent); border-color: currentColor }
+@keyframes drift {
+  0%, 60%, 100% { translate: 0 -2px }
+  30% { translate: 0 3px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.still) #cue.opening svg { animation: drift 2.7s ease-in-out infinite }
+  body:not(.still) :is(header,footer) { transition: opacity .26s ease, translate .32s ease }
+  body:not(.still) dialog:modal { animation: unfold .26s ease-out }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(12px) }
+}
+.transit:not(.awake):not(:has(:focus-visible)) :is(header,footer) {
+  opacity: 0;
+  translate: 0 -6px;
+}
+.transit:not(.awake):not(:has(:focus-visible)) footer { translate: 0 6px }
+.transit:not(.awake):not(:has(:focus-visible)) :is(header,footer) * { pointer-events: none }
+@media (max-aspect-ratio: 9/10) {
+  .identity { font-size: clamp(16px, min(4.8vw, 2.55svh), 24px); margin-bottom: .45em }
+  #intro .primary, #intro .repo { margin-top: clamp(9px,1.8svh,18px) }
+  #intro .primary { gap: 10px; padding-inline: 14px }
+  #intro .repo { margin-left: 10px }
+  .runtime { margin-left: -6px }
+}
+@media (max-width: 380px) {
+  #intro .primary { padding-inline: 10px; font-size: 13px }
+  #intro .repo { font-size: 13px; margin-left: 7px }
+  #intro .primary b { padding-left: 8px }
+}
+@media (max-width: 350px) {
+  #intro .repo { font-size: 12px; margin-left: 6px }
+  nav { margin-right: 14px }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  #intro h1 { font-size: min(7.9vw,11.8vh) }
+  .identity { font-size: 16px; margin-bottom: 5px }
+  #intro .repo, #intro .primary { font-size: 13px; margin-top: 9px }
+  #intro .primary { padding-inline: 12px }
+  #intro .repo { margin-left: 9px }
+}
+
+/* Quick View and the chapter directory share one accessible, printable sheet. */
+#index {
+  --paper: #f9f8f0;
+  --rule: 1px solid #102d4030;
+  width: min(830px, 94vw);
+  background: var(--paper);
+  box-shadow: 0 28px 100px #0c1e3450;
+}
+#index::backdrop { background: #031c2dc2 }
+.sheet { padding-inline: clamp(18px, 4vw, 48px) }
+.sheetbar {
+  padding-block: 7px;
+  margin-bottom: 26px;
+  border-bottom: var(--rule);
+  z-index: 3;
+}
+#sheet-title { font-size: 12px; letter-spacing: .13em }
+#sheet-title svg { height: 20px; width: 20px }
+#close { gap: 9px; font-size: 14px; font-weight: 580 }
+#close span { font-size: 24px; font-weight: 400 }
+#close:hover { color: var(--accent) }
+.profile-title { display: flex; align-items: center; justify-content: space-between }
+.profile-title h2 { font-size: clamp(32px,5.65vw,61px); margin: 0 0 6px }
+.profile-title h2 em { margin-left: .045em }
+.profile-title p { font-size: clamp(14px,1.8vw,18px); font-weight: 580 }
+.profile-title .post { display: block; width: 14%; height: auto; margin: 0 1% 0 0 }
+.profile .links { margin: 14px 0 20px; font-size: 15px; gap: 0 clamp(12px, 3vw, 30px) }
+.profile .links a { font-weight: 570 }
+.profile .links .primary { padding: 8px 18px; min-height: 41px }
+.results {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border-block: var(--rule);
+  padding: 18px 0;
+}
+.results button {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 540;
+  text-wrap: balance;
+  padding: 0 14px;
+}
+.results button + button { border-left: var(--rule) }
+.results button:first-child { padding-left: 0 }
+.results strong {
+  color: var(--accent);
+  font: 400 44px/1 Fraunces,Georgia,serif;
+  letter-spacing: -.065em;
+}
+.results button:not(:disabled)::after {
+  content: '↘';
+  position: absolute;
+  right: 14px;
+  top: 1px;
+  color: var(--accent);
+  font-size: 16px;
+  transition: translate .2s;
+}
+.results button:hover::after { translate: 2px 3px }
+.results button:not(:disabled):hover { color: var(--accent) }
+.results button:disabled { cursor: default }
+.profile [data-overview="skills"] { max-width: none; margin: 19px 0 0; font-size: 15px }
+.profile [data-overview="skills"] strong { margin-right: 10px }
+.sheet h3 { margin: 1em 0 .32em; font-size: 30px }
+.sheet article { border-top: var(--rule); padding: 8px 0 17px; gap: 2px 12px }
+.sheet article p { max-width: none; font-size: 16px; line-height: 1.47 }
+.sheet article p strong, .sheet article p a { color: var(--accent) }
+.sheet article p a { white-space: normal }
+.sheet article > a:first-child { line-height: 1.35; padding-block: 9px }
+.sheet article button:not(:disabled)::after { content: ' ↗' }
+.sheet [data-overview]:focus { outline: none }
+.sheet [data-overview]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+#index:not(.directory) .return, #index:not(.directory) #still,
+.directory .profile, .directory .sheet > a, .flat .ending + article { display: none }
+#index.directory { width: min(480px,94vw) }
+.directory .sheet { padding: 0 24px 22px }
+.directory .sheetbar { margin-bottom: 0 }
+.directory #still {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  font-size: 15px;
+  border-bottom: var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+#still span { width: 37px; padding: 3px; border-radius: 20px; background: #5e7179 }
+#still span::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  transition: translate .2s;
+}
+#still[aria-pressed="true"] span { background: var(--accent) }
+#still[aria-pressed="true"] span::before { translate: 15px 0 }
+.directory .return, .directory article button {
+  width: 100%;
+  text-decoration: none;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 560;
+}
+.directory article { padding: 0 }
+.directory h3 { font-size: 22px; margin: 16px 0 8px }
+.directory button .etch { display: block; margin-right: 11px; color: var(--accent) }
+.directory .sheet article button .etch { display: block }
+.directory [data-stop][aria-current] { color: var(--accent) }
+.directory [data-stop]::after, .directory article button:not(:disabled)::after { content: '→'; margin-left: auto }
+.directory [data-stop][aria-current]::after { content: 'Here'; font-size: 12px; font-weight: 560 }
+@media (max-width: 650px) {
+  #index { width: min(100%, 520px); max-width: 100%; max-height: 96dvh; border-radius: 15px 15px 0 0; margin: auto auto 0 }
+  #index:not(:modal) { margin: auto; max-height: none }
+  .sheet { padding: 0 5vw calc(30px + env(safe-area-inset-bottom)) }
+  .sheetbar { margin-bottom: 18px; padding-block: 4px }
+  .profile-title h2 { font-size: min(8.45vw, 44px) }
+  .profile-title h2 em { margin-left: .045em }
+.profile-title p { font-size: clamp(13px,3.6vw,16px) }
+  .profile-title .post { width: 15% }
+  .profile .links { margin: 10px 0 14px; gap: 0; justify-content: space-between; font-size: clamp(12px,3.55vw,15px) }
+  .profile .links .primary { padding: 8px 12px; min-height: 38px; font-size: inherit }
+  .results { grid-template-columns: 1fr 1fr; padding: 0 }
+  .results button { padding: 12px 6px 12px 14px; gap: 4px; font-size: 13px }
+  .results button:nth-child(odd) { padding-left: 0; border-left: none }
+  .results button:nth-child(n+3) { border-top: var(--rule) }
+  .results button:not(:disabled)::after { top: 12px; right: 9px }
+  .results strong { font-size: 34px }
+  .profile [data-overview="skills"] { margin-top: 14px; font-size: 14px }
+  .sheet h3 { font-size: 26px }
+  .sheet article { gap: 3px 0 }
+  .sheet article p { font-size: 15px; margin-top: 6px }
+  .sheet article > a:first-child { font-size: 16px }
+  .sheet small { font-size: 13px }
+  .directory .sheet { padding-inline: 5vw }
+  .directory h3 { font-size: 21px }
+  #index.directory { width: 100% }
+}
+
 /* The profile and links stay in place as the renderer replaces the still. */
 .starting:not(.paused) #index,
 .starting #spots,
@@ -2125,24 +2368,23 @@ footer.river.hospital::before,
 </svg>
 </button>
     <nav aria-label="Chapters">
-      <button aria-label="India Gate · Chapters" id="chapters" aria-haspopup="dialog"><span>India Gate</span><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path d="M5 8l7 7 7-7"/></svg></button>
+      <button id="chapters" aria-haspopup="dialog" aria-controls="index"><span>Chapters</span><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path d="M5 8l7 7 7-7"/></svg></button>
       <button data-stop="0" aria-current="step"><svg aria-hidden="true" class="etch"><use href="#arch"/></svg>Home</button>
       <button data-stop="1"><svg aria-hidden="true" class="etch"><use href="#train"/></svg>Experience</button>
       <button data-stop="4"><svg aria-hidden="true" class="etch"><use href="#dial"/></svg>Projects</button>
       <button data-stop="8"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Publications</button>
       <button data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>Education</button>
     </nav>
-    <div class="tools"><button id="overview" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Overview</button><a class="contact" href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg>Contact</a></div>
+    <div class="tools"><button id="overview" aria-controls="index" aria-haspopup="dialog"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Quick View</button><a class="contact" href="mailto:munawwar9022@gmail.com"><svg aria-hidden="true" class="etch"><use href="#letter"/></svg>Contact</a></div>
   </header>
   <section id="intro">
-    <div class="micro">AI engineer <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Delhi, India</div>
     <h1>Munawwar <br><em>Malook</em><svg aria-hidden="true" class="post" viewBox="0 0 148 112">
   <defs>
     <path id="postal-north" d="M17 56a39 39 0 0 1 78 0"/>
     <path id="postal-south" d="M10 56a46 46 0 0 0 92 0"/>
     <path id="cancel" d="M84 53c17-12 22 6 40-2l19-6"/>
   </defs>
-  <g fill="none" stroke="currentColor">
+  <g id="seal"><g fill="none" stroke="currentColor">
     <circle cx="56" cy="56" r="52" stroke-width="1.8"/><circle cx="56" cy="56" r="49" stroke-dasharray="1.5 2.5" stroke-width="1.7"/>
     <circle cx="56" cy="56" r="34" stroke-width="1.5"/>
     <use href="#arch" x="28" y="29" width="56" height="56" stroke-width="1.4"/>
@@ -2152,9 +2394,10 @@ footer.river.hospital::before,
     <text><textPath href="#postal-north" startOffset="50%">NEW DELHI</textPath></text>
     <text><textPath href="#postal-south" startOffset="50%">INDIA</textPath></text>
     <use href="#flower" x="10" y="51" width="9" height="9"/>
-  </g></svg></h1>
-    <p>I build <strong>multi-agent systems</strong> and <strong>RAG pipelines</strong> with Python and LangGraph. My work spans clinical NLP, U.S. healthcare claims and enterprise automation.</p>
-    <button class="primary" data-stop="1">Play tour <b><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><use class="step-icon" href="#next"/></svg></b></button>
+  </g></g></svg></h1>
+    <div class="identity"><strong>AI Engineer</strong><svg aria-hidden="true" class="etch"><use href="#flower"/></svg>IIT Madras</div>
+    <p>I build <strong>multi-agent systems</strong> and <strong>RAG pipelines</strong> with Python and LangGraph for clinical NLP, U.S. healthcare claims and enterprise automation.</p>
+    <button class="primary" data-stop="1">Play tour <span class="runtime">· 45s</span><b><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><use class="step-icon" href="#next"/></svg></b></button>
     <a class="repo" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
     <a class="repo" href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a>
   </section>
@@ -2273,10 +2516,9 @@ footer.river.hospital::before,
     <button data-pin="search" aria-label="Check the source"><span>+</span></button>
   </div>
   <div id="announcement" role="status" class="sr-only"></div>
-  <footer>
-    <button id="cue"><span class="circle"><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><use class="step-icon" href="#next"/><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><path class="pause-icon" d="M8 5V19M16 5V19" stroke-width="4"/></svg></span><span id="hint">Scroll to explore</span></button>
+  <footer class="opening">
+    <button id="cue" class="opening"><span class="circle"><svg aria-hidden="true" class="etch" viewBox="0 0 24 24"><use class="step-icon" href="#next"/><path class="play-icon" d="M6 4L20 12L6 20Z" fill="currentColor"/><path class="pause-icon" d="M8 5V19M16 5V19" stroke-width="4"/></svg></span><span id="hint">Scroll to explore</span></button>
     <div class="timeline" role="group" aria-label="Scene controls">
-      <button id="still" aria-label="Reduce motion" aria-pressed="false">Motion on</button>
       <div id="track" hidden><span class="ticks" aria-hidden="true"></span><input type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub through the 3D portfolio"></div>
     </div>
   </footer>
@@ -2314,22 +2556,44 @@ footer.river.hospital::before,
     }, { once: true })
   })()
 </script>
-<dialog aria-label="Portfolio overview" id="index" open>
+<dialog aria-labelledby="sheet-title" id="index" open>
   <div class="sheet">
-    <div class="sheetbar"><div class="micro">Portfolio <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> Delhi, India</div><button disabled id="close">Close &nbsp; ×</button></div>
-    <h2>Munawwar <em>Malook</em></h2>
-    <p>AI engineer in Delhi and IIT Madras graduate. I build LLM applications for healthcare and enterprise automation, from clinical chatbots to multi-agent claims review.</p>
-    <p data-overview="skills"><strong>Core skills</strong> · Python, FastAPI, LangGraph, retrieval-augmented generation (RAG), clinical NLP, vector search and Docker</p>
-    <div class="links"><a class="primary" href="Munawwar-Malook.pdf" download>Résumé ↓</a><a href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a><a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a></div>
-    <button disabled data-stop="0" class="return">Explore in 3D · India Gate ↗</button>
-    <h3>Experience</h3>
+    <div class="sheetbar">
+      <div class="micro" id="sheet-title"><svg aria-hidden="true" class="etch"><use href="#book"/></svg><span>Quick View</span></div>
+      <button disabled id="close">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <button disabled id="still" aria-pressed="false">Reduce motion <span aria-hidden="true"></span></button>
+    <div class="profile">
+      <div class="profile-title">
+        <div>
+          <h2>Munawwar <em>Malook</em></h2>
+          <p>AI Engineer · IIT Madras · Delhi, India</p>
+        </div>
+        <svg class="post" aria-hidden="true" viewBox="0 0 148 112"><use href="#seal"/></svg>
+      </div>
+      <div class="links" data-overview="contact">
+        <a class="primary" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
+        <a href="mailto:munawwar9022@gmail.com" aria-label="Email Munawwar Malook">Email ↗</a>
+        <a href="https://www.linkedin.com/in/md-munawwar-malook-6a310a434" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/Rana-Tigrina" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="results" role="group" aria-label="Career highlights">
+        <button disabled data-jump="symptoms"><strong>91%</strong>Symptom identification accuracy</button>
+        <button disabled data-jump="notes"><strong>65%</strong>Less time on therapy notes</button>
+        <button disabled data-jump="research"><strong>2</strong>Research publications</button>
+        <button disabled data-jump="roles"><strong>3</strong>AI engineering roles</button>
+      </div>
+      <p data-overview="skills"><strong>Core skills</strong> Python, FastAPI, LangGraph, retrieval-augmented generation (RAG), clinical NLP, vector search and Docker</p>
+    </div>
+    <button disabled data-stop="0" class="return"><svg class="etch" aria-hidden="true"><use href="#arch"/></svg>India Gate</button>
+    <h3 data-overview="roles">Experience</h3>
     <article><button disabled data-stop="1"><svg aria-hidden="true" class="etch"><use href="#train"/></svg>Uncia Technologies</button><small>AI Developer · Nov 2026 – Present</small><p>I’m building Pulse, an internal AI platform connecting Zoho, Teams and SharePoint. I built contract extraction with source citations for human review. Pulse automates onboarding, cost sheet calculations and sales handoffs. Its chatbot helps the go-live team check commitments across meetings and messages.</p></article>
-    <article><button disabled data-stop="2"><svg aria-hidden="true" class="etch"><use href="#mic"/></svg>Jan Elaaj</button><small>AI Engineer · Dec 2024 – Jul 2025</small><p>I built a mental health chatbot for diagnostic support. BioClinicalBERT achieved <strong>91% accuracy</strong> on symptom identification. I used Pinecone for cross-session retrieval so Gemini could ask targeted follow-up questions.</p></article>
+    <article data-overview="symptoms"><button disabled data-stop="2"><svg aria-hidden="true" class="etch"><use href="#mic"/></svg>Jan Elaaj</button><small>AI Engineer · Dec 2024 – Jul 2025</small><p>I built a mental health chatbot for diagnostic support. BioClinicalBERT achieved <strong>91% accuracy</strong> on symptom identification. I used Pinecone for cross-session retrieval so Gemini could ask targeted follow-up questions.</p></article>
     <article><button disabled data-stop="3"><svg aria-hidden="true" class="etch"><use href="#cable"/></svg>Qapp.ai</button><small>AI Engineer Intern · Jun – Sep 2024</small><p>I built a low-code LLM orchestration platform for AI agents and RAG workflows, reducing development time by an estimated <strong>90%</strong>. I also built video interview APIs and a deployment console for Llama and Mistral.</p></article>
     <h3>Selected projects</h3>
     <article><button disabled data-stop="4"><svg aria-hidden="true" class="etch"><use href="#dial"/></svg>UrjaLens</button><a href="https://github.com/Rana-Tigrina/UrjaLens-AI-Electricity-Bill-Auditor-for-Indian-MSMEs" target="_blank" rel="noopener">GitHub ↗</a><p>I built an industrial bill auditor for Delhi MSMEs. Docling OCR extracts readings, Python recalculates 4 charges and a LangGraph RAG pipeline retrieves tariff rules from ChromaDB. It flagged a <strong>₹750 discrepancy</strong> on a synthetic bill.</p></article>
     <article><button disabled data-stop="5"><svg aria-hidden="true" class="etch"><use href="#file"/></svg>Claimline</button><a href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor" target="_blank" rel="noopener">GitHub ↗</a><p>I orchestrated 5 LangGraph agents to check draft U.S. medical claims against payer contracts. A simplified $15 rule priced <strong>956 of 1,000</strong> public Texas billing lines and held 44 for review. <a href="https://github.com/Rana-Tigrina/AI-healthcare-claims-auditor/blob/master/data/agent_validation/README.md" target="_blank" rel="noopener">Evaluation report ↗</a></p></article>
-    <article><button disabled data-stop="6"><svg aria-hidden="true" class="etch"><use href="#notes"/></svg>AI Scribe</button><a href="https://github.com/Rana-Tigrina/AI-Therpy-Notes-Maker" target="_blank" rel="noopener">GitHub ↗</a><p>I built a Flask application that transcribes therapy sessions with CrisperWhisper or Gemini and generates SOAP notes with Gemma. Transcript verification precedes clinician review. Documentation time fell by <strong>65%</strong>.</p></article>
+    <article data-overview="notes"><button disabled data-stop="6"><svg aria-hidden="true" class="etch"><use href="#notes"/></svg>AI Scribe</button><a href="https://github.com/Rana-Tigrina/AI-Therpy-Notes-Maker" target="_blank" rel="noopener">GitHub ↗</a><p>I built a Flask application that transcribes therapy sessions with CrisperWhisper or Gemini and generates SOAP notes with Gemma. Transcript verification precedes clinician review. Documentation time fell by <strong>65%</strong>.</p></article>
     <article><button disabled data-stop="7"><svg aria-hidden="true" class="etch"><use href="#scope"/></svg>Research Assistant</button><small>LangGraph · MCP</small><p>I built a four-agent LangGraph workflow with Model Context Protocol (MCP) tools for search and retrieval. A critic checks each citation against the source and routes unsupported claims back to the planner for a new search.</p></article>
     <h3 data-overview="research">Research</h3>
     <article><button disabled data-stop="8"><svg aria-hidden="true" class="etch"><use href="#book"/></svg>Published work</button><small>2 publications</small></article>
@@ -2337,12 +2601,13 @@ footer.river.hospital::before,
     <article><a href="https://doi.org/10.1201/9781003731689-3" target="_blank" rel="noopener">Beyond Words: Multimodal Approach to Teletherapy Using Eye Gaze and Facial Expressions ↗</a><small>CRC Press · Book chapter</small></article>
     <h3 data-overview="education">Education</h3>
     <article><button disabled data-stop="9"><svg aria-hidden="true" class="etch"><use href="#cap"/></svg>IIT Madras</button><small>B.S. in Data Science and Applications · 2025</small></article>
+    <h3 class="ending">Contact</h3>
     <article><button disabled data-stop="10"><svg aria-hidden="true" class="etch"><use href="#arch"/></svg>Back in Delhi</button></article>
-    <a class="primary" href="mailto:munawwar9022@gmail.com">Contact me ↗</a>
+    <a class="primary" href="mailto:munawwar9022@gmail.com">munawwar9022@gmail.com ↗</a>
   </div>
 </dialog>
 
-<script src="/gravity/assets/homecoming-9d09a3cbee6e2150.js"></script>
+<script src="/gravity/assets/homecoming-bf234988a4b0a9c5.js"></script>
 </body>
 </html>
 

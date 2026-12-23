@@ -95,7 +95,7 @@ test('recruiters can find the results and both publication links in either viewi
   // One primary action starts the tour. The existing footer button then
   // becomes its pause/resume control, with no duplicate permanent player.
   assert.match(intro, /<button [^>]*data-stop="1">Play tour /)
-  assert.equal((tour.match(/Play tour <b>/g) || []).length, 1)
+  assert.equal((tour.match(/Play tour <span class="runtime">· 45s/g) || []).length, 1)
   assert.ok(tour.includes('id="cue"'))
   assert.ok(tour.includes('class="pause-icon"'))
   assert.ok(tour.includes('<div id="track" hidden>'))
@@ -152,4 +152,26 @@ test('the first frame is selected before Overview can paint, with both camera vi
     const bytes = readFileSync(new URL(path, page))
     assert.ok(html.includes('data:image/webp;base64,' + bytes.toString('base64')))
   }
+})
+
+test('the opening names the role, gives the tour length and keeps motion controls in Chapters', () => {
+  const tour = html.split('<main>')[1].split('</main>')[0]
+  const intro = tour.match(/<section id="intro">([\s\S]*?)<\/section>/)[1]
+  assert.match(intro, /AI Engineer.*IIT Madras/)
+  assert.match(tour, /id="chapters".*Chapters/)
+  assert.match(tour, /id="overview".*Quick View/)
+  assert.ok(!tour.includes('id="still"'))
+  assert.match(overview, /id="still".*Reduce motion/)
+  const duration = readFileSync(new URL('studies/homecoming/main.js', import.meta.url), 'utf8')
+    .match(/const durations = (\[.*?\])/)[1]
+  const seconds = Math.round(JSON.parse(duration).reduce((sum, leg) => sum + leg, 0))
+  assert.ok(intro.includes('· ' + seconds + 's'))
+})
+
+test('each Quick View highlight has a matching entry on the same sheet', () => {
+  const highlights = [...overview.matchAll(/data-jump="([^"]+)"><strong>([^<]+)<\/strong>/g)]
+  assert.deepEqual(highlights.map(([, id, value]) => [id, value]), [
+    ['symptoms', '91%'], ['notes', '65%'], ['research', '2'], ['roles', '3'],
+  ])
+  for (const [, id] of highlights) assert.equal(overview.split('data-overview="' + id + '"').length, 2)
 })
