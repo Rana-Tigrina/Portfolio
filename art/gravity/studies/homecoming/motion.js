@@ -35,10 +35,11 @@ export function nextStop(position, forward) {
 }
 
 // Leave the ten sculptures and the flock on their original score.
-export function motion(tour) {
+export function motion(tour, loop = null) {
   const s = original(clamp(tour / campusStop))
   const home = clamp((tour - campusStop) / (1 - campusStop))
-  const delhi = ease(0.78, 0.96, home)
+  const delhi = loop === null ? ease(0.78, 0.96, home) : 1 - ease(0, 0.58, loop)
+  const intro = loop === null ? s.intro : ease(0.34, 1, loop)
   const education = s.education * (1 - ease(0.025, 0.22, home))
   const opening = s.opening * (1 - ease(0.34, 0.86, home))
   const flightArc = ease(0.02, 0.35, home) * (1 - ease(0.58, 0.95, home))
@@ -46,11 +47,13 @@ export function motion(tour) {
     ...s,
     tour,
     home,
+    loop: loop ?? 0,
     opening,
     education,
+    intro,
     delhi,
     flightArc,
-    center: s.center + s.education - education - delhi,
+    center: loop === null ? s.center + s.education - education - delhi : 0,
   }
 }
 

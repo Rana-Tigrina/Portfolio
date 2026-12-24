@@ -158,8 +158,10 @@ export function returnFlight(root, kite, book) {
   const billow = silk(kite)
   return (s, t, cam) => {
     const h = s.home
+    const exit = ease(0.12, 0.9, s.loop)
     billow(h, t)
-    rig.visible = streamers.visible = h > 0
+    rig.visible = h > 0 && exit < 1
+    streamers.visible = h > 0
     if (!h) {
       if (kite.parent === rig) {
         anchor.parent.add(kite)
@@ -187,9 +189,13 @@ export function returnFlight(root, kite, book) {
     const flow = ease(0, 0.2, h) * (1 - ease(0.76, 0.975, h))
     path.points.at(-1).y = 5.65 + 0.24 * sin(t * 1.9)
     path.getPoint(u, kite.position)
+    // Let the returning kite drift out before handing the scene back to Home.
+    kite.position.x += 2 * exit
+    kite.position.y += 3 * exit
+    kite.position.z -= 4 * exit
     const phone = cam.aspect < 0.9
     const zoom = 1 + (phone ? 1.12 : 0.68) * flow
-    kite.scale.setScalar(zoom)
+    kite.scale.setScalar(zoom * (1 - exit))
     pose.set(
       -0.16 + 0.41 * sin(13 * u),
       0.58 * cos(u * TAU * 2.6),

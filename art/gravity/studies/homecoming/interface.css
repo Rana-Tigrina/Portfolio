@@ -1,6 +1,7 @@
 /* Keep focus and touch scrolling on the page, never inside the fixed
    scene. Its header and footer gradients extend past the viewport. */
 main { overflow: clip }
+main.looping #intro[inert] { visibility: visible }
 
 /* India Gate and the tour controls */
 #chapters {

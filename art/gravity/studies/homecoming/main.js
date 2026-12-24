@@ -72,18 +72,22 @@ const write = (el, value) => {
 }
 const announce = (msg) => write($('#announcement'), msg)
 const atEnd = (p) => p >= 0.983
-function ui(s, guided, held, seeking) {
+const wheelPause = 240
+const loopDuration = 680
+function ui(s, guided, held, seeking, looping) {
   const p = s.tour
+  main.classList.toggle('looping', looping)
   sections.forEach((el, i) => {
     const f = s[el.id]
-    const hidden = f < 0.22
+    const hidden = f < (looping ? 0.001 : 0.22)
     if (el.hidden !== hidden) el.hidden = hidden
     if (hidden) return
-    if (el.inert) el.inert = false
-    el.style.opacity = String(ease(0, 0.46, f))
+    const inert = looping && i === 0
+    if (el.inert !== inert) el.inert = inert
+    el.style.opacity = String(looping ? f : ease(0, 0.46, f))
     el.style.transformOrigin = 'left center'
-    el.style.rotate = 'y ' + (1 - f) * (p > stops[i] ? -21 : 21) + 'deg'
-    el.style.translate = '0 ' + (1 - f) * (p > stops[i] ? -20 : 20) + 'px'
+    el.style.rotate = looping ? 'none' : 'y ' + (1 - f) * (p > stops[i] ? -21 : 21) + 'deg'
+    el.style.translate = looping ? 'none' : '0 ' + (1 - f) * (p > stops[i] ? -20 : 20) + 'px'
   })
   if (briefs[0].hidden !== (s.brief >= 0.5)) {
     briefs[0].hidden = s.brief >= 0.5
@@ -169,6 +173,7 @@ function run() {
     previous = 0,
     kick = 0,
     travel = null,
+    loop = null,
     manual = false,
     touching = false,
     settleTimer,
@@ -181,6 +186,7 @@ function run() {
     paused = false
   history.scrollRestoration = 'manual'
   const touchScreen = matchMedia('(pointer: coarse)').matches
+  if (touchScreen) write($('#loop-hint'), 'Swipe up to start again')
   let viewportW, viewportH, ratio, resizeTimer
   function size() {
     const w = innerWidth,
@@ -216,9 +222,9 @@ function run() {
     heldAt = null,
     leg = 0
   function stop() {
-    if (flightStart !== null || manual) dirty = true
+    if (flightStart !== null || loop || manual) dirty = true
     flightStart = heldAt = null
-    travel = null
+    travel = loop = null
     focusChapter = null
     clearTimeout(settleTimer)
   }
@@ -236,6 +242,20 @@ function run() {
     sync()
     save(to, push)
     announce(to === releaseStop ? 'Pulse workflow' : labels[chapterOf(to)])
+  }
+  function canLoop(target) {
+    const page = document.scrollingElement
+    const panel = target.closest('main section')
+    return !loop && !paused && !contact.open && !travel && !manual &&
+      flightStart === null && atEnd(position) &&
+      scrollY + page.clientHeight >= page.scrollHeight - 2 &&
+      (!panel || panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2)
+  }
+  function startLoop(focus = false) {
+    stop()
+    position = previous = 1
+    loop = { start: performance.now(), focus: focus || sections.at(-1).contains(document.activeElement) }
+    dirty = true
   }
   function go(to, animate = false) {
     stop()
@@ -325,11 +345,11 @@ function run() {
   // the visitor stops where there is no readable chapter.
   function settle() {
     clearTimeout(settleTimer)
-    if (flightStart !== null || travel || paused || manual || muted.matches || touching) return
+    if (flightStart !== null || travel || loop || paused || manual || muted.matches || touching) return
     settleTimer = setTimeout(() => {
       const at = clamp(scrollY / length)
       const to = settleTarget(at)
-      if (to !== at && !travel && !paused && !manual && !touching && !muted.matches)
+      if (to !== at && !travel && !loop && !paused && !manual && !touching && !muted.matches)
         travel = {
           from: position,
           to,
@@ -352,11 +372,27 @@ function run() {
   addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) reveal()
   })
+  let lastWheel = -Infinity
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return
+    // Wheel and trackpad inertia have no end event. Require a quiet period
+    // before a forward wheel event can wrap, then let that new burst finish.
+    const now = performance.now()
+    const fresh = now - lastWheel >= wheelPause
+    lastWheel = now
+    if (fresh && e.deltaY < 0 && loop) stop()
+    if (fresh && e.deltaY > 0 && canLoop(e.target)) startLoop()
+  }, { passive: true })
+  let loopTouch = null
   for (const name of ['wheel', 'touchstart', 'pointerdown'])
     addEventListener(
       name,
       (e) => {
-        if (paused) return
+        if (name === 'touchstart') {
+          touching = true
+          loopTouch = e.touches.length === 1 && canLoop(e.target) ? e.touches[0] : null
+        }
+        if (paused || loop) return
         if (name === 'pointerdown') reveal()
         if (flightStart !== null && name !== 'wheel') {
           if (main.classList.contains('transit') && e.target.id === 'view') return
@@ -364,7 +400,6 @@ function run() {
           if (e.target.closest('#cue, #intro button')) return
         }
         stop()
-        if (name === 'touchstart') touching = true
         if (name === 'wheel' || !e.target.closest('#track')) manual = false
       },
       { passive: true },
@@ -381,6 +416,15 @@ function run() {
       name,
       (e) => {
         touching = e.touches.length > 0
+        const start = loopTouch
+        loopTouch = null
+        if (start && name === 'touchend' && !touching && canLoop(e.target)) {
+          const end = [...e.changedTouches].find(({ identifier }) => identifier === start.identifier)
+          if (end) {
+            const distance = start.clientY - end.clientY
+            if (distance >= 32 && distance > Math.abs(start.clientX - end.clientX)) startLoop()
+          }
+        }
         settle()
       },
       { passive: true },
@@ -448,11 +492,13 @@ function run() {
     announce(heldAt === null ? 'Tour resumed' : 'Tour paused')
   }
   addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.altKey || e.metaKey || paused) return
+    if (e.ctrlKey || e.altKey || e.metaKey || paused || contact.open) return
     if (e.target === slider && !muted.matches) return
     if (e.key === ' ' && e.target === document.body) {
       e.preventDefault()
-      go(nextStop(position, !e.shiftKey))
+      if (!e.shiftKey && canLoop(e.target)) {
+        if (!e.repeat) startLoop(true)
+      } else if (!loop) go(nextStop(position, !e.shiftKey))
       return
     }
     if (e.key === 'Escape') {
@@ -467,6 +513,11 @@ function run() {
         ['Home', 'End', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(e.key)) return
     if (first || end || forward || ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
       e.preventDefault()
+      if (forward && canLoop(e.target)) {
+        if (!e.repeat) startLoop(true)
+        return
+      }
+      if (forward && loop) return
       const destination = first ? 0 : end ? 1 : nextStop(position, forward)
       go(destination)
       if (!e.target.closest('header,footer')) focusChapter = chapterOf(destination)
@@ -541,6 +592,7 @@ function run() {
   let wasBusy = false,
     lastBusy = 0
   function frame(now) {
+    if (loop && contact.open) stop()
     if (document.hidden || paused || (contact.open && old >= 0)) {
       if (document.hidden) stop()
       last = now
@@ -553,7 +605,7 @@ function run() {
       const reading = clamp(scrollY / length)
       if (rotating && touchScreen) document.body.style.removeProperty('--scroll-span')
       size()
-      if (rotating || travel || flightStart !== null || manual) sync()
+      if (rotating || travel || loop || flightStart !== null || manual) sync()
       else if (
         !touching &&
         Math.abs(reading - position) < 0.0001 &&
@@ -563,7 +615,19 @@ function run() {
     }
     const delta = Math.max(0, now - last),
       dt = Math.min(delta / 1000, 0.08)
-    if (flightStart !== null && heldAt === null) {
+    let loopProgress = null
+    if (loop) {
+      const elapsed = now - loop.start
+      const ready = elapsed >= (muted.matches ? 0 : loopDuration)
+      if (ready && !touching && now - lastWheel >= wheelPause) {
+        const { focus } = loop
+        jump(0)
+        if (focus) focusChapter = 0
+      } else if (!muted.matches) {
+        loopProgress = clamp(elapsed / loopDuration)
+        dirty = true
+      }
+    } else if (flightStart !== null && heldAt === null) {
       // Cap the step when shaders first compile or a frame stalls.
       flightStart += Math.max(0, delta - 85)
       const elapsed = Math.max(0, now - flightStart) / 1000
@@ -619,14 +683,14 @@ function run() {
     kick = muted.matches || old < 0 ? 0 : mix(kick, clamp((velocity - 0.051) * 2.75), 1 - Math.exp(-8 * dt))
     if (!muted.matches) clock += dt
     mouse.lerp(pointer, 1 - Math.exp(-7.4 * dt))
-    const s = motion(position)
+    const s = motion(position, loopProgress)
     controls3D.update(s, dt)
     draw(s, innerWidth, innerHeight, clock, mouse, kick, controls3D, quality)
     if (change || dirty) {
       const guided = flightStart !== null
       const showTrack = guided || manual
       if (rail.hidden === showTrack) rail.hidden = !showTrack
-      ui(s, guided, heldAt !== null, manual)
+      ui(s, guided, heldAt !== null, manual, loopProgress !== null)
     }
     if (focusChapter !== null && !travel && !sections[focusChapter].hidden) {
       headings[focusChapter].focus({ preventScroll: true })

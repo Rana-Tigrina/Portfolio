@@ -72,7 +72,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MiA1NiIgZmlsbD0ibm9uZSIgYXJpYS1oaWRkZW49InRydWUiPgogIDxwYXRoIGZpbGw9IiMwODdjN2MiIGQ9Ik02IDE1IDM5IDMgNTUgMzIgMjQgNDJaIi8+CiAgPHBhdGggZmlsbD0iI2FkMWQ1NyIgZD0iTTM5IDMgMjQgNDIgNiAxNVoiLz4KICA8cGF0aCBmaWxsPSIjZjJmNmVlIiBkPSJNNiAxNVEyNCA3IDM0IDE2TDI0IDQyWiIvPgogIDxnIHN0cm9rZT0iIzEwMmQ0MyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNiAxNSAzOSAzIDU1IDMyIDI0IDQyWk0zOSAzIDI0IDQyTTYgMTVRMzYgNCA1NSAzMiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxwYXRoIGQ9Ik0yNCA0MlExOSA1NCA5IDQ3QzIgNDEgMTMgMzcgMTYgNDZxMyA5IDE1IDdNNDAgMjhsNyAzTTIyIDIwbDMtNiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8L2c+CiAgPHBhdGggZD0iTTE5IDM3IDI0IDQyIDMwIDQwIDI4IDQ4IDIyIDQ0IDE1IDQ0WiIgZmlsbD0iI2I0MjE1NiIvPgo8L3N2Zz4K">
-<link rel="preload" href="/gravity/assets/homecoming-8063c01379ab7505.js" as="script" fetchpriority="high">
+<link rel="preload" href="/gravity/assets/homecoming-3c6f8e6b0d78246b.js" as="script" fetchpriority="high">
 <link rel="preload" href="/gravity/assets/tight-77fefe8ca19b9f69.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/assets/fraunces-e558f39453a9c611.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/assets/italic-ed2efc3595c8a2a1.woff2" as="font" type="font/woff2" crossorigin>
@@ -2016,6 +2016,7 @@ footer.river.hospital::before,
 /* Keep focus and touch scrolling on the page, never inside the fixed
    scene. Its header and footer gradients extend past the viewport. */
 main { overflow: clip }
+main.looping #intro[inert] { visibility: visible }
 
 /* India Gate and the tour controls */
 #chapters {
@@ -2526,7 +2527,7 @@ body:has(#contact-sheet[open]) { overflow: hidden }
     <a class="repo" href="Munawwar-Malook.pdf" download>Résumé ↓</a>
   </section>
   <section id="delhi" inert>
-    <div class="micro">Munawwar Malook <svg aria-hidden="true" class="etch"><use href="#flower"/></svg> AI Engineer</div>
+    <div class="micro" id="loop-hint">Scroll to start again</div>
     <h2>Back in<br><em>Delhi.</em></h2>
     <p>If you’re hiring an AI engineer or working on a problem like these, I’d love to hear from you.</p>
     <a class="primary" data-email href="mailto:munawwar9022@gmail.com">Email me <b><svg aria-hidden="true" class="etch"><use href="#letter"/></svg></b></a>
@@ -2680,7 +2681,7 @@ body:has(#contact-sheet[open]) { overflow: hidden }
   </div>
 </dialog>
 
-<script src="/gravity/assets/homecoming-8063c01379ab7505.js"></script>
+<script src="/gravity/assets/homecoming-3c6f8e6b0d78246b.js"></script>
 </body>
 </html>
 

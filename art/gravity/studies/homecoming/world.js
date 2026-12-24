@@ -108,11 +108,11 @@ function matter(scene) {
     o.material.transparent = true
     return o
   })
-  return (s, t, kick, height) => {
+  return (s, t, kick, height, land) => {
     const blast = Math.max(s.flight, s.release, s.split, s.surge, s.flightArc)
     const strength = blast * (1 + kick * 0.56)
     tide(s, t, kick)
-    uniforms.params.value.set(0.083 * t + s.u * 5, 0.088 * t, blast, strength)
+    uniforms.params.value.set(0.083 * t + s.u * 5 * (1 - land), 0.088 * t, blast, strength)
     uniforms.size.value = height * 0.5 * (0.034 + 0.022 * strength + 0.029 * kick)
     shocks.forEach((o, i) => {
       const a = s.time - 0.113 * i
@@ -325,7 +325,7 @@ export function world(renderer) {
     // The projection above still uses the live viewport, so shapes stay round.
     const { width, height } = renderer.domElement
     const cap = Math.min(1, Math.sqrt((compact ? 1050000 : 1680000) / (width * height))) * quality
-    debris(s, t, kick, height * cap)
+    debris(s, t, kick, height * cap, land)
     rt.setSize(Math.round(width * cap), Math.round(height * cap))
     // Keep cached shadows in the resting scenes. Refresh them when objects move.
     renderer.shadowMap.autoUpdate = false

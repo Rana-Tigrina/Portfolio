@@ -107,3 +107,20 @@ test('the campus gives way to one complete, reversible return to India Gate', ()
   assert.equal(motion(1).flightArc, 0)
   assert.equal(nextStop(1, false), start)
 })
+
+test('the loop hands off the copy while keeping India Gate assembled', () => {
+  const closing = motion(1, 0)
+  const opening = motion(1, 1)
+  assert.deepEqual(closing, motion(1))
+  assert.equal(opening.intro, motion(0).intro)
+  assert.equal(opening.delhi, motion(0).delhi)
+  assert.equal(opening.loop, 1)
+  const midpoint = motion(1, 0.45)
+  assert.ok(midpoint.intro > 0 && midpoint.intro < 1)
+  assert.ok(midpoint.delhi > 0 && midpoint.delhi < 1)
+  for (const frame of [closing, midpoint, opening]) {
+    assert.equal(frame.opening, 0)
+    assert.equal(frame.flightArc, 0)
+    assert.equal(frame.center, 0)
+  }
+})
