@@ -77,20 +77,23 @@ test('recruiters can find the results and both publication links in either viewi
       '956 of 1,000',
       'flat-$15 benchmark',
       '493',
-      'BioClinicalBERT extracted symptoms',
+      'BioClinicalBERT',
+      'Pinecone',
       'Zoho, Teams and SharePoint',
+      'faster-whisper',
+      'Qwen3',
+      'llama.cpp',
       'IIT Madras',
     ]) {
       assert.ok(area.replace(/<[^>]*>/g, '').includes(fact), fact)
     }
     assert.doesNotMatch(area, /(?:65|90|91)%/)
-    assert.match(area, /Gemma.*(?:clinical|SOAP) notes|SOAP notes with Gemma/)
     assert.match(area, /https:\/\/ieeexplore\.ieee\.org\/document\/11735829/)
     assert.match(area, /https:\/\/doi\.org\/10\.1201\/9781003731689-3/)
   }
   const intro = tour.match(/<section id="intro">([\s\S]*?)<\/section>/)[1]
   assert.doesNotMatch(intro, /Uncia|65%/)
-  assert.match(intro, /multi-agent systems.*RAG pipelines.*Python and LangGraph/)
+  assert.match(intro, /LLM agents and RAG pipelines.*Python and LangGraph.*source evidence/)
   assert.match(intro, /href="Munawwar-Malook.pdf" download/)
   assert.match(intro, /href="https:\/\/github.com\/Rana-Tigrina"/)
   assert.match(overview, /agent_validation\/README.md/)
